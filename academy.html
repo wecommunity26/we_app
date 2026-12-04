@@ -1552,23 +1552,7 @@
         }
       }
     });
-
-    // 🔐 Защита: открытие только внутри Telegram + водяной знак с ID
-    (function() {
-      const hasTgAuth = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData && window.Telegram.WebApp.initData.length > 10);
-      if (!hasTgAuth) {
-        document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#080c15;color:#f3f5fa;font-family:Inter,sans-serif;text-align:center;"><div style="max-width:360px;background:#111727;border:1.5px solid rgba(250,204,21,0.5);border-radius:20px;padding:24px;"><div style="font-size:2.4rem;margin-bottom:8px;">🔒</div><h2 style="margin:0 0 8px;font-size:1.2rem;">Доступ только для участников WE Community</h2><p style="color:#b8c1d6;font-size:0.9rem;margin:0 0 16px;">Эта страница защищена и открывается только внутри официального Telegram-бота.</p><a href="https://t.me/care_system_bot" style="display:inline-block;padding:12px 20px;border-radius:12px;background:linear-gradient(90deg,#facc15,#fb7185);color:#0b0e17;font-weight:800;text-decoration:none;">Открыть @care_system_bot</a></div></div>';
-        return;
-      }
-      const u = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
-      if (u && u.id) {
-        const wm = document.createElement('div');
-        wm.textContent = 'WE · ID ' + u.id + (u.username ? ' @' + u.username : '');
-        wm.style.cssText = 'position:fixed;right:10px;bottom:74px;z-index:999;font-size:11px;font-weight:700;color:#facc15;opacity:0.28;pointer-events:none;user-select:none;';
-        document.body.appendChild(wm);
-      }
-    })();
-    render();
+          render();
         });
       });
     }
@@ -1970,8 +1954,24 @@
         render();
       });
     });
-    state.tab = 'academy'; state.activeModId = null;
-    render();
+    // 🔐 Защита WE Community: открытие только внутри Telegram + водяной знак с ID
+    (function() {
+      const tgApp = window.Telegram && window.Telegram.WebApp;
+      const hasTgAuth = !!(tgApp && ((tgApp.initData && tgApp.initData.length > 10) || (tgApp.platform && tgApp.platform !== 'unknown')));
+      if (!hasTgAuth) {
+        document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#080c15;color:#f3f5fa;font-family:Inter,-apple-system,sans-serif;text-align:center;"><div style="max-width:360px;background:#111727;border:1.5px solid rgba(250,204,21,0.5);border-radius:20px;padding:24px;"><div style="font-size:2.4rem;margin-bottom:8px;">🔒</div><h2 style="margin:0 0 8px;font-size:1.2rem;">Доступ только для участников WE Community</h2><p style="color:#b8c1d6;font-size:0.9rem;margin:0 0 16px;">Эта страница защищена и открывается только внутри официального Telegram-бота.</p><a href="https://t.me/care_system_bot" style="display:inline-block;padding:12px 20px;border-radius:12px;background:linear-gradient(90deg,#facc15,#fb7185);color:#0b0e17;font-weight:800;text-decoration:none;">Открыть @care_system_bot</a></div></div>';
+        return;
+      }
+      const u = tgApp.initDataUnsafe && tgApp.initDataUnsafe.user;
+      if (u && u.id) {
+        const wm = document.createElement('div');
+        wm.textContent = 'WE · ID ' + u.id + (u.username ? ' @' + u.username : '');
+        wm.style.cssText = 'position:fixed;right:10px;bottom:74px;z-index:999;font-size:11px;font-weight:700;color:#facc15;opacity:0.28;pointer-events:none;user-select:none;';
+        document.body.appendChild(wm);
+      }
+      state.tab = 'academy'; state.activeModId = null;
+      render();
+    })();
   </script>
 </body>
 </html>
