@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WE Community · Кабинет креатора</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    /* Светлый воздушный editorial-стиль (как ShopMy / LTK) по умолчанию */
+    :root {
+      --bg: #f6f7f4;
+      --bg-glow: radial-gradient(circle at 8% 0%, rgba(217,119,6,0.08), transparent 42%),
+                 radial-gradient(circle at 92% 6%, rgba(16,185,129,0.09), transparent 42%);
+      --card: #ffffff;
+      --card-soft: #f1f4f0;
+      --border: rgba(15,23,42,0.09);
+      --border-gold: rgba(217,119,6,0.35);
+      --border-pink: rgba(225,29,72,0.28);
+      --border-green: rgba(22,163,74,0.36);
+      --text: #111827;
+      --muted: #5b667a;
+      --gold: #b45309;
+      --pink: #e11d48;
+      --green: #15803d;
+      --accent-grad: linear-gradient(90deg, #16a34a, #0d9488);
+      --gold-grad: linear-gradient(90deg, #f59e0b, #f43f5e);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --shadow: 0 6px 24px rgba(15,23,42,0.055);
+    }
+    /* Тёмная космическая тема по кнопке 🌙 */
+    html.dark {
+      --bg: #080c15;
+      --bg-glow: radial-gradient(circle at 12% 0%, rgba(250,204,21,0.13), transparent 42%),
+                 radial-gradient(circle at 88% 12%, rgba(251,113,133,0.13), transparent 42%);
+      --card: #111727;
+      --card-soft: #172036;
+      --border: rgba(255,255,255,0.09);
+      --border-gold: rgba(250,204,21,0.42);
+      --border-pink: rgba(251,113,133,0.42);
+      --border-green: rgba(34,197,94,0.42);
+      --text: #f3f5fa;
+      --muted: #a6b1c8;
+      --gold: #facc15;
+      --pink: #fb7185;
+      --green: #4ade80;
+      --accent-grad: linear-gradient(90deg, #22c55e, #16a34a);
+      --gold-grad: linear-gradient(90deg, #facc15, #fb7185);
+      --nav-bg: rgba(11, 15, 25, 0.94);
+      --shadow: 0 12px 32px rgba(0,0,0,0.4);
+    }
+    html.large-font { font-size: 18px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: var(--gold-grad);
+      color: #ffffff;
+      font-weight: 900; font-size: 0.78rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    html.dark .brand-logo { color: #080c15; }
+    .brand-title { font-size: 0.85rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.68rem; color: var(--muted); }
+    .controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .ctrl-btn, .lang-sel {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ctrl-btn.active { background: var(--gold-grad); color: #ffffff; border-color: transparent; }
+    html.dark .ctrl-btn.active { color: #080c15; }
+
+    /* Container */
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Preview Bar (outside Telegram only) */
+    .preview-bar {
+      background: rgba(245,158,11,0.10);
+      border: 1px dashed var(--border-gold);
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.74rem;
+    }
+    .preview-pills { display: flex; gap: 6px; flex-shrink: 0; }
+    .preview-pill {
+      padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .preview-pill.on { background: var(--gold-grad); color: #ffffff; border-color: transparent; }
+    html.dark .preview-pill.on { color: #080c15; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-gold { border-color: var(--border-gold); }
+    .card-pink { border-color: var(--border-pink); }
+    .card-green { border-color: var(--border-green); }
+
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 0.67rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      background: var(--gold-grad); color: #ffffff;
+    }
+    html.dark .pill-badge { color: #080c15; }
+    .pill-green { background: var(--accent-grad); color: #ffffff; }
+    html.dark .pill-green { color: #06140c; }
+
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    }
+    .status-ok { background: rgba(22,163,74,0.12); color: var(--green); border: 1px solid var(--border-green); }
+    .status-lock { background: rgba(245,158,11,0.12); color: var(--gold); border: 1px solid var(--border-gold); }
+    .status-wait { background: rgba(225,29,72,0.12); color: var(--pink); border: 1px solid var(--border-pink); }
+
+    h1 { margin: 10px 0 4px; font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    h2 { margin: 0 0 8px; font-size: 0.98rem; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+
+    /* KPI Row */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .kpi {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 8px; text-align: center;
+    }
+    .kpi-val { font-size: 1.1rem; font-weight: 800; color: var(--green); }
+    .kpi-lbl { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+    /* Creator Tiers Ladder */
+    .tiers-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 6px;
+    }
+    .tier-pill {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 4px; text-align: center; font-size: 0.66rem;
+      opacity: 0.65;
+    }
+    .tier-pill.cur {
+      opacity: 1;
+      border: 1.5px solid var(--border-gold);
+      background: rgba(245,158,11,0.10);
+      font-weight: 800;
+    }
+    .tier-pill.reached {
+      opacity: 1;
+      border-color: var(--border-green);
+      background: rgba(22,163,74,0.10);
+    }
+    .tier-ico { font-size: 1.15rem; display: block; margin-bottom: 2px; }
+
+    /* Buttons */
+    .btn {
+      width: 100%; border: none; border-radius: 13px; padding: 11px 14px;
+      font-size: 0.83rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--gold-grad); color: #ffffff; }
+    html.dark .btn-primary { color: #080c15; }
+    .btn-green { background: var(--accent-grad); color: #ffffff; }
+    html.dark .btn-green { color: #06140c; }
+    .btn-soft { background: var(--card-soft); color: var(--text); border: 1px solid var(--border); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Benefit & Checklist Items */
+    .list-col { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .benefit-item {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px;
+      display: flex; gap: 10px; align-items: flex-start; font-size: 0.8rem;
+    }
+    .benefit-num {
+      width: 24px; height: 24px; border-radius: 8px;
+      background: var(--gold-grad); color: #ffffff;
+      font-weight: 900; font-size: 0.74rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    html.dark .benefit-num { color: #080c15; }
+
+    .check-item {
+      width: 100%; text-align: left; cursor: pointer;
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px; color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.8rem;
+    }
+    .check-item.done { border-color: var(--border-green); background: rgba(22,163,74,0.10); }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem; font-weight: 900;
+    }
+    .check-item.done .check-box { background: #16a34a; border-color: #16a34a; color: #ffffff; }
+
+    .badges-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .badge-chip {
+      font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--card-soft); border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge-chip.earned {
+      background: rgba(22,163,74,0.13); border-color: var(--border-green); color: var(--green);
+    }
+
+    /* Link Box */
+    .link-card {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 15px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .link-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem; color: var(--gold); background: var(--card);
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; word-break: break-all;
+    }
+    .locked-overlay {
+      background: rgba(245,158,11,0.08); border: 1px dashed var(--border-gold);
+      border-radius: 12px; padding: 11px; text-align: center; font-size: 0.78rem; color: var(--muted);
+    }
+
+    /* Smart Reels Link Rows */
+    .smart-row {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .smart-copy {
+      border: none; border-radius: 10px; padding: 7px 11px;
+      background: var(--accent-grad); color: #ffffff;
+      font-size: 0.72rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+    html.dark .smart-copy { color: #06140c; }
+
+    /* 6x3 Grid */
+    .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .slot {
+      border-radius: 14px; padding: 10px 6px; text-align: center;
+      border: 1px dashed var(--border); background: var(--card-soft); font-size: 0.72rem;
+    }
+    .slot.filled { border: 1.5px solid var(--border-green); background: rgba(22,163,74,0.11); }
+    .slot-icon { font-size: 1.2rem; display: block; margin-bottom: 3px; }
+    .slot-name { font-weight: 800; font-size: 0.74rem; }
+    .slot-sub { font-size: 0.64rem; color: var(--muted); }
+
+    /* Progress bar */
+    .pbar-wrap { width: 100%; height: 8px; border-radius: 999px; background: var(--card-soft); overflow: hidden; margin: 8px 0 4px; }
+    .pbar-fill { height: 100%; border-radius: 999px; background: var(--accent-grad); transition: width 0.3s ease; }
+
+    /* Dream Calculator */
+    input[type="range"] { width: 100%; accent-color: #16a34a; cursor: pointer; }
+    .calc-result {
+      background: var(--card-soft); border: 1.5px solid var(--border-green);
+      border-radius: 16px; padding: 14px; text-align: center; margin-top: 10px;
+    }
+    .calc-num { font-size: 1.45rem; font-weight: 900; color: var(--green); letter-spacing: -0.02em; }
+
+    /* Box Cards */
+    .box-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; cursor: pointer; box-shadow: var(--shadow);
+    }
+    .box-card.open { border-color: var(--border-gold); }
+    .box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .box-left { display: flex; align-items: center; gap: 11px; }
+    .box-ico {
+      width: 42px; height: 42px; border-radius: 13px; background: var(--card-soft);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .box-body {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 9px; font-size: 0.8rem;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: var(--nav-bg); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); padding: 7px 10px 10px;
+    }
+    .bottom-nav-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .nav-item {
+      background: transparent; border: none; border-radius: 12px; padding: 6px 4px;
+      color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; font-size: 0.67rem; font-weight: 700;
+    }
+    .nav-item span.ico { font-size: 1.15rem; line-height: 1; }
+    .nav-item.active { background: rgba(22,163,74,0.12); color: var(--green); }
+    html.dark .nav-item.active { background: rgba(250,204,21,0.13); color: var(--gold); }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: 66px; left: 50%; transform: translateX(-50%) translateY(-10px);
+      background: #111827; color: #ffffff;
+      font-weight: 800; font-size: 0.78rem; padding: 9px 16px; border-radius: 999px;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 90;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22); white-space: nowrap;
+    }
+    html.dark .toast { background: linear-gradient(90deg, #facc15, #fb7185); color: #080c15; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">WE</div>
+        <div style="min-width:0;">
+          <div class="brand-title" id="hdrTitle">Кабинет креатора</div>
+          <div class="brand-sub">WE Community · 24/7</div>
+        </div>
+      </div>
+      <div class="controls">
+        <select id="langSel" class="lang-sel" aria-label="Язык">
+          <option value="ru">RU</option>
+          <option value="kg">KG</option>
+          <option value="kz">KZ</option>
+          <option value="uz">UZ</option>
+        </select>
+        <button type="button" id="fontBtn" class="ctrl-btn" title="Крупный шрифт">Аа</button>
+        <button type="button" id="themeBtn" class="ctrl-btn" title="Сменить фон">🌙 Фон</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner" id="bottomNav"></div>
+  </nav>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // На сервере включим ENFORCE_TG_LOCK = true (сейчас false — чтобы вы могли тестировать прямо в предпросмотре!)
+    const ENFORCE_TG_LOCK = true;
+
+    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+    const hasTgAuth = !!(tg && ((tg.initData && tg.initData.length > 10) || (tg.platform && tg.platform !== 'unknown')));
+    if (ENFORCE_TG_LOCK && !hasTgAuth) {
+      document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f6f7f4;color:#111827;font-family:-apple-system,sans-serif;text-align:center;"><div style="max-width:360px;background:#ffffff;border:1.5px solid rgba(22,163,74,0.35);border-radius:20px;padding:24px;box-shadow:0 10px 28px rgba(0,0,0,0.08);"><div style="font-size:2.4rem;margin-bottom:8px;">🔒</div><h2 style="margin:0 0 8px;font-size:1.15rem;">Доступ только для участников WE Community</h2><p style="color:#5b667a;font-size:0.88rem;margin:0 0 18px;">Кабинет креатора защищён и открывается только внутри официального Telegram-бота.</p><a href="https://t.me/care_system_bot" style="display:inline-block;padding:12px 22px;border-radius:12px;background:linear-gradient(90deg,#16a34a,#0d9488);color:#ffffff;font-weight:800;text-decoration:none;">Открыть @care_system_bot</a></div></div>';
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search || '');
+    const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+
+    const userId = params.get('uid') || (tgUser && tgUser.id ? String(tgUser.id) : '5539476169');
+    const userName = params.get('name') || (tgUser && tgUser.first_name ? tgUser.first_name : 'Креатор');
+    const userHandle = (tgUser && tgUser.username) ? ('@' + tgUser.username) : (params.get('handle') || '');
+    const BOT_USER = params.get('bot') || 'care_system_bot';
+    const RESULTS_CHAT = 'https://t.me/+522HxoaK4Fs2NTI6';
+
+    let savedChecks = {};
+    try { savedChecks = JSON.parse(localStorage.getItem('we_studio_72h') || '{}'); } catch (e) {}
+
+    const state = {
+      tab: 'studio', // всегда открывается с главной вкладки!
+      lang: ['ru', 'kg', 'kz', 'uz'].includes((params.get('lang') || '').toLowerCase()) ? params.get('lang').toLowerCase() : 'ru',
+      theme: localStorage.getItem('we_studio_theme_v2') || 'light', // СВЕТЛАЯ тема по умолчанию!
+      largeFont: localStorage.getItem('we_studio_font') === '1',
+      verified: params.get('verified') === '1',
+      vstatus: params.get('vstatus') || (params.get('verified') === '1' ? 'approved' : 'none'),
+      teamTotal: Number(params.get('team') || (params.get('verified') === '1' ? 4 : 0)),
+      activeFirst: Number(params.get('active') || (params.get('verified') === '1' ? 2 : 0)),
+      modDone: Number(params.get('mod') || 0),
+      shopUrl: params.get('shop') || '',
+      contact: params.get('contact') || userHandle || '',
+      botRef: params.get('botref') || ('https://t.me/' + BOT_USER + '?start=ref_' + userId),
+      country: (params.get('country') || 'KG').toUpperCase(),
+      openBox: 'nutri',
+      checks: savedChecks,
+      calcClients: 5,
+      calcCreators: 6
+    };
+
+    if (tgUser && tgUser.id) {
+      const wm = document.createElement('div');
+      wm.textContent = 'WE · ID ' + tgUser.id + (tgUser.username ? ' @' + tgUser.username : '');
+      wm.style.cssText = 'position:fixed;right:10px;bottom:74px;z-index:99;font-size:11px;font-weight:700;color:#15803d;opacity:0.25;pointer-events:none;user-select:none;';
+      document.body.appendChild(wm);
+    }
+
+    const CURRENCY = {
+      KG: { flag: '🇰🇬', name: 'Кыргызстан', cur: 'сом', k: 0.185, box: '9 250 сом' },
+      KZ: { flag: '🇰🇿', name: 'Казахстан', cur: '₸', k: 1.0, box: '50 000 ₸' },
+      UZ: { flag: '🇺🇿', name: 'Узбекистан', cur: 'сум', k: 27.0, box: '1 350 000 сум' },
+      RU: { flag: '🇷🇺', name: 'Россия', cur: '₽', k: 0.20, box: '10 000 ₽' }
+    };
+
+    const I18N = {
+      ru: {
+        hdr: 'Кабинет креатора',
+        tabs: ['Кабинет', 'Ссылки', 'Команда 6×3', 'Боксы'],
+        hi: 'Привет',
+        activeBadge: '🟢 Активный UGC-креатор WE',
+        waitBadge: '⏳ Бокс на проверке у куратора',
+        lockBadge: '🔒 Режим знакомства',
+        kpiTeam: 'Людей в боте',
+        kpiActive: 'Активных (из 6)',
+        kpiAcad: 'Академия UGC',
+        btnChooseBox: '🎁 Выбрать контент-бокс',
+        btnSendBox: '✅ Я собрала бокс — подтвердить',
+        btnAskCurator: '💬 Написать куратору',
+        btnAcademy: '🎬 Академия UGC',
+        btnMentor: '🚀 7-дневный наставник',
+        copied: 'Скопировано! Можно вставлять ✨'
+      },
+      kg: {
+        hdr: 'Креатор кабинети',
+        tabs: ['Кабинет', 'Шилтеме', '6×3 Команда', 'Бокстар'],
+        hi: 'Салам',
+        activeBadge: '🟢 Активдүү UGC-креатор WE',
+        waitBadge: '⏳ Бокс текшерүүдө',
+        lockBadge: '🔒 Таанышуу режими',
+        kpiTeam: 'Боттогу адамдар',
+        kpiActive: 'Активдүү (6дан)',
+        kpiAcad: 'UGC Академия',
+        btnChooseBox: '🎁 Контент-бокс тандоо',
+        btnSendBox: '✅ Бокс чогулттум — тастыктоо',
+        btnAskCurator: '💬 Кураторго жазуу',
+        btnAcademy: '🎬 UGC Академия',
+        btnMentor: '🚀 7 күндүк насаатчы',
+        copied: 'Көчүрүлдү! Койсоңуз болот ✨'
+      },
+      kz: {
+        hdr: 'Креатор кабинети',
+        tabs: ['Кабинет', 'Сілтеме', '6×3 Команда', 'Бокстар'],
+        hi: 'Сәлем',
+        activeBadge: '🟢 Белсенді UGC-креатор WE',
+        waitBadge: '⏳ Бокс тексеруде',
+        lockBadge: '🔒 Танысу режимі',
+        kpiTeam: 'Боттағы адамдар',
+        kpiActive: 'Белсенді (6-дан)',
+        kpiAcad: 'UGC Академия',
+        btnChooseBox: '🎁 Контент-бокс таңдау',
+        btnSendBox: '✅ Бокс жинадым — растау',
+        btnAskCurator: '💬 Кураторға жазу',
+        btnAcademy: '🎬 UGC Академия',
+        btnMentor: '🚀 7 күндүк тәлімгер',
+        copied: 'Көшірілді! Қоюға дайын ✨'
+      },
+      uz: {
+        hdr: 'Kreator kabineti',
+        tabs: ['Studiya', 'Havola', '6×3 Jamoa', 'Bokslar'],
+        hi: 'Salom',
+        activeBadge: '🟢 Faol UGC-kreator WE',
+        waitBadge: '⏳ Boks tekshiruvda',
+        lockBadge: '🔒 Tanishuv rejimi',
+        kpiTeam: 'Botdagi odamlar',
+        kpiActive: 'Faollar (6 tadan)',
+        kpiAcad: 'UGC Akademiya',
+        btnChooseBox: '🎁 Kontent-boks tanlash',
+        btnSendBox: '✅ Boks yig‘dim — tasdiqlash',
+        btnAskCurator: '💬 Kuratorga yozish',
+        btnAcademy: '🎬 UGC Akademiya',
+        btnMentor: '🚀 7 kunlik ustoz',
+        copied: 'Nusxalandi! Joylashtiring ✨'
+      }
+    };
+
+    const CHECKLIST_72H = [
+      { id: 'c_box', title: 'Собрать и подтвердить свой контент-бокс', badge: '🎁 Первый бокс' },
+      { id: 'c_bio', title: 'Поставить ссылку на бота в шапку Instagram / Threads', badge: '🔗 Витрина готова' },
+      { id: 'c_reel', title: 'Выложить первый 15-секундный UGC или AI-ролик', badge: '🎬 Первый Reels' },
+      { id: 'c_first', title: 'Помочь первому зрителю пройти тест или марафон', badge: '🌟 Первый результат' }
+    ];
+
+    const BOXES = [
+      {
+        id: 'nutri', ico: '🌿', title: 'Здоровье и энергия', sub: 'Nutrilite · Body Guru 2026',
+        items: 'Протеин All Plant, Омега-3, Double X или стартовый набор Body Guru 2026.',
+        reels: 'Идея Reels: «Моё утро за 15 секунд: 3 привычки, которые убрали дневную усталость» → кодовое слово НУТРИ.'
+      },
+      {
+        id: 'beauty', ico: '✨', title: 'Клеточный уход и эстетика', sub: 'Artistry Skin Nutrition',
+        items: 'Очищение, тоник, сыворотка с витамином C и крем с SPF — база для эстетичных кадров.',
+        reels: 'Идея Reels: «Уход без фильтров: что реально работает утром за 3 минуты» → кодовое слово УХОД.'
+      },
+      {
+        id: 'home', ico: '🏡', title: 'Эко-дом и осознанный быт', sub: 'LOC · Dish Drops · Glister',
+        items: 'Концентраты для дома и ухода, где 1 капля даёт вау-эффект чистоты без резкой химии.',
+        reels: 'Идея Reels: «Вау-тест за 10 секунд: как я убрала 5 бутылок химии с кухни» → кодовое слово ДОМ.'
+      },
+      {
+        id: 'tech', ico: '💧', title: 'Технологии для семьи', sub: 'eSpring · Atmosphere',
+        items: 'Системы чистой воды и воздуха — сильный премиальный контент для семейной аудитории.',
+        reels: 'Идея Reels: «Почему мы перестали покупать бутилированную воду» → кодовое слово ВОДА.'
+      }
+    ];
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (tg && tg.HapticFeedback) { try { tg.HapticFeedback.notificationOccurred('success'); } catch (e) {} }
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function copyText(txt, customMsg) {
+      const msg = customMsg || I18N[state.lang].copied;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => fallbackCopy(txt, msg));
+      } else {
+        fallbackCopy(txt, msg);
+      }
+    }
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openExternal(url) {
+      if (tg && url.startsWith('https://t.me/')) {
+        try {
+          tg.openTelegramLink(url);
+          if (url.indexOf(BOT_USER) !== -1) setTimeout(() => { try { tg.close(); } catch (e) {} }, 150);
+          return;
+        } catch (e) {}
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function triggerBot(startParam) {
+      const url = 'https://t.me/' + BOT_USER + '?start=' + startParam;
+      if (tg && typeof tg.openTelegramLink === 'function') {
+        try {
+          tg.openTelegramLink(url);
+          setTimeout(() => { try { tg.close(); } catch (e) {} }, 150);
+          return;
+        } catch (e) {}
+      }
+      toast('Переход в бот: /start ' + startParam);
+    }
+
+    function fmtMoney(kztAmount, curObj) {
+      const val = Math.round((kztAmount * curObj.k) / 100) * 100;
+      return val.toLocaleString('ru-RU') + ' ' + curObj.cur;
+    }
+
+    function getCurrentTier() {
+      if (!state.verified) return 0; // Старт
+      if (state.activeFirst >= 6) return 2; // Амбассадор
+      if (state.activeFirst >= 2) return 1; // Про-креатор
+      return 0;
+    }
+
+    function applyPrefs() {
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      document.documentElement.classList.toggle('large-font', state.largeFont);
+      document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️ Светлый' : '🌙 Тёмный';
+      document.getElementById('fontBtn').classList.toggle('active', state.largeFont);
+      document.getElementById('langSel').value = state.lang;
+      document.getElementById('hdrTitle').textContent = I18N[state.lang].hdr;
+    }
+
+    function renderPreviewBar() {
+      if (hasTgAuth) return '';
+      return '<div class="preview-bar">' +
+        '<span>👁️ Режим просмотра:</span>' +
+        '<div class="preview-pills">' +
+          '<button type="button" class="preview-pill ' + (!state.verified ? 'on' : '') + '" data-act="sim-lock">Новичок</button>' +
+          '<button type="button" class="preview-pill ' + (state.verified ? 'on' : '') + '" data-act="sim-active">Активный</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderStudioTab(t, cur) {
+      const badgeCls = state.verified ? 'status-ok' : (state.vstatus === 'pending' ? 'status-wait' : 'status-lock');
+      const badgeTxt = state.verified ? t.activeBadge : (state.vstatus === 'pending' ? t.waitBadge : t.lockBadge);
+      const tierIdx = getCurrentTier();
+      const tiers = [
+        { ico: '🌱', name: 'Старт', perk: 'Бокс + 2 рабочие ссылки' },
+        { ico: '🔥', name: 'Про-креатор', perk: 'Мини-команда + бонусы' },
+        { ico: '💎', name: 'Амбассадор', perk: 'Система 6×3 на полную' },
+        { ico: '✈️', name: 'Топ-продюсер', perk: 'Премии и путешествия' }
+      ];
+
+      // Авто-галочка 1-го шага, если бокс уже подтверждён в боте
+      const checksEffective = Object.assign({}, state.checks);
+      if (state.verified) checksEffective.c_box = true;
+      const done72 = CHECKLIST_72H.filter(x => !!checksEffective[x.id]).length;
+
+      const hero = '<section class="card ' + (state.verified ? 'card-green' : 'card-gold') + '">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+          '<span class="status-chip ' + badgeCls + '">' + badgeTxt + '</span>' +
+          '<span class="muted" style="font-size:0.72rem;">' + cur.flag + ' ' + cur.name + '</span>' +
+        '</div>' +
+        '<h1>' + t.hi + ', ' + escapeHtml(userName) + '! ✨</h1>' +
+        '<div class="muted">' + (userHandle ? escapeHtml(userHandle) + ' · ' : '') + 'Личная студия UGC & AI-креатора</div>' +
+
+        // 1. Лестница уровней креатора (как ShopMy Tiers)
+        '<div class="tiers-row">' +
+          tiers.map((tr, idx) =>
+            '<div class="tier-pill ' + (idx === tierIdx ? 'cur' : (idx < tierIdx ? 'reached' : '')) + '">' +
+              '<span class="tier-ico">' + tr.ico + '</span>' +
+              '<div>' + tr.name + '</div>' +
+            '</div>'
+          ).join('') +
+        '</div>' +
+        '<div class="muted" style="font-size:0.74rem;text-align:center;">Текущий фокус: <strong style="color:var(--text);">' + tiers[tierIdx].ico + ' ' + tiers[tierIdx].name + '</strong> — ' + tiers[tierIdx].perk + '</div>' +
+
+        '<div class="kpi-grid">' +
+          '<div class="kpi"><div class="kpi-val">' + state.teamTotal + '</div><div class="kpi-lbl">' + t.kpiTeam + '</div></div>' +
+          '<div class="kpi"><div class="kpi-val">' + state.activeFirst + ' / 6</div><div class="kpi-lbl">' + t.kpiActive + '</div></div>' +
+          '<div class="kpi"><div class="kpi-val">' + state.modDone + ' / 6</div><div class="kpi-lbl">' + t.kpiAcad + '</div></div>' +
+        '</div>' +
+      '</section>';
+
+      // 2. Челлендж недели WE Community
+      const challenge = '<section class="card card-pink">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+          '<span class="pill-badge">🔥 ЧЕЛЛЕНДЖ НЕДЕЛИ</span>' +
+          '<span class="muted" style="font-size:0.7rem;">15 минут</span>' +
+        '</div>' +
+        '<h2 style="margin-top:9px;">Сними 15-секундный обзор утреннего ритуала</h2>' +
+        '<p class="muted" style="margin:0 0 11px;">Покажи 1 любимый продукт из дома (витамины, уход или эко-средство) без идеального света — главное живо и честно. Скинь ролик в чат результатов и получи разбор от команды!</p>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn btn-primary" data-act="open-ext" data-val="' + RESULTS_CHAT + '">🏆 Чат результатов</button>' +
+          '<button type="button" class="btn btn-soft" data-act="go-tab" data-val="links">🔗 Взять ссылку</button>' +
+        '</div>' +
+      '</section>';
+
+      // 3. Для новичка — Вариант 1 активации; для активного — быстрая кнопка ссылок
+      const activation = !state.verified
+        ? '<section class="card card-gold">' +
+            '<span class="pill-badge">ГЛАВНОЕ · ЗАПУСК СТУДИИ</span>' +
+            '<h2 style="margin-top:9px;">🚀 Хочешь запустить студию на полную?</h2>' +
+            '<p class="muted" style="margin:0;">Собери свой стартовый контент-бокс (продукты для дома и первых честных обзоров) и подтверди его у куратора — сразу откроются 4 инструмента:</p>' +
+            '<div class="list-col">' +
+              '<div class="benefit-item"><div class="benefit-num">1</div><div><strong>Личные рабочие ссылки</strong> — на онлайн-магазин (−15% зрителям) и на этого бота 24/7.</div></div>' +
+              '<div class="benefit-item"><div class="benefit-num">2</div><div><strong>Командная система роста 6×3</strong> — платформа равномерно распределяет новых креаторов по мини-командам (6 → по 3) среди активных.</div></div>' +
+              '<div class="benefit-item"><div class="benefit-num">3</div><div><strong>Академия UGC и наставник</strong> — 6 модулей, 25 МК по ИИ и 7-дневный трекер с проверкой куратора.</div></div>' +
+              '<div class="benefit-item"><div class="benefit-num">4</div><div><strong>Материал для первых Reels</strong> — продукты под рукой, обзоры снимаются за 15 минут без неловких продаж.</div></div>' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;">' +
+              '<button type="button" class="btn btn-primary" data-act="go-tab" data-val="boxes">' + t.btnChooseBox + '</button>' +
+              '<button type="button" class="btn btn-green" data-act="bot" data-val="cabinet_verify">' + t.btnSendBox + '</button>' +
+            '</div>' +
+          '</section>'
+        : '';
+
+      // 4. Чек-лист «Первые 72 часа» + Бейджи (TrueLoyal)
+      const checklist = '<section class="card">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+          '<h2 style="margin:0;">✅ Чек-лист «Первые 72 часа»</h2>' +
+          '<span class="muted" style="font-weight:800;color:var(--green);">' + done72 + ' / 4</span>' +
+        '</div>' +
+        '<div class="pbar-wrap"><div class="pbar-fill" style="width:' + Math.round((done72 / 4) * 100) + '%;"></div></div>' +
+        '<div class="list-col">' +
+          CHECKLIST_72H.map(item => {
+            const isD = !!checksEffective[item.id];
+            return '<button type="button" class="check-item ' + (isD ? 'done' : '') + '" data-act="toggle-check" data-val="' + item.id + '">' +
+              '<span>' + item.title + '</span>' +
+              '<span class="check-box">' + (isD ? '✓' : '') + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="badges-strip">' +
+          CHECKLIST_72H.map(item => '<span class="badge-chip ' + (checksEffective[item.id] ? 'earned' : '') + '">' + item.badge + '</span>').join('') +
+        '</div>' +
+      '</section>';
+
+      const quick = '<section class="card">' +
+        '<h2>⚡ Переходы в бота</h2>' +
+        '<div class="btn-row" style="margin-bottom:8px;">' +
+          '<button type="button" class="btn btn-soft" data-act="bot" data-val="open_academy">' + t.btnAcademy + '</button>' +
+          '<button type="button" class="btn btn-soft" data-act="bot" data-val="open_mentor">' + t.btnMentor + '</button>' +
+        '</div>' +
+        '<button type="button" class="btn btn-soft" data-act="bot" data-val="ask_curator">' + t.btnAskCurator + '</button>' +
+      '</section>';
+
+      return hero + activation + challenge + checklist + quick;
+    }
+
+    function renderLinksTab(t) {
+      const botBlock = state.verified
+        ? '<div class="link-url">' + escapeHtml(state.botRef) + '</div>' +
+          '<button type="button" class="btn btn-green" data-act="copy-bot">📋 Скопировать ссылку на бота</button>'
+        : '<div class="locked-overlay">🔒 Личная ссылка на бота откроется сразу после подтверждения контент-бокса у куратора.</div>' +
+          '<button type="button" class="btn btn-green" data-act="bot" data-val="cabinet_verify">' + t.btnSendBox + '</button>';
+
+      const shopBlock = state.shopUrl
+        ? '<div class="link-url">' + escapeHtml(state.shopUrl) + '</div>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn btn-green" data-act="copy-shop">📋 Скопировать</button>' +
+            '<button type="button" class="btn btn-soft" data-act="bot" data-val="cabinet_shop">✏️ Изменить</button>' +
+          '</div>'
+        : '<div class="locked-overlay">Ссылка на магазин ещё не добавлена — вставьте её один раз, и бот будет автоматически подставлять её вашим зрителям.</div>' +
+          '<button type="button" class="btn btn-soft" data-act="bot" data-val="cabinet_shop">🛍️ Добавить ссылку на магазин</button>';
+
+      const bioTemplate = '✨ Умное потребление, энергия и UGC-контент с ИИ\n🧬 Бесплатный подбор витаминов и Body Guru 2026\n👇 Забирай в моём боте:\n' + (state.verified ? state.botRef : 'https://t.me/' + BOT_USER);
+
+      const smartLinks = [
+        { ico: '🔥', title: 'Ответ под Reels про Body Guru', sub: 'Готовый текст + твоя ссылка в бот', text: 'Привет! Лови бесплатный трекер стройности Body Guru 2026 (калькулятор, правило тарелки и 28 дней) 👇\n' + state.botRef },
+        { ico: '🧬', title: 'Ответ под Reels про витамины', sub: 'На бесплатный подбор Nutrilite', text: 'Привет! Вот ссылка на 2-минутный подбор витаминов и нормы белка под твои задачи 👇\n' + state.botRef },
+        { ico: '🎬', title: 'Ответ под Reels «Как стать UGC»', sub: 'На тест «Какой ты UGC-креатор?»', text: 'Привет! Пройди 60-секундный тест в нашем боте — он покажет твой формат UGC-роликов и план старта 👇\n' + state.botRef }
+      ];
+
+      return '<section class="card card-green">' +
+          '<span class="pill-badge pill-green">2 ГЛАВНЫЕ ССЫЛКИ КРЕАТОРА</span>' +
+          '<h2 style="margin-top:10px;">🤖 Твоя ссылка на бота (воронка 24/7)</h2>' +
+          '<p class="muted" style="margin:0 0 10px;">Зрители проходят тесты, марафон Body Guru 2026 и автоматически закрепляются за тобой.</p>' +
+          '<div class="link-card">' + botBlock + '</div>' +
+        '</section>' +
+
+        // 4. Кнопки для Reels / Stories в 1 клик (как LTK DM)
+        '<section class="card card-gold">' +
+          '<span class="pill-badge">⚡ БЫСТРЫЕ ОТВЕТЫ ДЛЯ REELS / THREADS</span>' +
+          '<h2 style="margin-top:10px;">Отправляй в директ за 1 секунду</h2>' +
+          '<p class="muted" style="margin:0 0 10px;">Когда зритель пишет кодовое слово под роликом — нажми «Копировать» и сразу отправь готовый ответ со своей ссылкой:</p>' +
+          (state.verified
+            ? '<div class="list-col">' +
+                smartLinks.map((sl, i) =>
+                  '<div class="smart-row">' +
+                    '<div style="min-width:0;"><div style="font-size:0.8rem;font-weight:800;">' + sl.ico + ' ' + sl.title + '</div><div class="muted" style="font-size:0.72rem;">' + sl.sub + '</div></div>' +
+                    '<button type="button" class="smart-copy" data-act="copy-smart" data-idx="' + i + '">Копировать</button>' +
+                  '</div>'
+                ).join('') +
+              '</div>'
+            : '<div class="locked-overlay">🔒 Быстрые ответы с вашей персональной ссылкой откроются сразу после подтверждения контент-бокса.</div>') +
+        '</section>' +
+
+        '<section class="card">' +
+          '<h2>✍️ Готовая шапка для Instagram / Threads</h2>' +
+          '<div class="link-card">' +
+            '<div style="font-size:0.78rem;white-space:pre-line;">' + escapeHtml(bioTemplate) + '</div>' +
+            '<button type="button" class="btn btn-soft" data-act="copy-bio">📋 Скопировать шапку профиля</button>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<h2>🛍️ Твоя ссылка на онлайн-магазин (−15%)</h2>' +
+          '<div class="link-card">' + shopBlock + '</div>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<h2>📞 Контакты для зрителей</h2>' +
+          '<p class="muted" style="margin:0 0 10px;">Сейчас указано: <strong style="color:var(--text);">' + escapeHtml(state.contact || 'не указано') + '</strong></p>' +
+          '<button type="button" class="btn btn-soft" data-act="bot" data-val="cabinet_contact">✏️ Обновить контакты в боте</button>' +
+        '</section>';
+    }
+
+    function renderTeamTab(t, cur) {
+      const filled = Math.max(0, Math.min(6, state.activeFirst));
+      const pct = Math.round((filled / 6) * 100);
+      let slotsHtml = '';
+      for (let i = 1; i <= 6; i++) {
+        const isOn = i <= filled;
+        slotsHtml += '<div class="slot ' + (isOn ? 'filled' : '') + '">' +
+          '<span class="slot-icon">' + (isOn ? '🌟' : '➕') + '</span>' +
+          '<div class="slot-name">Слот ' + i + '</div>' +
+          '<div class="slot-sub">' + (isOn ? 'Активный креатор' : 'Свободно') + '</div>' +
+        '</div>';
+      }
+
+      // Расчёт «Калькулятора мечты» (ориентиры 2026 в KZT -> автоконвертация в валюту страны)
+      const cClients = state.calcClients;
+      const cCreators = state.calcCreators;
+      const estKzt = (cClients * 8500) + (cCreators * 26000) + (cCreators >= 6 ? 150000 : (cCreators >= 3 ? 60000 : 0));
+      let estTier = '🌱 Старт';
+      if (estKzt >= 900000) estTier = '💎 Амбассадор';
+      else if (estKzt >= 220000) estTier = '🔥 Про-креатор';
+
+      return '<section class="card card-green">' +
+          '<span class="pill-badge pill-green">КОМАНДНАЯ СИСТЕМА РОСТА 6×3</span>' +
+          '<h2 style="margin-top:10px;">👥 Твоя основная группа (6 мест)</h2>' +
+          '<p class="muted" style="margin:0;">Активных креаторов: <strong style="color:var(--green);">' + filled + ' из 6</strong> · Всего в боте по твоей ссылке: <strong style="color:var(--text);">' + state.teamTotal + '</strong></p>' +
+          '<div class="pbar-wrap"><div class="pbar-fill" style="width:' + pct + '%;"></div></div>' +
+          '<div class="slots-grid">' + slotsHtml + '</div>' +
+          '<p class="muted" style="margin:6px 0 0;font-size:0.77rem;">Как только твоя основная группа из 6 активных креаторов укомплектована, система автоматически и равномерно направляет следующих новичков в мини-команды <strong>по 3 человека</strong> под твоих активных креаторов — чтобы росла вся команда!</p>' +
+        '</section>' +
+
+        // 2. Интерактивный «Калькулятор мечты»
+        '<section class="card card-gold">' +
+          '<span class="pill-badge">💫 КАЛЬКУЛЯТОР МЕЧТЫ (' + cur.flag + ' ' + cur.cur + ')</span>' +
+          '<h2 style="margin-top:10px;">Посчитай свой ориентир дохода</h2>' +
+          '<div style="margin-top:10px;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;"><span>Заказов по моим обзорам в месяц</span><span style="color:var(--green);">' + cClients + '</span></div>' +
+            '<input type="range" min="1" max="20" value="' + cClients + '" data-slider="clients" />' +
+          '</div>' +
+          '<div style="margin-top:10px;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;"><span>Активных креаторов в команде (6×3)</span><span style="color:var(--green);">' + cCreators + '</span></div>' +
+            '<input type="range" min="0" max="24" value="' + cCreators + '" data-slider="creators" />' +
+          '</div>' +
+          '<div class="calc-result">' +
+            '<div class="muted" style="font-size:0.74rem;">Ориентир ежемесячного дохода</div>' +
+            '<div class="calc-num">≈ ' + fmtMoney(estKzt, cur) + '</div>' +
+            '<div style="font-size:0.76rem;font-weight:700;margin-top:4px;">Уровень: ' + estTier + '</div>' +
+          '</div>' +
+          '<p class="muted" style="font-size:0.68rem;margin:8px 0 0;">* Расчёт является ориентировочным на основе официальной модели 2026 года; фактический доход зависит от личной активности и объёма заказов.</p>' +
+        '</section>';
+    }
+
+    function renderBoxesTab(t, cur) {
+      const cards = BOXES.map(b => {
+        const isOpen = state.openBox === b.id;
+        return '<article class="box-card ' + (isOpen ? 'open' : '') + '" data-act="toggle-box" data-val="' + b.id + '">' +
+          '<div class="box-head">' +
+            '<div class="box-left">' +
+              '<div class="box-ico">' + b.ico + '</div>' +
+              '<div><div style="font-weight:800;font-size:0.9rem;">' + b.title + '</div><div class="muted" style="font-size:0.74rem;">' + b.sub + '</div></div>' +
+            '</div>' +
+            '<span class="muted" style="font-weight:800;">' + (isOpen ? '▲' : '▼') + '</span>' +
+          '</div>' +
+          (isOpen
+            ? '<div class="box-body">' +
+                '<div><strong>Что обычно входит:</strong> <span class="muted">' + b.items + '</span></div>' +
+                '<div style="background:var(--card-soft);border-radius:11px;padding:9px 11px;">🎬 ' + b.reels + '</div>' +
+                '<div class="btn-row">' +
+                  '<button type="button" class="btn btn-green" data-act="bot" data-val="cabinet_verify">✅ Я собрала бокс</button>' +
+                  '<button type="button" class="btn btn-soft" data-act="bot" data-val="ask_curator">💬 Подобрать</button>' +
+                '</div>' +
+              '</div>'
+            : '') +
+        '</article>';
+      }).join('');
+
+      return '<section class="card card-gold">' +
+          '<span class="pill-badge">СТАРТОВЫЙ КОНТЕНТ-БОКС</span>' +
+          '<h2 style="margin-top:10px;">🎁 Выбери своё направление контента</h2>' +
+          '<p class="muted" style="margin:0;">Не нужно закупать лишнее: ты выбираешь то, чем реально пользуешься дома (ориентир <strong>' + cur.box + '</strong>), снимаешь живые обзоры и открываешь все инструменты студии.</p>' +
+        '</section>' + cards;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function renderBottomNav(t) {
+      const items = [
+        { id: 'studio', ico: '⚡', lbl: t.tabs[0] },
+        { id: 'links', ico: '🔗', lbl: t.tabs[1] },
+        { id: 'team', ico: '👥', lbl: t.tabs[2] },
+        { id: 'boxes', ico: '🎁', lbl: t.tabs[3] }
+      ];
+      document.getElementById('bottomNav').innerHTML = items.map(it =>
+        '<button type="button" class="nav-item ' + (state.tab === it.id ? 'active' : '') + '" data-act="go-tab" data-val="' + it.id + '">' +
+          '<span class="ico">' + it.ico + '</span><span>' + it.lbl + '</span>' +
+        '</button>'
+      ).join('');
+    }
+
+    function render() {
+      applyPrefs();
+      const t = I18N[state.lang] || I18N.ru;
+      const cur = CURRENCY[state.country] || CURRENCY.KG;
+      renderBottomNav(t);
+
+      let body = renderPreviewBar();
+      if (state.tab === 'studio') body += renderStudioTab(t, cur);
+      else if (state.tab === 'links') body += renderLinksTab(t);
+      else if (state.tab === 'team') body += renderTeamTab(t, cur);
+      else if (state.tab === 'boxes') body += renderBoxesTab(t, cur);
+
+      document.getElementById('app').innerHTML = body;
+    }
+
+    document.addEventListener('click', function (e) {
+      const el = e.target.closest('[data-act]');
+      if (!el) return;
+      const act = el.getAttribute('data-act');
+      const val = el.getAttribute('data-val');
+
+      if (act === 'go-tab') {
+        state.tab = val; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (act === 'toggle-box') {
+        if (e.target.closest('button')) return;
+        state.openBox = state.openBox === val ? null : val; render();
+      } else if (act === 'toggle-check') {
+        state.checks[val] = !state.checks[val];
+        try { localStorage.setItem('we_studio_72h', JSON.stringify(state.checks)); } catch (er) {}
+        render();
+        if (state.checks[val]) toast('Бейдж открыт! Так держать ✨');
+      } else if (act === 'copy-bot') {
+        copyText(state.botRef);
+      } else if (act === 'copy-shop') {
+        copyText(state.shopUrl);
+      } else if (act === 'copy-bio') {
+        const bio = '✨ Умное потребление, энергия и UGC-контент с ИИ\n🧬 Бесплатный подбор витаминов и Body Guru 2026\n👇 Забирай в моём боте:\n' + (state.verified ? state.botRef : 'https://t.me/' + BOT_USER);
+        copyText(bio, 'Шапка профиля скопирована ✨');
+      } else if (act === 'copy-smart') {
+        const idx = Number(el.getAttribute('data-idx'));
+        const msgs = [
+          'Привет! Лови бесплатный трекер стройности Body Guru 2026 (калькулятор, правило тарелки и 28 дней) 👇\n' + state.botRef,
+          'Привет! Вот ссылка на 2-минутный подбор витаминов и нормы белка под твои задачи 👇\n' + state.botRef,
+          'Привет! Пройди 60-секундный тест в нашем боте — он покажет твой формат UGC-роликов и план старта 👇\n' + state.botRef
+        ];
+        copyText(msgs[idx] || state.botRef, 'Готовый ответ со ссылкой скопирован ✨');
+      } else if (act === 'open-ext') {
+        openExternal(val);
+      } else if (act === 'bot') {
+        triggerBot(val);
+      } else if (act === 'sim-lock') {
+        state.verified = false; state.vstatus = 'none'; state.activeFirst = 0; state.teamTotal = 0; render();
+      } else if (act === 'sim-active') {
+        state.verified = true; state.vstatus = 'approved'; state.activeFirst = 3; state.teamTotal = 7; state.modDone = 4;
+        state.shopUrl = 'https://www.kz.amway.com/ru/login/register/vip/abo/8737627';
+        render();
+      }
+    });
+
+    document.addEventListener('input', function (e) {
+      const sld = e.target.getAttribute('data-slider');
+      if (sld === 'clients') {
+        state.calcClients = Number(e.target.value); render();
+      } else if (sld === 'creators') {
+        state.calcCreators = Number(e.target.value); render();
+      }
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('we_studio_theme_v2', state.theme);
+      applyPrefs();
+      toast(state.theme === 'dark' ? 'Тёмная тема включена 🌙' : 'Светлая тема включена ☀️');
+    });
+    document.getElementById('fontBtn').addEventListener('click', function () {
+      state.largeFont = !state.largeFont;
+      localStorage.setItem('we_studio_font', state.largeFont ? '1' : '0');
+      applyPrefs();
+    });
+    document.getElementById('langSel').addEventListener('change', function () {
+      state.lang = this.value; render();
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>

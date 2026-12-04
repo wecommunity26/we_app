@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nutrilite Эксперт · Клинический подбор</title>
+  <script async src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #F6F8F7;
+      --card: #FFFFFF;
+      --text: #111916;
+      --muted: #5C6B65;
+      --border: #E2EAE6;
+      --neo-green: #00D68F;
+      --neo-cyan: #00B8D9;
+      --neo-glow: rgba(0, 214, 143, 0.18);
+      --deep-emerald: #0B4F3A;
+      --soft-mint: #EBF9F4;
+      --warn-bg: #FFF9EB;
+      --warn-border: #F5D076;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      padding: 16px 14px 48px;
+    }
+
+    .top-neo-bar {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--neo-green), var(--neo-cyan), var(--neo-green));
+      border-radius: 99px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 12px var(--neo-glow);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--deep-emerald);
+      background: var(--soft-mint);
+      border: 1px solid rgba(0, 214, 143, 0.45);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .brand-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--neo-green);
+      box-shadow: 0 0 8px var(--neo-green);
+    }
+    .step-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 24px rgba(17, 25, 22, 0.04);
+      position: relative;
+    }
+    .card.neo-frame {
+      border: 1px solid rgba(0, 214, 143, 0.55);
+      box-shadow: 0 8px 28px rgba(0, 214, 143, 0.10);
+    }
+
+    .label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .country-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .country-btn.active {
+      background: var(--soft-mint);
+      border-color: var(--neo-green);
+      color: var(--deep-emerald);
+      box-shadow: 0 0 0 2px rgba(0, 214, 143, 0.16);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .field {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .field:focus-within {
+      border-color: var(--neo-green);
+      background: #FFFFFF;
+    }
+    .field span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .field input, .field select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .progress-wrap {
+      background: #E6ECE9;
+      height: 5px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 12%;
+      background: linear-gradient(90deg, var(--neo-green), var(--neo-cyan));
+      border-radius: 99px;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 10px var(--neo-green);
+    }
+
+    .bio-box {
+      background: linear-gradient(135deg, #F0FBF7 0%, #F2F9FC 100%);
+      border-left: 3px solid var(--neo-green);
+      border-top: 1px solid rgba(0, 214, 143, 0.3);
+      border-right: 1px solid rgba(0, 184, 217, 0.25);
+      border-bottom: 1px solid rgba(0, 214, 143, 0.3);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #14362B;
+      animation: fadeIn 0.25s ease;
+    }
+    .bio-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--deep-emerald);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover, .opt-btn:active {
+      border-color: var(--neo-green);
+      background: var(--soft-mint);
+    }
+    .opt-score {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 3px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #0D5C43 0%, #093E2D 100%);
+      color: #FFFFFF;
+      border: 1px solid var(--neo-green);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(13, 92, 67, 0.22);
+      margin-top: 6px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-order {
+      width: 100%;
+      background: linear-gradient(135deg, #00B87C 0%, #008F61 100%);
+      color: #FFFFFF;
+      border: 1px solid #5EFFC8;
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 184, 124, 0.28);
+      margin-bottom: 8px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--deep-emerald);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .score-ring {
+      width: 74px; height: 74px;
+      border-radius: 50%;
+      border: 3px solid var(--neo-green);
+      box-shadow: 0 0 18px rgba(0, 214, 143, 0.28), inset 0 0 10px rgba(0, 214, 143, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+    .score-num { font-size: 22px; font-weight: 800; color: var(--deep-emerald); line-height: 1; }
+    .score-sub { font-size: 10px; color: var(--muted); font-weight: 600; }
+
+    .tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #EBF0EE;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .tier-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tier-tab.active {
+      background: #FFFFFF;
+      color: var(--deep-emerald);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 0 0 1.5px var(--neo-green);
+    }
+
+    .prod-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 11px;
+      position: relative;
+      overflow: hidden;
+    }
+    .prod-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 12px; bottom: 12px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--neo-green), var(--neo-cyan));
+      border-radius: 0 4px 4px 0;
+    }
+    .prod-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      padding-left: 6px;
+    }
+    .prod-meta {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      padding-left: 6px;
+    }
+    .prod-row b { color: var(--deep-emerald); font-weight: 600; }
+    .dose-pill {
+      display: inline-block;
+      background: var(--soft-mint);
+      border: 1px solid rgba(0, 214, 143, 0.45);
+      color: var(--deep-emerald);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin: 2px 0;
+    }
+
+    .phase-alert {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: #5C4308;
+      margin-bottom: 14px;
+    }
+
+    .order-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1FBF7 100%);
+      border: 1.5px solid var(--neo-green);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 26px rgba(0, 214, 143, 0.14);
+    }
+    .order-box-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--deep-emerald);
+      margin-bottom: 6px;
+    }
+    .order-box-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .hidden { display: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="top-neo-bar"></div>
+
+  <div class="header">
+    <div class="brand-badge"><span class="brand-dot"></span> NUTRILITE ЭКСПЕРТ · NAQ</div>
+    <div class="step-counter" id="stepCounter">Профиль</div>
+  </div>
+
+  <!-- ЭКРАН 1: ПРОФИЛЬ И СТРАНА -->
+  <section id="screenProfile">
+    <h1>Клинический подбор нутриентов</h1>
+    <p class="subtitle">Оценка скрытых дефицитов по международной шкале NAQ, биохимии симптомов и вашей суточной норме белка.</p>
+
+    <div class="card neo-frame">
+      <span class="label">1. Выберите рынок (наличие позиций)</span>
+      <div class="country-grid">
+        <div class="country-btn active" id="btn_KG" onclick="selectCountry('KG', this)">🇰🇬 Кыргызстан</div>
+        <div class="country-btn" id="btn_KZ" onclick="selectCountry('KZ', this)">🇰🇿 Казахстан</div>
+        <div class="country-btn" id="btn_RU" onclick="selectCountry('RU', this)">🇷🇺 Россия</div>
+      </div>
+
+      <span class="label">2. Антропометрия для расчёта дозировок</span>
+      <div class="input-row">
+        <div class="field">
+          <span>Ваш вес (кг)</span>
+          <input type="number" id="userWeight" value="62" min="35" max="200" />
+        </div>
+        <div class="field">
+          <span>Пол</span>
+          <select id="userGender">
+            <option value="F">Женский</option>
+            <option value="M">Мужской</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startQuiz()">Начать диагностику (8 вопросов) →</button>
+  </section>
+
+  <!-- ЭКРАН 2: ИНТЕРАКТИВНЫЙ КВИЗ С ОБЪЯСНЕНИЕМ "ПОЧЕМУ" -->
+  <section id="screenQuiz" class="hidden">
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="bioFeedback" class="bio-box hidden">
+      <div class="bio-title">🔬 Биохимическая связь · Почему это важно</div>
+      <div id="bioFeedbackText"></div>
+    </div>
+
+    <div class="card">
+      <span class="label" id="qSystemLabel">Система 1 из 8</span>
+      <h1 id="qTitle" style="font-size: 18px; margin-bottom: 14px;"></h1>
+      <div id="qOptions"></div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: ОПЦИОНАЛЬНЫЕ АНАЛИЗЫ -->
+  <section id="screenLabs" class="hidden">
+    <div id="bioFeedbackFinal" class="bio-box">
+      <div class="bio-title">🔬 Итог функциональной оценки</div>
+      <div id="bioFeedbackFinalText"></div>
+    </div>
+
+    <div class="card neo-frame">
+      <span class="label">Опционально · Лабораторные маркеры</span>
+      <h1 style="font-size: 18px;">Есть свежие анализы?</h1>
+      <p class="subtitle" style="margin-bottom: 12px;">Если анализов нет — просто нажмите «Сформировать протокол», система уже выявила приоритеты по шкале NAQ.</p>
+
+      <div class="input-row">
+        <div class="field">
+          <span>Витамин D (нг/мл)</span>
+          <input type="number" id="labVitD" placeholder="напр. 26" />
+        </div>
+        <div class="field">
+          <span>Ферритин (мкг/л)</span>
+          <input type="number" id="labFerritin" placeholder="напр. 22" />
+        </div>
+      </div>
+      <div class="input-row" style="margin-top: 8px;">
+        <div class="field">
+          <span>Общий белок (г/л)</span>
+          <input type="number" id="labProtein" placeholder="напр. 69" />
+        </div>
+        <div class="field">
+          <span>ТТГ (мЕд/л)</span>
+          <input type="number" step="0.1" id="labTsh" placeholder="напр. 2.4" />
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="finishDiagnosis()">Сформировать персональный протокол →</button>
+  </section>
+
+  <!-- ЭКРАН 4: РЕЗУЛЬТАТ, 3 ПАКЕТА, КАРТОЧКИ И ОФОРМЛЕНИЕ ЗАКАЗА -->
+  <section id="screenResult" class="hidden">
+    <div class="card neo-frame">
+      <div class="score-hero">
+        <div>
+          <span class="label" id="resMarketBadge">РЫНОК KG · ВЕС 62 КГ</span>
+          <h1 style="font-size: 19px; margin-bottom: 4px;">Ваш индекс ресурса</h1>
+          <p class="subtitle" style="margin-bottom: 0;" id="resProteinGoal">Норма белка: ~68 г/сутки</p>
+        </div>
+        <div class="score-ring">
+          <div class="score-num" id="resScoreNum">74</div>
+          <div class="score-sub">из 100</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="phaseAlertBox" class="phase-alert hidden">
+      <b>⚠️ Фазность протокола (Этап 1 — ЖКТ и печень):</b> выявлена нагрузка на желчеотток и пищеварение. Первые 10–14 дней сделайте акцент на <i>Печень актив</i> и <i>Пищевые волокна</i>, чтобы витамины и железо полноценно усвоились.
+    </div>
+
+    <div class="tier-tabs">
+      <button class="tier-tab" id="tab_base" onclick="switchTier('base')">🟢 База</button>
+      <button class="tier-tab active" id="tab_optimum" onclick="switchTier('optimum')">🔵 Оптимум</button>
+      <button class="tier-tab" id="tab_maximum" onclick="switchTier('maximum')">🟣 Максимум</button>
+    </div>
+
+    <div id="productsContainer"></div>
+
+    <!-- БЛОК ОФОРМЛЕНИЯ ЗАКАЗА ПО РЕФЕРАЛЬНОЙ ССЫЛКЕ ПРИГЛАСИТЕЛЯ -->
+    <div class="order-box">
+      <div class="order-box-title">🛒 Оформить заказ как умный потребитель</div>
+      <div class="order-box-desc" id="refConsultantLabel">
+        Зарегистрируйтесь бесплатно по рекомендации вашего наставника WE Community и закажите выбранный набор Nutrilite напрямую со скидкой клиента.
+      </div>
+      <button class="btn-order" onclick="openReferralOrder()">Перейти к заказу по рекомендации →</button>
+      <button class="btn-primary" onclick="sendResultToBot()">📲 Сохранить протокол в бот и отправить клиенту</button>
+    </div>
+
+    <button class="btn-secondary" onclick="location.reload()">🔄 Пройти диагностику заново</button>
+  </section>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramCountry = (urlParams.get('country') || 'KG').toUpperCase();
+    const paramRefUrl = urlParams.get('ref_url') || '';
+    const paramRefName = urlParams.get('ref_name') || '';
+
+    // Резервные ссылки по рынкам, если пользователь зашёл без персональной ссылки пригласителя
+    const DEFAULT_REF_URLS = {
+      KG: 'https://www.kz.amway.com/',
+      KZ: 'https://www.kz.amway.com/',
+      RU: 'https://www.amway.ru/'
+    };
+
+    let state = {
+      country: ['KG', 'KZ', 'RU'].includes(paramCountry) ? paramCountry : 'KG',
+      weight: 62,
+      gender: 'F',
+      qIndex: 0,
+      scores: {},
+      tier: 'optimum',
+      refUrl: paramRefUrl,
+      refName: paramRefName
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('btn_' + state.country);
+      if (btn) selectCountry(state.country, btn);
+      if (state.refName) {
+        document.getElementById('refConsultantLabel').innerHTML =
+          `Ваш рекомендатель: <b>${state.refName}</b>. Перейдите по персональной ссылке ниже, чтобы оформить кабинет умного потребителя и заказать набор Nutrilite со скидкой.`;
+      }
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
+    });
+
+    const QUESTIONS = [
+      {
+        sys: 'gi',
+        label: '1 из 8 · ЖКТ и желчеотток',
+        q: 'Бывают ли тяжесть после еды, вздутие, налёт на языке утром или нестабильный стул?',
+        opts: [
+          ['Никогда', 0, 'Слизистая ЖКТ и ферменты готовы полноценно усваивать витамины, минералы и белок.'],
+          ['Редко, после плотной еды', 1, 'Даже эпизодический застой желчи снижает всасывание жирорастворимых витаминов D, E и Омега-3 на 25–30%.'],
+          ['Часто (несколько раз в неделю)', 2, 'При вздутии и вялом желчеоттоке комплексы железа и минералов проходят транзитом — начинать нужно с поддержки печени и клетчатки.'],
+          ['Постоянно', 3, 'Приоритет Этапа 1: без восстановления желчеоттока и микробиоты нутрицевтики не дадут полного эффекта.']
+        ]
+      },
+      {
+        sys: 'stress',
+        label: '2 из 8 · Стресс и кофеин',
+        q: 'Как часто вы испытываете нервное напряжение, судороги в икрах или пьёте 2+ чашки кофе в день?',
+        opts: [
+          ['Спокойный ритм', 0, 'Базовый расход магния и витаминов группы B находится в пределах физиологической нормы.'],
+          ['Умеренный стресс, 1–2 кофе', 1, 'Кофеин и выброс кортизола усиливают выведение внутриклеточного магния и витамина C через почки.'],
+          ['Высокий стресс / 3+ кофе', 2, 'При высоком стрессе и кофеине магний расходуется в 2 раза быстрее, истощая нервную систему и сосуды.'],
+          ['Постоянное напряжение и спазмы', 3, 'Выраженный дефицит магния и B-комплекса блокирует синтез серотонина и мелатонина — нужна вечерняя коррекция.']
+        ]
+      },
+      {
+        sys: 'sleep',
+        label: '3 из 8 · Качество сна',
+        q: 'Насколько легко вы засыпаете и чувствуете ли бодрость утром?',
+        opts: [
+          ['Сплю глубоко, встаю легко', 0, 'Циркадные ритмы и ночная выработка мелатонина работают синхронно.'],
+          ['Долго засыпаю от мыслей', 1, 'Вечерний кортизол мешает переходу в глубокую фазу сна, где восстанавливаются клетки и иммунитет.'],
+          ['Просыпаюсь ночью, утром разбитость', 2, 'Поверхностный сон сигнализирует о нехватке магния, B6 и вечерней аминокислотной поддержки.'],
+          ['Хронический недосып', 3, 'При дефиците глубокого сна организм живёт в режиме катаболизма и расходует запасы белка и ферритина.']
+        ]
+      },
+      {
+        sys: 'energy',
+        label: '4 из 8 · Энергия и скрытый железодефицит',
+        q: 'Бывают ли утренняя слабость, спад сил после 14:00 или одышка при подъёме по лестнице?',
+        opts: [
+          ['Энергии хватает до вечера', 0, 'Митохондрии и перенос кислорода к тканям работают стабильно.'],
+          ['К вечеру сильно выдыхаюсь', 1, 'Снижение дневного тонуса часто связано с дефицитом коферментов группы B и белка в завтраке.'],
+          ['Спад сил уже после обеда', 2, 'Классический маркер латентного дефицита ферритина или B12, даже если гемоглобин в поликлинике «в норме».'],
+          ['Слабость с самого утра', 3, 'Высокий риск истощения депо железа и белка — требуется целевая поддержка и контроль ферритина.']
+        ]
+      },
+      {
+        sys: 'sun',
+        label: '5 из 8 · Солнце и иммунный барьер',
+        q: 'Сколько времени вы бываете на открытом солнце и как часто ловите простуды?',
+        opts: [
+          ['Часто на солнце, болею редко', 0, 'В наших широтах с октября по апрель синтез витамина D в коже всё равно снижается почти до нуля.'],
+          ['Офис / дом, 1–2 ОРВИ в год', 1, 'При дефиците солнца уровень 25(OH)D опускается ниже 30 нг/мл — иммунные Т-клетки работают вполсилы.'],
+          ['Почти без солнца, частые простуды', 2, 'Витамин D3 и цинк критичны для защиты слизистых оболочек и быстрой реакции врождённого иммунитета.'],
+          ['Постоянно в помещении, долго болею', 3, 'Выраженный дефицит витамина D3, витамина C и фитонутриентов ослабляет антиоксидантную защиту.']
+        ]
+      },
+      {
+        sys: 'eyes',
+        label: '6 из 8 · Нагрузка на глаза и Омега-3',
+        q: 'Сколько часов в день вы смотрите в экран телефона/ноутбука и как часто едите морскую рыбу?',
+        opts: [
+          ['Экран менее 3 ч, рыба 2 раза в неделю', 0, 'Сетчатка глаза и мембраны клеток получают достаточную защиту Омега-3 и лютеином.'],
+          ['Экран 4–6 ч, рыба редко', 1, 'Синий спектр экранов истощает макулярный пигмент сетчатки (лютеин), вызывая сухость и усталость глаз к вечеру.'],
+          ['Экран 7+ ч, рыбу почти не ем', 2, 'Без морской рыбы индекс Омега-3 падает ниже 4% — страдают сосуды, концентрация внимания и острота зрения.'],
+          ['Экран 9+ ч, резь и сухость в глазах', 3, 'Высокая оксидативная нагрузка на зрительный нерв: необходима связка Омега-3 + Черника с лютеином.']
+        ]
+      },
+      {
+        sys: 'diet',
+        label: '7 из 8 · Белок и 5 цветов фитонутриентов',
+        q: 'Съедаете ли вы ежедневно свою норму белка и 400–500 г разноцветных овощей и зелени?',
+        opts: [
+          ['Да, белок и овощи каждый день', 0, 'Отличный пищевой фундамент: аминокислоты и растительные полифенолы регулярно поступают с едой.'],
+          ['Белка хватает, овощей мало', 1, 'Нехватка 5 цветовых групп фитонутриентов снижает защиту клеток от свободных радикалов.'],
+          ['Много углеводов, мало белка', 2, 'Из белка строятся все ферменты, антитела и транспортный ферритин — при нехватке белка витамины не усваиваются.'],
+          ['Хаотичное питание, дефицит и белка, и овощей', 3, 'Выраженный нутритивный пробел: основу программы обязательно должны составить Протеин и Double X / Дейли.']
+        ]
+      },
+      {
+        sys: 'beauty',
+        label: '8 из 8 · Волосы, кожа, ногти и коллаген',
+        q: 'Замечаете ли выпадение волос, ломкость ногтей, сухость кожи или хруст в суставах?',
+        opts: [
+          ['Всё в отличном состоянии', 0, 'Синтез собственного коллагена и кератина полностью обеспечен ресурсами.'],
+          ['Сезонная сухость кожи', 1, 'Кожа и волосы получают нутриенты по остаточному принципу — после сердца, мозга и печени.'],
+          ['Выпадают волосы / слоятся ногти', 2, 'Организм экономит аминокислоты, биотин, цинк и железо, отключая питание волосяных фолликулов.'],
+          ['Сильное выпадение волос и сухость', 3, 'Требуется реконструкция изнутри: аминокислоты (Протеин) + Биотин C плюс + Омега-3.']
+        ]
+      }
+    ];
+
+    const PRODUCTS = {
+      liver: {
+        name: 'Печень актив (Liver Active) Nutrilite',
+        why: 'Запускает мягкий желчеотток и защищает клетки печени, чтобы жирорастворимые витамины и минералы полноценно усваивались.',
+        form: 'Таблетки (расторопша, одуванчик, куркума + витамины группы B)',
+        dose: () => 'по 1 таблетке 2 раза в день (2 табл./сутки)',
+        time: 'Утро и Обед — во время еды',
+        effect: 'Через 10–14 дней: уходит тяжесть после еды, появляется утренняя лёгкость.'
+      },
+      fiber: {
+        name: 'Смесь пищевых волокон с инулином Nutrilite',
+        why: 'Питает полезную микробиоту кишечника и мягко выводит продукты обмена.',
+        form: 'Растворимый порошок в саше-стиках без вкуса',
+        dose: () => 'по 1 саше-стику в день (в стакане воды)',
+        time: 'Утро — за 15 минут до завтрака',
+        effect: 'Через 5–7 дней: комфортное пищеварение и уменьшение вздутия.'
+      },
+      protein: {
+        name: 'Протеиновый порошок на растительной основе Nutrilite',
+        why: '9 незаменимых аминокислот без сахара — строительный фундамент для иммунитета, волос, ферментов и переноса железа.',
+        form: 'Порошок (изолят сои, пшеницы и гороха)',
+        dose: (w) => `по ${w < 65 ? 1 : 2} мерной ложке в день (норма белка ~${Math.round(w * 1.1)} г/сут)`,
+        time: 'Утро — в завтрак, кашу, смузи или воду',
+        effect: 'Через 1–2 недели: ровная сытость без тяги к сладкому; через 4–6 недель: укрепление волос.'
+      },
+      double_x: {
+        name: 'DOUBLE X™ Поливитамины + минералы + фитонутриенты',
+        why: 'Максимальная клеточная защита: 12 витаминов, 10 минералов и 22 концентрата растений из 5 цветовых групп.',
+        form: '3 вида таблеток в индивидуальных фольгированных блоках',
+        dose: () => 'по 1 таблетке каждого из 3 видов 2 раза в день',
+        time: 'Утро и Обед — строго во время еды',
+        effect: 'Через 2–3 недели: устойчивая энергия в течение дня и высокая стрессоустойчивость.'
+      },
+      daily: {
+        name: 'Дейли (Daily) Nutrilite',
+        why: 'Ежедневная нутритивная база: 13 витаминов, 8 минералов и органические концентраты в одной таблетке.',
+        form: 'Таблетки',
+        dose: () => 'по 1 таблетке 1 раз в день',
+        time: 'Утро — во время завтрака',
+        effect: 'Через 2–3 недели: закрытие базовых пищевых пробелов и ровный тонус.'
+      },
+      omega: {
+        name: 'Омега-3 Комплекс Nutrilite',
+        why: 'Эластичность сосудов, противовоспалительная защита, питание мозга, сетчатки глаза и гормонального баланса.',
+        form: 'Капсулы (ЭПК + ДГК океанических рыб + витамин E)',
+        dose: (w) => `по ${w < 70 ? 2 : 3} капсулы в день`,
+        time: 'Утро и Обед — во время еды с жирами',
+        effect: 'Через 3–4 недели: уменьшается сухость кожи и глаз, улучшается концентрация.'
+      },
+      magnesium: {
+        name: 'Магний в стиках / Кальций Магний Витамин D плюс',
+        why: 'Снимает нервное и мышечное напряжение при стрессе и кофеине, углубляет ночное восстановление.',
+        form: 'Стики для рассасывания / Таблетки',
+        dose: () => 'по 1–2 стика (или 2 таблетки) в день',
+        time: 'Вечер — за 40–60 минут до сна',
+        effect: 'Через 3–7 дней: глубокий сон, спокойная реакция на стресс, нет судорог.'
+      },
+      vit_d: {
+        name: 'Витамин D3 Nutrilite',
+        why: 'Регулятор врождённого иммунитета, плотного костного каркаса, настроения и обмена веществ.',
+        form: 'Таблетки (холекальциферол природного происхождения)',
+        dose: () => 'по 1–2 таблетки в день',
+        time: 'Утро — во время завтрака с жирами',
+        effect: 'Через 3–4 недели: уходит утренняя сонливость и укрепляется иммунный барьер.'
+      },
+      iron: {
+        name: 'Железо плюс (Iron Folic) Nutrilite',
+        why: 'Восполняет запасы железа и фолиевой кислоты для переноса кислорода к мозгу и мышцам без тяжести в желудке.',
+        form: 'Таблетки (фумарат/глюконат железа + фолиевая кислота + шпинат)',
+        dose: () => 'по 1 таблетке 1–2 раза в день (отдельно от чая/кофе за 2 часа)',
+        time: 'Обед — во время еды с овощами/зеленью',
+        effect: 'Через 3–5 недель: уходит одышка, головокружение и дневная слабость.'
+      },
+      bilberry: {
+        name: 'Черника плюс лютеин Nutrilite',
+        why: 'Защищает сетчатку глаза от синего спектра смартфонов и мониторов, улучшает микроциркуляцию.',
+        form: 'Таблетки (экстракт черники, бархатцев с лютеином и витамин A)',
+        dose: () => 'по 2 таблетки 1 раз в день',
+        time: 'Утро или Обед — во время еды',
+        effect: 'Через 2–3 недели: исчезает сухость и ощущение «песка» в глазах.'
+      },
+      biotin: {
+        name: 'Биотин C плюс Nutrilite',
+        why: 'Стимулирует синтез кератина и коллагена, останавливает выпадение волос и укрепляет ногти.',
+        form: 'Таблетки (биотин, витамин C, коллаген, виноградные косточки)',
+        dose: () => 'по 1 таблетке 1 раз в день',
+        time: 'Утро — во время завтрака',
+        effect: 'Через 4–6 недель: рост новых волос и повышение упругости кожи.'
+      }
+    };
+
+    function selectCountry(code, el) {
+      state.country = code;
+      document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function startQuiz() {
+      state.weight = parseFloat(document.getElementById('userWeight').value) || 62;
+      state.gender = document.getElementById('userGender').value;
+      state.qIndex = 0;
+      state.scores = {};
+      document.getElementById('screenProfile').classList.add('hidden');
+      document.getElementById('screenQuiz').classList.remove('hidden');
+      renderQuestion(null);
+    }
+
+    function renderQuestion(prevBio) {
+      const q = QUESTIONS[state.qIndex];
+      document.getElementById('stepCounter').textContent = `Шаг ${state.qIndex + 1} / 8`;
+      document.getElementById('progressFill').style.width = `${((state.qIndex + 1) / 8) * 100}%`;
+      document.getElementById('qSystemLabel').textContent = q.label;
+      document.getElementById('qTitle').textContent = q.q;
+
+      const bioEl = document.getElementById('bioFeedback');
+      if (prevBio) {
+        bioEl.classList.remove('hidden');
+        document.getElementById('bioFeedbackText').textContent = prevBio;
+      } else {
+        bioEl.classList.add('hidden');
+      }
+
+      const optsWrap = document.getElementById('qOptions');
+      optsWrap.innerHTML = '';
+      q.opts.forEach(([label, score, bio]) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span>${label}</span><span class="opt-score">${score} б.</span>`;
+        btn.onclick = () => {
+          state.scores[q.sys] = score;
+          if (state.qIndex + 1 < QUESTIONS.length) {
+            state.qIndex++;
+            renderQuestion(bio);
+          } else {
+            document.getElementById('screenQuiz').classList.add('hidden');
+            document.getElementById('screenLabs').classList.remove('hidden');
+            document.getElementById('stepCounter').textContent = 'Анализы';
+            document.getElementById('bioFeedbackFinalText').textContent = bio;
+          }
+        };
+        optsWrap.appendChild(btn);
+      });
+    }
+
+    function buildProtocols() {
+      const s = state.scores;
+      const total = Object.values(s).reduce((a, b) => a + b, 0);
+      const index = Math.max(24, Math.min(96, 100 - total * 3));
+
+      const labD = parseFloat(document.getElementById('labVitD').value);
+      const labFer = parseFloat(document.getElementById('labFerritin').value);
+
+      const needGI = (s.gi || 0) >= 2;
+      const needIron = (s.energy || 0) >= 2 || (!isNaN(labFer) && labFer < state.weight * 0.7);
+      const needVitD = (s.sun || 0) >= 1 || (!isNaN(labD) && labD < 45);
+
+      const base = [...(needGI ? ['liver'] : []), 'daily', 'omega'];
+      const opt = [
+        ...(s.gi >= 1 ? ['liver'] : []),
+        ...(needGI ? ['fiber'] : []),
+        'protein', 'omega',
+        ...((s.stress + s.sleep) >= 2 ? ['magnesium'] : []),
+        ...(needVitD ? ['vit_d'] : []),
+        ...(needIron ? ['iron'] : []),
+        ...(s.eyes >= 2 ? ['bilberry'] : []),
+        ...(s.beauty >= 2 ? ['biotin'] : []),
+        'daily'
+      ];
+      const optUnique = [...new Set(opt)].slice(0, 6);
+
+      const max = [
+        'liver', 'fiber', 'double_x', 'protein', 'omega', 'magnesium', 'vit_d',
+        ...(needIron ? ['iron'] : []),
+        ...(s.eyes >= 1 ? ['bilberry'] : []),
+        ...(s.beauty >= 1 ? ['biotin'] : [])
+      ];
+      return { index, needGI, tiers: { base: [...new Set(base)], optimum: optUnique, maximum: [...new Set(max)] } };
+    }
+
+    let computed = null;
+
+    function finishDiagnosis() {
+      computed = buildProtocols();
+      document.getElementById('screenLabs').classList.add('hidden');
+      document.getElementById('screenResult').classList.remove('hidden');
+      document.getElementById('stepCounter').textContent = 'Протокол';
+
+      document.getElementById('resMarketBadge').textContent = `РЫНОК ${state.country} · ВЕС ${state.weight} КГ`;
+      document.getElementById('resProteinGoal').textContent = `Суточная норма белка: ~${Math.round(state.weight * 1.1)} г`;
+      document.getElementById('resScoreNum').textContent = computed.index;
+
+      if (computed.needGI) {
+        document.getElementById('phaseAlertBox').classList.remove('hidden');
+      }
+      switchTier('optimum');
+    }
+
+    function switchTier(tier) {
+      state.tier = tier;
+      ['base', 'optimum', 'maximum'].forEach(t => {
+        document.getElementById('tab_' + t).classList.toggle('active', t === tier);
+      });
+
+      const list = computed.tiers[tier];
+      const container = document.getElementById('productsContainer');
+      container.innerHTML = '';
+
+      list.forEach((key, idx) => {
+        const p = PRODUCTS[key];
+        const card = document.createElement('div');
+        card.className = 'prod-card';
+        card.innerHTML = `
+          <div class="prod-title">${idx + 1}. ${p.name}</div>
+          <div class="prod-meta">
+            <div class="prod-row"><b>Зачем в наборе:</b> ${p.why}</div>
+            <div class="prod-row"><b>Форма:</b> ${p.form}</div>
+            <div class="prod-row"><span class="dose-pill">💊 ${p.dose(state.weight)}</span></div>
+            <div class="prod-row"><b>Когда пить:</b> ${p.time}</div>
+            <div class="prod-row"><b>Первый эффект:</b> ${p.effect}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openReferralOrder() {
+      const targetUrl = state.refUrl || DEFAULT_REF_URLS[state.country] || DEFAULT_REF_URLS.KG;
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+        window.Telegram.WebApp.openLink(targetUrl);
+      } else {
+        window.open(targetUrl, '_blank');
+      }
+    }
+
+    function sendResultToBot() {
+      const itemsText = computed.tiers[state.tier].map(k => ({
+        name: PRODUCTS[k].name,
+        dose: PRODUCTS[k].dose(state.weight),
+        time: PRODUCTS[k].time
+      }));
+      const payload = {
+        action: 'nutrilite_protocol',
+        country: state.country,
+        weight: state.weight,
+        index: computed.index,
+        tier: state.tier,
+        products: itemsText
+      };
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.sendData(JSON.stringify(payload));
+      } else {
+        alert('Протокол сформирован! Откройте через Telegram для отправки в чат.');
+      }
+    }
+  </script>
+</body>
+</html>

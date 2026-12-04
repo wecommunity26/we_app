@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-font="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WE Academy — Академия UGC & AI-креаторов</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c15;
+      --bg-card: rgba(16, 22, 36, 0.88);
+      --bg-card-solid: #111727;
+      --bg-elevated: rgba(25, 33, 52, 0.92);
+      --bg-input: rgba(10, 14, 24, 0.88);
+      --text: #f3f5fa;
+      --text-soft: #b8c1d6;
+      --text-muted: #7f8ba8;
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.16);
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, 0.16);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.16);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --pill-grad: linear-gradient(90deg, #facc15 0%, #fb7185 100%);
+      --shadow-gold: 0 0 22px rgba(250, 204, 21, 0.14);
+      --shadow-pink: 0 0 22px rgba(244, 114, 182, 0.14);
+      --shadow-green: 0 0 22px rgba(74, 222, 128, 0.14);
+      --shadow-blue: 0 0 22px rgba(56, 189, 248, 0.14);
+      --nav-bg: rgba(11, 15, 26, 0.94);
+      --font-scale: 1;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f4ef;
+      --bg-card: #ffffff;
+      --bg-card-solid: #ffffff;
+      --bg-elevated: #f1efe9;
+      --bg-input: #f8f7f3;
+      --text: #151926;
+      --text-soft: #3c4459;
+      --text-muted: #667085;
+      --border: rgba(21, 25, 38, 0.12);
+      --gold: #b45309;
+      --gold-soft: rgba(217, 119, 6, 0.12);
+      --pink: #be185d;
+      --pink-soft: rgba(190, 24, 93, 0.1);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.1);
+      --blue: #0369a1;
+      --blue-soft: rgba(3, 105, 161, 0.1);
+      --pill-grad: linear-gradient(90deg, #f59e0b 0%, #ec4899 100%);
+      --shadow-gold: 0 6px 20px rgba(180, 83, 9, 0.08);
+      --shadow-pink: 0 6px 20px rgba(190, 24, 93, 0.08);
+      --shadow-green: 0 6px 20px rgba(21, 128, 61, 0.08);
+      --shadow-blue: 0 6px 20px rgba(3, 105, 161, 0.08);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    html[data-font="large"] { --font-scale: 1.14; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    html[data-theme="light"] .ambient-bg { opacity: 0.25; }
+    .ambient-bg::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -100px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.24) 0%, rgba(250, 204, 21, 0) 70%);
+    }
+    .ambient-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.22) 0%, rgba(244, 114, 182, 0) 70%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 14px 96px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      margin: -12px -14px 14px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-badge {
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      background: var(--pill-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lang-btn.active {
+      background: var(--pill-grad);
+      color: #0b0e17;
+    }
+    .icon-toggle {
+      width: 34px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .icon-toggle.active { border-color: var(--gold); color: var(--gold); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .card-gold { border-color: rgba(250, 204, 21, 0.52); box-shadow: var(--shadow-gold); }
+    .card-pink { border-color: rgba(244, 114, 182, 0.52); box-shadow: var(--shadow-pink); }
+    .card-green { border-color: rgba(74, 222, 128, 0.52); box-shadow: var(--shadow-green); }
+    .card-blue { border-color: rgba(56, 189, 248, 0.52); box-shadow: var(--shadow-blue); }
+
+    .hero-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 1.48rem;
+      font-weight: 900;
+      line-height: 1.18;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin: 0 0 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pill-grad);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .main-point-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .pill-label {
+      flex-shrink: 0;
+      background: var(--pill-grad);
+      color: #0b0e17;
+      font-weight: 800;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 9px;
+      margin-top: 1px;
+    }
+    .main-point-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lead-box {
+      border-left: 3.5px solid var(--gold);
+      background: var(--bg-elevated);
+      padding: 12px 14px;
+      border-radius: 0 14px 14px 0;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    /* 3-pillar cards like reference */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 460px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    .pillar {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 13px 11px;
+      text-align: center;
+      border: 1.5px solid var(--border);
+    }
+    .pillar.p-gold { border-color: rgba(250, 204, 21, 0.55); box-shadow: var(--shadow-gold); }
+    .pillar.p-pink { border-color: rgba(244, 114, 182, 0.55); box-shadow: var(--shadow-pink); }
+    .pillar.p-green { border-color: rgba(74, 222, 128, 0.55); box-shadow: var(--shadow-green); }
+    .pillar-ico { font-size: 1.55rem; margin-bottom: 5px; }
+    .pillar-t { font-weight: 900; font-size: 0.88rem; margin-bottom: 3px; }
+    .p-gold .pillar-t { color: var(--gold); }
+    .p-pink .pillar-t { color: var(--pink); }
+    .p-green .pillar-t { color: var(--green); }
+    .pillar-d { font-size: 0.76rem; color: var(--text-soft); }
+
+    /* Formula */
+    .formula-card { text-align: center; padding: 15px 12px; }
+    .formula-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 11px;
+    }
+    .formula-nodes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .f-node {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #090d16;
+    }
+    .f-node.gold { background: linear-gradient(135deg, #fde047, #f59e0b); }
+    .f-node.pink { background: linear-gradient(135deg, #f9a8d4, #ec4899); color: #fff; }
+    .f-node.green { background: linear-gradient(135deg, #86efac, #22c55e); }
+    .f-node.blue { background: linear-gradient(135deg, #7dd3fc, #0ea5e9); }
+    .f-op { font-weight: 800; color: var(--text-muted); }
+    .formula-result { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+
+    /* Lesson list */
+    .lesson-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .lesson-card:active { transform: scale(0.985); }
+    .lesson-card.accent-gold { border-color: rgba(250, 204, 21, 0.45); }
+    .lesson-card.accent-pink { border-color: rgba(244, 114, 182, 0.45); }
+    .lesson-card.accent-green { border-color: rgba(74, 222, 128, 0.45); }
+    .lesson-card.accent-blue { border-color: rgba(56, 189, 248, 0.45); }
+    .lesson-card.done { border-color: rgba(74, 222, 128, 0.72); }
+
+    .lesson-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .lesson-card.accent-gold .lesson-num { color: var(--gold); background: var(--gold-soft); }
+    .lesson-card.accent-pink .lesson-num { color: var(--pink); background: var(--pink-soft); }
+    .lesson-card.accent-green .lesson-num { color: var(--green); background: var(--green-soft); }
+    .lesson-card.accent-blue .lesson-num { color: var(--blue); background: var(--blue-soft); }
+
+    .lesson-info { flex: 1; min-width: 0; }
+    .lesson-title { font-weight: 800; font-size: 0.96rem; color: var(--text); margin-bottom: 3px; }
+    .lesson-meta { font-size: 0.78rem; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+    }
+    .badge-tag.done-tag { background: var(--green-soft); color: var(--green); }
+
+    /* Stepper */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .step-item.checked { border-color: rgba(74, 222, 128, 0.55); background: var(--green-soft); }
+    .step-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .step-item.checked .step-check { background: var(--green); border-color: var(--green); color: #080c15; }
+    .step-label { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+    .step-sub { font-size: 0.8rem; color: var(--text-soft); margin-top: 3px; }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--bg-elevated);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+    .quiz-q { font-weight: 800; font-size: 0.92rem; margin-bottom: 10px; }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 7px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-solid);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-opt.correct { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .quiz-opt.wrong { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
+
+    /* Buttons & Links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--pill-grad); color: #0b0e17; box-shadow: 0 6px 18px rgba(250, 204, 21, 0.25); }
+    .btn-green { background: linear-gradient(135deg, #4ade80, #22c55e); color: #08120c; }
+    .btn-outline { background: var(--bg-elevated); color: var(--text); border: 1.5px solid var(--border); }
+
+    .mini-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .mini-link.gold { background: var(--pill-grad); color: #0b0e17; border: none; }
+    .tool-links { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Forms & Scripts */
+    .field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-soft); margin: 10px 0 5px; }
+    .input, .select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--gold); }
+    .script-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      white-space: pre-wrap;
+      margin: 8px 0 10px;
+    }
+
+    /* Filter chips & MK cards */
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 12px; }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-chip.active { background: var(--pill-grad); color: #0b0e17; border-color: transparent; }
+
+    .mk-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+    }
+    .mk-head { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 9px; }
+    .mk-num {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .mk-title { font-weight: 800; font-size: 0.9rem; color: var(--text); line-height: 1.3; }
+
+    .tool-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+    .tool-name { font-weight: 800; font-size: 0.94rem; }
+    .tool-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .nav-item .nav-ico { font-size: 1.18rem; line-height: 1; }
+    .nav-item.active { color: var(--gold); background: var(--gold-soft); }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #16a34a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .section-h { font-size: 1.04rem; font-weight: 900; margin: 4px 0 10px; display: flex; align-items: center; gap: 7px; }
+    .muted-small { font-size: 0.8rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="toast" id="toast">Скопировано!</div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <span class="brand-badge">WE · UGC ACADEMY</span>
+      <div class="controls-row">
+        <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="kg">KG</button>
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="kz">KZ</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        </div>
+        <button type="button" class="icon-toggle" id="fontToggle" title="Размер шрифта">Аа</button>
+        <button type="button" class="icon-toggle" id="themeToggle" title="Тема">☀️</button>
+      </div>
+    </header>
+
+    <main id="mainContent"></main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigation">
+    <div class="bottom-nav-inner" id="bottomNav">
+      <button type="button" class="nav-item active" data-tab="academy">
+        <span class="nav-ico">🎓</span>
+        <span id="navAcademy">Академия</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tracker">
+        <span class="nav-ico">📅</span>
+        <span id="navTracker">7 дней</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="scripts">
+        <span class="nav-ico">✍️</span>
+        <span id="navScripts">Скрипты</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="bonus">
+        <span class="nav-ico">🎁</span>
+        <span id="navBonus">Бонус-МК</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="growth">
+        <span class="nav-ico">🚀</span>
+        <span id="navGrowth">Рост</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 🔧 НАСТРОЙКИ ССЫЛОК АКАДЕМИИ (Подставьте свои ссылки за 10 секунд)
+    // =========================================================================
+    const ACADEMY_CONFIG = {
+      SYNTX_REF_URL: 'https://syntx.ai/welcome/48SurMpZ', // <-- Ваша реферальная ссылка Syntx
+      BOT_URL: 'https://t.me/care_system_bot', // <-- WE Community Bot
+      CREATORS_CHAT_URL: 'https://t.me/+522HxoaK4Fs2NTI6', // <-- Чат UGC-креаторов
+      ALBINA_COURSE_URL: 'https://t.me/care_system_bot', // <-- Переход к курсу Albina.ai (990 сом)
+      CLAUDE_IOS: 'https://apps.apple.com/ru/app/claude-ai-%D0%B8%D0%B8-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82/id6758451701',
+      CLAUDE_ANDROID: 'https://play.google.com/store/apps/details?id=com.anthropic.claude',
+      DEEPSEEK_IOS: 'https://apps.apple.com/ru/app/deepseek-ai-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82/id6737597349',
+      DEEPSEEK_ANDROID: 'https://play.google.com/store/apps/details?id=com.deepseek.chat',
+      DOLA_URL: 'https://www.dola.com',
+      CAPCUT_URL: 'https://www.capcut.com'
+    };
+
+    // =========================================================================
+    // 🌍 4-ЯЗЫЧНЫЙ СЛОВАРЬ (KG / RU / KZ / UZ)
+    // =========================================================================
+    const I18N = {
+      ru: {
+        nav: { academy: 'Академия', tracker: '7 дней', scripts: 'Скрипты', bonus: 'Бонус-МК', growth: 'Рост' },
+        heroEyebrow: 'WE COMMUNITY · БЕСПЛАТНОЕ ОБУЧЕНИЕ',
+        heroHello: (n) => n ? `Привет, ${n}!` : 'Добро пожаловать!',
+        heroTitle: 'Академия UGC & AI-креаторов',
+        heroSub: 'Пошаговый маршрут: как снимать честные обзоры (или делать AI-видео без лица), получать входящие заказы с Instagram и собрать команду креаторов.',
+        progressLabel: 'Твой прогресс в Академии',
+        modsOf: (d, t) => `${d} из ${t} модулей`,
+        mainPill: 'ГЛАВНОЕ',
+        homeMain: 'Без склада, холодных сообщений и навязывания: ты пользуешься качественными продуктами дома, делишься опытом в Reels/Threads, а бот принимает заявки 24/7.',
+        pillars: [
+          { ico: '📦', t: 'Личный бокс', d: '50 PV — продукты для твоих честных обзоров, а не закупка' },
+          { ico: '📱', t: 'UGC + AI', d: 'Живые Reels или AI-аватар, если пока стесняешься камеры' },
+          { ico: '🤖', t: 'Авто-бот', d: 'Кодовое слово в Reels → тест здоровья и заказ без давления' }
+        ],
+        formulaTitle: 'ЧТО В ИТОГЕ',
+        formulaNodes: ['Контент-бокс', 'Reels / AI', 'Авто-бот'],
+        formulaResult: '→ входящие заказы + команда UGC-креаторов',
+        modulesHeading: '6 модулей до первых заказов и команды',
+        doneBadge: 'Пройден ✓',
+        minLabel: 'мин',
+        backToList: '← Все модули',
+        stepsTitle: 'Практические шаги модуля',
+        relatedMkTitle: '🎁 Рекомендуемые открытые МК SYNTX к этому модулю',
+        markDone: '🎉 Отметить модуль пройденным',
+        markedDone: '✅ Модуль пройден (нажми, чтобы снять)',
+        nextMod: 'Следующий модуль →',
+        quizTitle: 'Проверка понимания',
+        quizRight: 'Точно в цель! Двигаемся дальше.',
+        quizWrong: 'Попробуй другой вариант — здесь кроется главный секрет.',
+        copiedToast: 'Скопировано!',
+        trackerTitle: '7-дневный старт UGC-креатора',
+        trackerSub: 'Отмечай по 1 простому действию в день — и уже через неделю у тебя будет упакованный профиль, 3 ролика и первые входящие вопросы.',
+        trackerDone: (d) => `${d} из 7 дней выполнено`,
+        scriptsTitle: 'Генератор шапки и скрипты Direct',
+        bioCardTitle: '✨ Конструктор шапки профиля UGC-креатора',
+        bioNiche: 'Твой главный фокус',
+        bioName: 'Твоё имя',
+        bioCity: 'Город (необязательно)',
+        bioResult: 'Готовая шапка (нажми, чтобы скопировать):',
+        copyBtn: '📋 Скопировать',
+        dmTitle: '💬 Мягкие скрипты для Direct (без давления)',
+        bonusTitle: 'Бонус: 25 открытых МК SYNTX',
+        bonusSub: 'Бесплатная библиотека открытых эфиров и материалов от платформы SYNTX — идеальное дополнение для создания AI-видео, аватаров и монтажа.',
+        bonusSearch: 'Поиск по теме (CapCut, аватар, Seedance, соцсети)...',
+        bonusFilters: { all: 'Все (25)', social: '📱 UGC и соцсети', video: '🎬 AI-видео и CapCut', base: '💼 База и доход' },
+        bonusMat: '📁 Материалы',
+        growthTitle: 'Экосистема роста креатора',
+        growthSub: 'Инструменты, поддержка комьюнити и следующий уровень — авторские AI-сериалы.',
+        albinaTitle: '🎬 Следующий уровень: AI-практикум Albina.ai',
+        albinaSub: 'Хочешь создавать киношные AI-сериалы в авторском стиле (Claude Opus + Seedance 2.5 + ElevenLabs v3)? Открой полный 7-уровневый практикум за 990 сом в боте.',
+        albinaBtn: '⚡ Открыть практикум Albina.ai (990 сом)',
+        chatBtn: '💬 Чат UGC-креаторов WE Community',
+        botBtn: '🤖 Вернуться в WE Community Bot'
+      },
+      kg: {
+        nav: { academy: 'Академия', tracker: '7 күн', scripts: 'Скрипттер', bonus: 'Бонус-МК', growth: 'Өсүү' },
+        heroEyebrow: 'WE COMMUNITY · АКЫСЫЗ ОКУТУУ',
+        heroHello: (n) => n ? `Салам, ${n}!` : 'Кош келиңиз!',
+        heroTitle: 'UGC & AI-креаторлор академиясы',
+        heroSub: 'Кадам-кадам жол: чын ыкластуу обзорлорду (же жүзсүз AI-видеолорду) тартып, Instagram’дан буйрутма алып, креаторлор командасын куруу.',
+        progressLabel: 'Академиядагы прогрессиңиз',
+        modsOf: (d, t) => `${d} / ${t} модуль`,
+        mainPill: 'НЕГИЗГИ',
+        homeMain: 'Складсыз, муздак чалуусуз жана таңуулоосуз: үйдө колдонгон сапаттуу продуктуларды Reels/Threads’те көрсөтөсүз, ал эми бот 24/7 өтүнмө кабыл алат.',
+        pillars: [
+          { ico: '📦', t: 'Жеке бокс', d: '50 PV — бул ашыкча чыгым эмес, обзор үчүн өз продуктуңуз' },
+          { ico: '📱', t: 'UGC + AI', d: 'Жандуу Reels же камерадан тартынсаңыз AI-аватар' },
+          { ico: '🤖', t: 'Авто-бот', d: 'Reels’те код сөз → тест жана басымсыз буйрутма' }
+        ],
+        formulaTitle: 'ЖЫЙЫНТЫГЫНДА',
+        formulaNodes: ['Контент-бокс', 'Reels / AI', 'Авто-бот'],
+        formulaResult: '→ кирүүчү буйрутмалар + UGC-креаторлор командасы',
+        modulesHeading: 'Алгачкы буйрутмага чейинки 6 модуль',
+        doneBadge: 'Өтүлдү ✓',
+        minLabel: 'мүн',
+        backToList: '← Бардык модулдар',
+        stepsTitle: 'Модулдун практикалык кадамдары',
+        relatedMkTitle: '🎁 Бул модулга ылайыктуу SYNTX ачык МКлары',
+        markDone: '🎉 Модулду аяктадым деп белгилөө',
+        markedDone: '✅ Модуль өтүлдү (алып салуу)',
+        nextMod: 'Кийинки модуль →',
+        quizTitle: 'Түшүнүктү текшерүү',
+        quizRight: 'Эң сонун! Алга жылабыз.',
+        quizWrong: 'Башка вариантты тандап көрүңүз.',
+        copiedToast: 'Көчүрүлдү!',
+        trackerTitle: 'UGC-креатордун 7 күндүк старты',
+        trackerSub: 'Күнүнө 1 жөнөкөй кадам жасаңыз — 1 жумада даяр профиль, 3 ролик жана алгачкы суроолор болот.',
+        trackerDone: (d) => `${d} / 7 күн аткарылды`,
+        scriptsTitle: 'Шапка генератору жана Direct скрипттери',
+        bioCardTitle: '✨ UGC-креатордун профиль шапкасы',
+        bioNiche: 'Негизги багытыңыз',
+        bioName: 'Атыңыз',
+        bioCity: 'Шаарыңыз (милдеттүү эмес)',
+        bioResult: 'Даяр шапка (көчүрүү үчүн басыңыз):',
+        copyBtn: '📋 Көчүрүү',
+        dmTitle: '💬 Direct үчүн жумшак жооптор (басымсыз)',
+        bonusTitle: 'Бонус: SYNTX 25 ачык МКсы',
+        bonusSub: 'SYNTX платформасынын акысыз ачык эфирлери жана материалдары — AI-видео, аватар жана монтаж үчүн мыкты кошумча.',
+        bonusSearch: 'Тема боюнча издөө (CapCut, аватар, Seedance)...',
+        bonusFilters: { all: 'Баары (25)', social: '📱 UGC & Соцтармак', video: '🎬 AI-видео & CapCut', base: '💼 База & Киреше' },
+        bonusMat: '📁 Материалдар',
+        growthTitle: 'Креатордун өсүү экосистемасы',
+        growthSub: 'Инструменттер, команда колдоосу жана кийинки деңгээл — автордук AI-сериалдар.',
+        albinaTitle: '🎬 Кийинки деңгээл: Albina.ai AI-практикуму',
+        albinaSub: 'Автордук стилде кино AI-сериалдарды жасагыңыз келеби? Бот аркылуу 990 сомго толук 7 сабакты ачыңыз.',
+        albinaBtn: '⚡ Albina.ai практикумун ачуу (990 сом)',
+        chatBtn: '💬 WE Community UGC-креаторлор чаты',
+        botBtn: '🤖 WE Community Bot’ко кайтуу'
+      },
+      kz: {
+        nav: { academy: 'Академия', tracker: '7 күн', scripts: 'Скрипттер', bonus: 'Бонус-МК', growth: 'Өсу' },
+        heroEyebrow: 'WE COMMUNITY · ТЕГІН ОҚЫТУ',
+        heroHello: (n) => n ? `Сәлем, ${n}!` : 'Қош келдіңіз!',
+        heroTitle: 'UGC & AI-креаторлар академиясы',
+        heroSub: 'Қадамдық жол: шынайы шолулар (немесе бетсіз AI-видео) түсіріп, Instagram-нан тапсырыс алу және креаторлар командасын құру.',
+        progressLabel: 'Академиядағы прогресіңіз',
+        modsOf: (d, t) => `${d} / ${t} модуль`,
+        mainPill: 'БАСТЫСЫ',
+        homeMain: 'Қоймасыз және қысымсыз: үйде қолданатын сапалы өнімдерді Reels/Threads-те көрсетесіз, ал бот 24/7 өтінім қабылдайды.',
+        pillars: [
+          { ico: '📦', t: 'Жеке бокс', d: '50 PV — шолу түсіруге арналған өз контент-боксыңыз' },
+          { ico: '📱', t: 'UGC + AI', d: 'Жанды Reels немесе камерадан ұялсаңыз AI-аватар' },
+          { ico: '🤖', t: 'Авто-бот', d: 'Reels-те код сөз → тест және қысымсыз тапсырыс' }
+        ],
+        formulaTitle: 'НӘТИЖЕСІНДЕ',
+        formulaNodes: ['Контент-бокс', 'Reels / AI', 'Авто-бот'],
+        formulaResult: '→ кіріс тапсырыстар + UGC-креаторлар командасы',
+        modulesHeading: 'Алғашқы тапсырысқа дейінгі 6 модуль',
+        doneBadge: 'Өтілді ✓',
+        minLabel: 'мин',
+        backToList: '← Барлық модульдер',
+        stepsTitle: 'Модульдің практикалық қадамдары',
+        relatedMkTitle: '🎁 Осы модульге сай SYNTX ашық МК-лары',
+        markDone: '🎉 Модульді аяқтадым деп белгілеу',
+        markedDone: '✅ Модуль өтілді (алып тастау)',
+        nextMod: 'Келесі модуль →',
+        quizTitle: 'Түсінікті тексеру',
+        quizRight: 'Дәл таптыңыз! Алға жылжимыз.',
+        quizWrong: 'Басқа нұсқаны байқап көріңіз.',
+        copiedToast: 'Көшірілді!',
+        trackerTitle: 'UGC-креатордың 7 күндік старты',
+        trackerSub: 'Күніне 1 қарапайым әрекет — бір аптада дайын профиль, 3 ролик және алғашқы өтінімдер.',
+        trackerDone: (d) => `${d} / 7 күн орындалды`,
+        scriptsTitle: 'Шапка генераторы және Direct скрипттері',
+        bioCardTitle: '✨ UGC-креатордың профиль шапкасы',
+        bioNiche: 'Негізгі бағытыңыз',
+        bioName: 'Атыңыз',
+        bioCity: 'Қалаңыз (міндетті емес)',
+        bioResult: 'Дайын шапка (көшіру үшін басыңыз):',
+        copyBtn: '📋 Көшіру',
+        dmTitle: '💬 Direct-ке жұмсақ жауаптар (қысымсыз)',
+        bonusTitle: 'Бонус: SYNTX 25 ашық МК-сы',
+        bonusSub: 'SYNTX платформасының тегін ашық эфирлері мен материалдары — AI-видео, аватар және монтаж үшін тамаша қосымша.',
+        bonusSearch: 'Тақырып бойынша іздеу (CapCut, аватар, Seedance)...',
+        bonusFilters: { all: 'Барлығы (25)', social: '📱 UGC & Әлеум. желі', video: '🎬 AI-видео & CapCut', base: '💼 База & Табыс' },
+        bonusMat: '📁 Материалдар',
+        growthTitle: 'Креатордың өсу экожүйесі',
+        growthSub: 'Құралдар, комьюнити қолдауы және келесі деңгей — авторлық AI-сериалдар.',
+        albinaTitle: '🎬 Келесі деңгей: Albina.ai AI-практикумы',
+        albinaSub: 'Авторлық стильде AI-сериалдар жасағыңыз келе ме? Бот арқылы 990 сомға толық 7 сабақты ашыңыз.',
+        albinaBtn: '⚡ Albina.ai практикумын ашу (990 сом)',
+        chatBtn: '💬 WE Community UGC-креаторлар чаты',
+        botBtn: '🤖 WE Community Bot-қа оралу'
+      },
+      uz: {
+        nav: { academy: 'Akademiya', tracker: '7 kun', scripts: 'Skriptlar', bonus: 'Bonus-MK', growth: 'Oʻsish' },
+        heroEyebrow: 'WE COMMUNITY · BEPUL OʻQITISH',
+        heroHello: (n) => n ? `Salom, ${n}!` : 'Xush kelibsiz!',
+        heroTitle: 'UGC & AI-kreatorlar akademiyasi',
+        heroSub: 'Bosqichma-bosqich yoʻl: samimiy obzorlar (yoki yuzsiz AI-video) tayyorlab, Instagramdan buyurtma olish va kreatorlar jamoasini tuzish.',
+        progressLabel: 'Akademiyadagi jarayoningiz',
+        modsOf: (d, t) => `${d} / ${t} modul`,
+        mainPill: 'ASOSIY',
+        homeMain: 'Omborsiz va majburlashsiz: uyda ishlatadigan sifatli mahsulotlarni Reels/Threadsda koʻrsatasiz, bot esa 24/7 buyurtma qabul qiladi.',
+        pillars: [
+          { ico: '📦', t: 'Shaxsiy boks', d: '50 PV — obzor uchun oʻz kontent-boksingiz' },
+          { ico: '📱', t: 'UGC + AI', d: 'Jonli Reels yoki kameradan uyalsangiz AI-avatar' },
+          { ico: '🤖', t: 'Avto-bot', d: 'Reelsda kod soʻz → test va bosimsiz buyurtma' }
+        ],
+        formulaTitle: 'NATIJADA',
+        formulaNodes: ['Kontent-boks', 'Reels / AI', 'Avto-bot'],
+        formulaResult: '→ kiruvchi buyurtmalar + UGC-kreatorlar jamoasi',
+        modulesHeading: 'Birinchi buyurtmagacha 6 ta modul',
+        doneBadge: 'Tugatildi ✓',
+        minLabel: 'daq',
+        backToList: '← Barcha modullar',
+        stepsTitle: 'Modulning amaliy qadamlari',
+        relatedMkTitle: '🎁 Ushbu modulga mos SYNTX ochiq MKlari',
+        markDone: '🎉 Modulni tugatdim deb belgilash',
+        markedDone: '✅ Modul tugatildi (bekor qilish)',
+        nextMod: 'Keyingi modul →',
+        quizTitle: 'Bilimni tekshirish',
+        quizRight: 'Aʼlo! Oldinga yurishda davom etamiz.',
+        quizWrong: 'Boshqa variantni tanlab koʻring.',
+        copiedToast: 'Nusxalandi!',
+        trackerTitle: 'UGC-kreatorning 7 kunlik starti',
+        trackerSub: 'Kuniga 1 ta oddiy qadam — bir haftada tayyor profil, 3 ta rolik va ilk murojaatlar.',
+        trackerDone: (d) => `${d} / 7 kun bajarildi`,
+        scriptsTitle: 'Shapka generatori va Direct skriptlari',
+        bioCardTitle: '✨ UGC-kreator profil shapkasi',
+        bioNiche: 'Asosiy yoʻnalishingiz',
+        bioName: 'Ismingiz',
+        bioCity: 'Shahringiz (ixtiyoriy)',
+        bioResult: 'Tayyor shapka (nusxalash uchun bosing):',
+        copyBtn: '📋 Nusxalash',
+        dmTitle: '💬 Direct uchun yumshoq javoblar (bosimsiz)',
+        bonusTitle: 'Bonus: SYNTX 25 ta ochiq MK',
+        bonusSub: 'SYNTX platformasining bepul ochiq efirlari va materiallari — AI-video, avatar va montaj uchun zoʻr qoʻshimcha.',
+        bonusSearch: 'Mavzu boʻyicha qidirish (CapCut, avatar, Seedance)...',
+        bonusFilters: { all: 'Barchasi (25)', social: '📱 UGC & Tarmoq', video: '🎬 AI-video & CapCut', base: '💼 Baza & Daromad' },
+        bonusMat: '📁 Materiallar',
+        growthTitle: 'Kreator oʻsish ekotizimi',
+        growthSub: 'Vositalar, jamoa qoʻllovi va keyingi bosqich — mualliflik AI-seriallar.',
+        albinaTitle: '🎬 Keyingi bosqich: Albina.ai AI-praktikumi',
+        albinaSub: 'Mualliflik uslubida kino AI-seriallar yaratmoqchimisiz? Bot orqali 990 somga toʻliq 7 darsni oching.',
+        albinaBtn: '⚡ Albina.ai praktikumini ochish (990 som)',
+        chatBtn: '💬 WE Community UGC-kreatorlar chati',
+        botBtn: '🤖 WE Community Botga qaytish'
+      }
+    };
+
+    // =========================================================================
+    // 🎁 25 ОТКРЫТЫХ МАСТЕР-КЛАССОВ SYNTX
+    // =========================================================================
+    const BONUS_MK_DATA = [
+      { id: 2, cat: 'social', title: 'Цифровой Аватар', yt: 'https://youtu.be/n5QlRk0iCHQ', vk: 'https://vkvideo.ru/video824561838_456239055', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+3+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%93%84+%D0%A2%D0%B5%D0%BC%D0%B0+-+%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BE%D0%B9+%D0%90%D0%B2%D0%B0%D1%82%D0%B0%D1%80' },
+      { id: 3, cat: 'social', title: 'Нейросети для соцсетей', yt: 'https://youtu.be/9ElQ0opqucA', vk: 'https://vkvideo.ru/video824561838_456239051', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+4+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%93%B2+%D0%A2%D0%B5%D0%BC%D0%B0+-+%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8+%D0%B4%D0%BB%D1%8F+%D1%81%D0%BE%D1%86.+%D1%81%D0%B5%D1%82%D0%B5%D0%B9' },
+      { id: 7, cat: 'social', title: 'Контент в соцсетях', yt: 'https://youtu.be/XxbL30Aqnss', vk: 'https://vkvideo.ru/video824561838_456239062', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+9+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%93%B1+%D0%A2%D0%B5%D0%BC%D0%B0+-+%D0%9A%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82+%D0%B2+%D1%81%D0%BE%D1%86.+%D1%81%D0%B5%D1%82%D1%8F%D1%85' },
+      { id: 21, cat: 'social', title: 'Продающий контент с ИИ без команды', yt: 'https://youtu.be/nW5eDcWngiA', vk: 'https://vkvideo.ru/video-222768407_456239232', mat: '' },
+      { id: 23, cat: 'social', title: 'Туториалы на миллионы просмотров', yt: 'https://youtu.be/PfEBCrUj9YQ', vk: 'https://vkvideo.ru/video-222768407_456239249', mat: '' },
+      { id: 17, cat: 'social', title: 'Как ускорить создание контента с ИИ?', yt: 'https://youtu.be/WgzUSgNCn7w', vk: 'https://vkvideo.ru/video-222768407_456239116', mat: 'https://disk.yandex.ru/d/K4HWi8D7Z0yuVA' },
+      { id: 12, cat: 'social', title: 'Создание видеокреатива: от идеи до реализации', yt: 'https://youtu.be/9V5evH3oVt8', vk: 'https://vkvideo.ru/video-222768407_456239067', mat: '' },
+      { id: 5, cat: 'video', title: 'Динамичный монтаж в CapCut', yt: 'https://youtu.be/3T433GScZrI', vk: 'https://vkvideo.ru/video824561838_456239066', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+6+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%92%BF+%D0%A2%D0%B5%D0%BC%D0%B0+-+%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D1%87%D0%BD%D1%8B%D0%B9+%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6+%D0%B2+CapCut' },
+      { id: 26, cat: 'video', title: 'SeeDance 2.5 — реалистичный 30-секундный ролик в один клик', yt: 'https://youtu.be/AfbB34SKyEE', vk: '', mat: 'https://miro.com/app/board/uXjVOabWf5E=/?share_link_id=755362288649' },
+      { id: 24, cat: 'video', title: 'ИИ-агент для сценариев в Nano Banana и Seedance 2.0', yt: 'https://youtu.be/pyMNsZMgkgw', vk: 'https://vkvideo.ru/video-222768407_456239263', mat: 'https://drive.google.com/drive/folders/1suas2-m2_YtOdWAII-ZVti78I9BJH87h' },
+      { id: 10, cat: 'video', title: 'Sora Images (GPT Image): реальные кейсы и практики', yt: 'https://youtu.be/HCVEcQDuSpA', vk: 'https://vkvideo.ru/video-222768407_456239022', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+13+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%93%B1+%D0%A2%D0%B5%D0%BC%D0%B0+-+Sora+Image%2C+%D1%80%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5+%D0%BA%D0%B5%D0%B9%D1%81%D1%8B+%D0%B8+%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B8' },
+      { id: 11, cat: 'video', title: 'Создание мультфильмов с помощью ИИ', yt: 'https://youtu.be/5nU_Q2uZFWI', vk: 'https://vkvideo.ru/video-222768407_456239038', mat: 'https://teletype.in/@s.belyak/aimylt' },
+      { id: 20, cat: 'video', title: 'Создание ИИ-трейлера', yt: 'https://youtu.be/JtBw1bPutLQ', vk: 'https://vkvideo.ru/video-222768407_456239161', mat: 'https://docs.google.com/presentation/d/1uf0qK7CtGMuNUBcbd1Qe_g6A-fniCmAZ9WmfliD_-30/edit?usp=sharing' },
+      { id: 22, cat: 'video', title: 'Взрослая режиссура при работе с ИИ', yt: 'https://youtu.be/eLfTirPuBOs', vk: 'https://vkvideo.ru/video-222768407_456239236', mat: '' },
+      { id: 13, cat: 'video', title: 'Keyframes: от базы до нейрохаков (Анастасия Романова)', yt: 'https://youtu.be/hU2D1P_yulA', vk: 'https://vkvideo.ru/video-222768407_456239093', mat: 'https://disk.yandex.ru/d/wCkVzTl-zXlf2g' },
+      { id: 1, cat: 'base', title: 'Как использовать ChatGPT', yt: 'https://youtu.be/_htG-nS1NAo', vk: 'https://vkvideo.ru/video824561838_456239052', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+2+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%A7%A0+%D0%A2%D0%B5%D0%BC%D0%B0+-+ChatGPT' },
+      { id: 4, cat: 'base', title: 'Заработок на нейросетях', yt: 'https://youtu.be/NBrm0fY1Xcs', vk: 'https://vkvideo.ru/video824561838_456239050', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+5+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%92%B8+%D0%A2%D0%B5%D0%BC%D0%B0+-+%D0%B7%D0%B0%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BE%D0%BA+%D0%BD%D0%B0+%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8F%D1%85' },
+      { id: 6, cat: 'base', title: 'Видео Искусство', yt: 'https://youtu.be/4o6ofI6szss', vk: 'https://vkvideo.ru/video824561838_456239056', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+8+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%8E%A5+%D0%A2%D0%B5%D0%BC%D0%B0+-+%D0%92%D0%B8%D0%B4%D0%B5%D0%BE+%D0%98%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%BE' },
+      { id: 8, cat: 'base', title: 'Как красиво генерировать и применять это на деле?', yt: 'https://youtu.be/_xb76VRfAxs', vk: 'https://vkvideo.ru/video824561838_456239072', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+10+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%93%B2+%D0%A2%D0%B5%D0%BC%D0%B0+-+%D0%9A%D0%B0%D0%BA+%D0%BA%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%BE+%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C+%D0%B8+%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%8F%D1%82%D1%8C+%D1%8D%D1%82%D0%BE+%D0%BD%D0%B0+%D0%B4%D0%B5%D0%BB%D0%B5%3F' },
+      { id: 9, cat: 'base', title: 'Как создавать и продавать AI-видео на стоках?', yt: 'https://youtu.be/85x5ZyNuCPE', vk: 'https://vkvideo.ru/video824561838_456239082', mat: 'https://docs.syntx.ai/%F0%9F%8E%93+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%8B/%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B+%D0%BF%D0%BE+11+%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D1%83/%F0%9F%93%B1+%D0%A2%D0%B5%D0%BC%D0%B0+-+%D0%9A%D0%B0%D0%BA+%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D1%8C+%D0%B8+%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B2%D0%B0%D1%82%D1%8C+AI+%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE+%D0%BD%D0%B0+%D1%81%D1%82%D0%BE%D0%BA%D0%B0%D1%85%3F' },
+      { id: 14, cat: 'base', title: 'GPT и Агенты', yt: 'https://youtu.be/5-ddwzJoqnQ', vk: 'https://vkvideo.ru/video-222768407_456239097', mat: '' },
+      { id: 15, cat: 'base', title: 'AI-дизайнер — профессия будущего', yt: 'https://youtu.be/KJYs7Y5lrCA', vk: 'https://vkvideo.ru/video-222768407_456239109', mat: '' },
+      { id: 16, cat: 'base', title: 'Инфографика для маркетплейсов с помощью ИИ', yt: 'https://youtu.be/9FEeSxaXaxc', vk: 'https://vkvideo.ru/video-222768407_456239113', mat: 'https://sbsite.pro//Figma1hour_1' },
+      { id: 18, cat: 'base', title: 'MidJourney и редактор MidJourney (Анастасия Романова)', yt: 'https://youtu.be/bA1raSAue_U', vk: 'https://vkvideo.ru/video-222768407_456239130', mat: 'https://disk.yandex.ru/d/4BF9VD0IwnvhPQ' },
+      { id: 19, cat: 'base', title: 'Дорожная карта развития ИИ-художника в 2026 году', yt: 'https://youtu.be/wpEk9FyGS08', vk: 'https://vkvideo.ru/video-222768407_456239134', mat: 'https://miro.com/app/board/uXjVGGSl6Y4=/?share_link_id=957598367805' }
+    ];
+
+    // =========================================================================
+    // 📚 6 МОДУЛЕЙ АКАДЕМИИ UGC & AI-КРЕАТОРОВ
+    // =========================================================================
+    const MODULES_DATA = [
+      {
+        id: 1,
+        accent: 'gold',
+        duration: 7,
+        relatedMk: [4],
+        title: {
+          ru: 'Кто такой UGC-креатор и твой контент-бокс (50 PV)',
+          kg: 'UGC-креатор деген ким жана сенин контент-боксуң (50 PV)',
+          kz: 'UGC-креатор деген кім және контент-боксың (50 PV)',
+          uz: 'UGC-kreator kim va shaxsiy kontent-boksingiz (50 PV)'
+        },
+        summary: {
+          ru: 'Разбираемся, почему мировые бренды платят обычным людям за честные домашние обзоры, и как твои привычные покупки для дома и здоровья становятся источником контента и дохода.',
+          kg: 'Дүйнөлүк бренддер эмне үчүн жөнөкөй адамдарга чын ыкластуу обзорлор үчүн төлөй турганын жана күнүмдүк сатып алуулар кантип киреше булагына айланарын түшүнөбүз.',
+          kz: 'Әлемдік брендтер неге қарапайым адамдарға шынайы шолулар үшін төлейтінін және күнделікті өнімдер қалай табыс көзіне айналатынын білеміз.',
+          uz: 'Jahon brendlari nega oddiy odamlarga samimiy obzorlar uchun haq toʻlashini va kundalik mahsulotlar qanday qilib daromad manbaiga aylanishini oʻrganamiz.'
+        },
+        mainPoint: {
+          ru: 'Ты не «продавец». Ты UGC-креатор: меняешь обычный магазин на свой контент-бокс (50 PV — витамины Nutrilite, уход Artistry, эко-дом), тестируешь на себе и честно показываешь результат.',
+          kg: 'Сен «сатуучу» эмессиң. Сен UGC-креаторсуң: жөнөкөй дүкөндү өзүңдүн контент-боксуңа (50 PV — Nutrilite, Artistry) алмаштырып, чынчыл жыйынтык менен бөлүшөсүң.',
+          kz: 'Сен «сатушы» емессің. Сен UGC-креаторсың: күнделікті дүкенді өз контент-боксыңа (50 PV — Nutrilite, Artistry) ауыстырып, шынайы нәтижемен бөлісесің.',
+          uz: 'Siz «sotuvchi» emassiz. Siz UGC-kreatorsiz: oddiy doʻkonni shaxsiy kontent-boksingizga (50 PV — Nutrilite, Artistry) almashtirib, halol natijani koʻrsatasiz.'
+        },
+        steps: [
+          {
+            ru: 'Выбери 2–3 продукта, которыми ты реально пользуешься каждый день (например, витамин B-комплекс, омега, уход для лица или эко-средство для дома).',
+            kg: 'Күн сайын өзүң колдонгон 2–3 продуктуну танда (мисалы, B-комплекс, омега, бетке кам көрүү же үй үчүн эко-каражат).',
+            kz: 'Күнделікті өзің қолданатын 2–3 өнімді таңда (мысалы, B-комплекс, омега, бет күтімі немесе эко-құрал).',
+            uz: 'Har kuni oʻzingiz ishlatadigan 2–3 mahsulotni tanlang (masalan, B-kompleks, omega, yuz parvarishi yoki eko-vosita).'
+          },
+          {
+            ru: 'Запиши коротко свою честную историю: какая была задача (усталость с утра, тусклая кожа, бытовая химия) → что попробовала → что заметила.',
+            kg: 'Өзүңдүн чынчыл окуяңды кыскача жаз: кандай маселе бар эле → эмнени колдондуң → кандай өзгөрүү байкадың.',
+            kz: 'Өз шынайы оқиғаңды қысқаша жаз: қандай мәселе болды → не қолдандың → қандай өзгеріс байқадың.',
+            uz: 'Oʻz halol hikoyangizni qisqacha yozing: qanday muammo bor edi → nimani sinadingiz → qanday oʻzgarish sezdingiz.'
+          },
+          {
+            ru: 'Сделай 3 эстетичных фото своего «контент-бокса» при дневном свете у окна — они пригодятся для первых сторис и хайлайтс.',
+            kg: 'Терезенин жанында күндүзгү жарыкта контент-боксуңдун 3 кооз сүрөтүн тарт — алгачкы сторис үчүн керек болот.',
+            kz: 'Терезе жанында күндізгі жарықта контент-боксыңның 3 әдемі фотосын түсір.',
+            uz: 'Deraza yonida kunduzgi yorugʻlikda kontent-boksingizning 3 ta chiroyli rasmini oling.'
+          }
+        ],
+        quiz: {
+          q: {
+            ru: 'Почему модель UGC-креатора вызывает больше доверия, чем прямая реклама?',
+            kg: 'Эмне үчүн UGC-креатор модели түз жарнамага караганда көбүрөөк ишеним жаратат?',
+            kz: 'Неге UGC-креатор моделі тікелей жарнамадан гөрі көбірек сенім тудырады?',
+            uz: 'Nega UGC-kreator modeli toʻgʻridan-toʻgʻri reklamadan koʻproq ishonch uygʻotadi?'
+          },
+          opts: {
+            ru: ['Потому что человек показывает реальный личный опыт без навязывания', 'Потому что нужно писать 100 незнакомцам в день'],
+            kg: ['Анткени адам таңуулабай, өзүнүн реалдуу тажрыйбасын көрсөтөт', 'Анткени күнүнө 100 бейтааныш адамга жазуу керек'],
+            kz: ['Себебі адам қысымсыз өз шынайы тәжірибесін көрсетеді', 'Себебі күніне 100 бейтаныс адамға жазу керек'],
+            uz: ['Chunki inson bosimsiz oʻz haqiqiy tajribasini koʻrsatadi', 'Chunki kuniga 100 notanish odamga yozish kerak']
+          },
+          correct: 0
+        }
+      },
+      {
+        id: 2,
+        accent: 'pink',
+        duration: 10,
+        relatedMk: [3, 7],
+        title: {
+          ru: 'Упаковка витрины: Instagram и Threads',
+          kg: 'Витринаны жасалгалоо: Instagram жана Threads',
+          kz: 'Витринаны безендіру: Instagram және Threads',
+          uz: 'Vitrinani bezash: Instagram va Threads'
+        },
+        summary: {
+          ru: 'Превращаем обычную страницу в понятную, стильную витрину UGC-креатора за 15 минут — чтобы новый зритель за 3 секунды понимал, чем ты полезна и куда нажать.',
+          kg: 'Жөнөкөй баракчаны 15 мүнөттө түшүнүктүү UGC-витринага айлантабыз — жаңы көрүүчү 3 секундда эмне пайда берериңди түшүнсүн.',
+          kz: 'Қарапайым парақшаны 15 минутта түсінікті UGC-витринаға айналдырамыз — жаңа көрермен 3 секундта пайдаңды түсінсін.',
+          uz: 'Oddiy sahifani 15 daqiqada tushunarli UGC-vitrinaga aylantiramiz — yangi tomoshabin 3 soniyada foydangizni tushunsin.'
+        },
+        mainPoint: {
+          ru: 'В шапке не пишем «работа онлайн / пиши в директ». Пишем живую пользу («Разбираю составы и уход без воды · Пройди бесплатный тест здоровья 👇») и ставим ссылку на твоего бота.',
+          kg: 'Шапкага «онлайн жумуш» деп жазбайбыз. Жандуу пайда жазып («Курамдарды талдайм · Акысыз ден соолук тести 👇»), ботуңа шилтеме коёбуз.',
+          kz: 'Шапкаға «онлайн жұмыс» деп жазбаймыз. Нақты пайда жазып («Құрамдарды талдаймын · Тегін денсаулық тесті 👇»), ботқа сілтеме қоямыз.',
+          uz: 'Shapkaga «onlayn ish» deb yozmaymiz. Aniq foyda yozib («Tarkiblarni tahlil qilaman · Bepul salomatlik testi 👇»), bot havolasini qoʻyamiz.'
+        },
+        steps: [
+          {
+            ru: 'Зайди во вкладку «✍️ Скрипты» внизу и собери свою шапку профиля в Конструкторе за 1 минуту.',
+            kg: 'Төмөндөгү «✍️ Скрипттер» бөлүмүнө кирип, 1 мүнөттө өзүңдүн профиль шапкаңды түз.',
+            kz: 'Төмендегі «✍️ Скрипттер» бөліміне кіріп, 1 минутта профиль шапкаңды құрастыр.',
+            uz: 'Pastdagi «✍️ Skriptlar» boʻlimiga kirib, 1 daqiqada profil shapkangizni tuzing.'
+          },
+          {
+            ru: 'Создай 3 папки «Актуальное» (Highlights): 1) Мой бокс, 2) До/После и отзывы, 3) Стать креатором.',
+            kg: '3 «Актуальное» (Highlights) папкасын түз: 1) Менин боксум, 2) Жыйынтыктар, 3) Креатор болуу.',
+            kz: '3 «Актуальное» папкасын жаса: 1) Менің боксым, 2) Нәтижелер, 3) Креатор болу.',
+            uz: '3 ta «Aktual» papkasini yarating: 1) Mening boksim, 2) Natijalar, 3) Kreator boʻlish.'
+          },
+          {
+            ru: 'Поставь в ссылку профиля переход на твой персональный Telegram-бот WE Community (с тестом здоровья и Академией).',
+            kg: 'Профиль шилтемесине өзүңдүн WE Community Telegram-ботуңдун шилтемесин кой.',
+            kz: 'Профиль сілтемесіне жеке WE Community Telegram-ботыңның сілтемесін қой.',
+            uz: 'Profil havolasiga shaxsiy WE Community Telegram-botingiz havolasini joylashtiring.'
+          },
+          {
+            ru: 'Открой Threads (привязан к Instagram) и напиши 1 живой пост-знакомство о том, как ты перешла на умное потребление.',
+            kg: 'Threads ачып, акылдуу керектөөгө кантип өткөнүң тууралуу 1 жандуу таанышуу постун жаз.',
+            kz: 'Threads ашып, ақылды тұтынуға қалай өткенің туралы 1 жанды пост жаз.',
+            uz: 'Threads ochib, aqlli isteʼmolga qanday oʻtganingiz haqida 1 ta samimiy post yozing.'
+          }
+        ]
+      },
+      {
+        id: 3,
+        accent: 'blue',
+        duration: 12,
+        relatedMk: [1, 2, 5, 21],
+        title: {
+          ru: 'Контент без страха камеры (UGC + AI)',
+          kg: 'Камерадан коркпой контент тартуу (UGC + AI)',
+          kz: 'Камерадан қорықпай контент жасау (UGC + AI)',
+          uz: 'Kameradan qoʻrqmay kontent yaratish (UGC + AI)'
+        },
+        summary: {
+          ru: 'Даём 3 простых формата роликов, которые приносят заявки даже на маленьком аккаунте. А если пока не хочется снимать себя — используем бесплатные AI-уроки SYNTX (аватар + монтаж в CapCut).',
+          kg: 'Кичинекей аккаунтта деле өтүнмө алып келген 3 жөнөкөй ролик форматын беребиз. Өзүңдү тарткың келбесе — SYNTX акысыз AI-сабактарын колдонобуз.',
+          kz: 'Шағын аккаунтта да өтінім әкелетін 3 қарапайым ролик форматы. Өзіңді түсіргің келмесе — SYNTX тегін AI-сабақтарын қолданамыз.',
+          uz: 'Kichik akkauntda ham murojaat keltiradigan 3 oddiy rolik formati. Oʻzingizni suratga olishni xohlamasangiz — SYNTX bepul AI darslaridan foydalanamiz.'
+        },
+        mainPoint: {
+          ru: 'Идеальный UGC-ролик длится 15–30 секунд: 1) Сильный хук в первые 2 секунды («А знали ли вы...»), 2) Простая польза/показ продукта в руках, 3) Кодовое слово в конце.',
+          kg: 'Идеалдуу UGC-ролик 15–30 секунд: 1) Алгачкы 2 секундда хук («Билесизби...»), 2) Жөнөкөй пайда/продуктуну көрсөтүү, 3) Аягында код сөз.',
+          kz: 'Идеалды UGC-ролик 15–30 секунд: 1) Алғашқы 2 секундта хук, 2) Қарапайым пайда/өнімді көрсету, 3) Соңында код сөз.',
+          uz: 'Ideal UGC-rolik 15–30 soniya: 1) Ilk 2 soniyada xuk, 2) Oddiy foyda/mahsulotni koʻrsatish, 3) Oxirida kod soʻz.'
+        },
+        steps: [
+          {
+            ru: 'Формат 1 — «Утренняя рутина без лица»: сними руки, стакан воды, баночку витаминов и добавь короткие титры в CapCut (смотри МК #5 ниже).',
+            kg: '1-формат — «Жүзсүз эртең мененки рутина»: колуңду, стакан сууну, витаминди тартып, CapCut’та титр кош (#5 МК).',
+            kz: '1-формат — «Бетсіз таңғы рутина»: қолыңды, су мен дәруменді түсіріп, CapCut-та титр қос (#5 МК).',
+            uz: '1-format — «Yuzsiz tonggi rutina»: qoʻl, bir stakan suv va vitaminni suratga olib, CapCutda matn qoʻshing (#5 MK).'
+          },
+          {
+            ru: 'Формат 2 — «Миф vs Факт»: например, почему витамины группы B работают только командой, а не по одному — и в конце призыв написать «НУТРИ».',
+            kg: '2-формат — «Миф жана Факт»: мисалы, B тобундагы витаминдер эмне үчүн команда болуп иштейт — аягында «НУТРИ» деп жазууга чакырык.',
+            kz: '2-формат — «Миф пен Факт»: мысалы, В тобының дәрумендері неге командамен жұмыс істейді — соңында «НУТРИ» сөзі.',
+            uz: '2-format — «Mif va Fakt»: masalan, B guruhi vitaminlari nega jamoa boʻlib ishlashi — oxirida «NUTRI» kod soʻzi.'
+          },
+          {
+            ru: 'Формат 3 — «Цифровой аватар / AI-объяснялка»: посмотри бесплатные МК #2 (Цифровой аватар) и #21 (Продающий контент без команды) ниже.',
+            kg: '3-формат — «Санариптик аватар / AI-ролик»: төмөндөгү #2 жана #21 акысыз МКларды көрүп, биринчи AI-ролигиңди жаса.',
+            kz: '3-формат — «Цифрлық аватар / AI-ролик»: төмендегі #2 және #21 тегін МК-ларды қарап, алғашқы AI-ролигіңді жаса.',
+            uz: '3-format — «Raqamli avatar / AI-rolik»: quyidagi #2 va #21 bepul MKlarni koʻrib, ilk AI-roligingizni yarating.'
+          }
+        ]
+      },
+      {
+        id: 4,
+        accent: 'green',
+        duration: 9,
+        relatedMk: [23, 17],
+        title: {
+          ru: 'Автоворонка входящих заявок (Reels → Direct → Бот)',
+          kg: 'Кирүүчү өтүнмөлөр воронкасы (Reels → Direct → Бот)',
+          kz: 'Кіріс өтінімдер воронкасы (Reels → Direct → Бот)',
+          uz: 'Kiruvchi murojaatlar voronkasi (Reels → Direct → Bot)'
+        },
+        summary: {
+          ru: 'Настраиваем современную связку, как у крупных брендов: зритель сам пишет кодовое слово в комментариях и мгновенно получает твою ссылку на тест здоровья или гайд в Direct.',
+          kg: 'Ири бренддердей заманбап байланыш курабыз: көрүүчү комментарийге код сөз жазып, Direct’тен дароо тестке же гайдга шилтеме алат.',
+          kz: 'Ірі брендтердегідей жүйе құрамыз: көрермен комментарийге код сөз жазып, Direct-тен бірден тестке сілтеме алады.',
+          uz: 'Yirik brendlardagi kabi tizim quramiz: tomoshabin izohga kod soʻz yozadi va Directda darhol test yoki qoʻllanma havolasini oladi.'
+        },
+        mainPoint: {
+          ru: 'Одно короткое слово капсом (`НУТРИ`, `УХОД`, `МОДЕЛЬ`, `КРЕАТОР`) работает в 3 раза лучше, чем «перейдите по ссылке в шапке профиля». И ссылку даём сразу в первом сообщении!',
+          kg: 'Бир кыска сөз (`НУТРИ`, `УХОД`, `МОДЕЛЬ`, `КРЕАТОР`) «шапкадагы шилтемеге өт» дегенге караганда 3 эсе жакшы иштейт. Шилтемени дароо 1-билдирүүдө беребиз!',
+          kz: 'Бір қысқа сөз (`НУТРИ`, `УХОД`, `МОДЕЛЬ`, `КРЕАТОР`) «шапкадағы сілтемеге өт» дегеннен 3 есе тиімді. Сілтемені бірден 1-хабарламада береміз!',
+          uz: 'Bitta qisqa soʻz (`NUTRI`, `UXOD`, `MODEL`, `KREATOR`) «shapkadagi havolaga oʻting» deyishdan 3 barobar yaxshi ishlaydi.'
+        },
+        steps: [
+          {
+            ru: 'Добавляй в описание каждого Reels понятный призыв: «Напиши слово НУТРИ в комментариях — пришлю бесплатный экспресс-тест на нехватку витаминов».',
+            kg: 'Ар бир Reels сүрөттөмөсүнө так чакырык кош: «Комментарийге НУТРИ деп жаз — акысыз витамин тестин жөнөтөм».',
+            kz: 'Әр Reels сипаттамасына нақты шақыру қос: «Комментарийге НУТРИ деп жаз — тегін тест жіберемін».',
+            uz: 'Har bir Reels tavsifiga aniq chaqiriq qoʻshing: «Izohga NUTRI deb yozing — bepul vitamin testini yuboraman».'
+          },
+          {
+            ru: 'На старте отвечай вручную за 5 минут готовым шаблоном из вкладки «✍️ Скрипты», а когда заявок станет много — подключи авто-ответчик (ManyChat / InstantDM).',
+            kg: 'Башында «✍️ Скрипттер» бөлүмүндөгү даяр текст менен кол менен жооп бер, өтүнмө көбөйгөндө авто-жооп кош.',
+            kz: 'Басында «✍️ Скрипттер» бөліміндегі дайын мәтінмен жауап бер, өтінім көбейгенде авто-жауап қос.',
+            uz: 'Boshida «✍️ Skriptlar» boʻlimidagi tayyor matn bilan javob bering, murojaatlar koʻpayganda avto-javob ulang.'
+          },
+          {
+            ru: 'После ссылки задай один лёгкий вопрос («Удалось открыть тест?»), чтобы завязался живой, дружелюбный диалог.',
+            kg: 'Шилтемеден кийин 1 жеңил суроо бер («Тест ачылдыбы?»), ошондо жандуу баарлашуу башталат.',
+            kz: 'Сілтемеден кейін 1 жеңіл сұрақ қой («Тест ашылды ма?»), сонда жылы диалог басталады.',
+            uz: 'Havoladan keyin 1 ta yengil savol bering («Test ochildimi?»), shunda samimiy muloqot boshlanadi.'
+          }
+        ],
+        quiz: {
+          q: {
+            ru: 'В каком сообщении Direct нужно отправлять обещанный тест или ссылку на бота?',
+            kg: 'Убада кылган тестти же бот шилтемесин Direct’те кайсы билдирүүдө жөнөтүү керек?',
+            kz: 'Уәде еткен тестті немесе бот сілтемесін Direct-те қай хабарламада жіберу керек?',
+            uz: 'Vaʼda qilingan test yoki bot havolasini Directda qaysi xabarda yuborish kerak?'
+          },
+          opts: {
+            ru: ['Сразу в 1-м сообщении — быстро и без допроса', 'После 5 уточняющих вопросов о доходах'],
+            kg: ['Дароо 1-билдирүүдө — тез жана ашыкча суроосуз', '5 суроо бергенден кийин гана'],
+            kz: ['Бірден 1-хабарламада — жылдам және артық сұрақсыз', '5 сұрақ қойғаннан кейін ғана'],
+            uz: ['Darhol 1-xabarda — tez va ortiqcha savolsiz', '5 ta savol bergandan keyingina']
+          },
+          correct: 0
+        }
+      },
+      {
+        id: 5,
+        accent: 'gold',
+        duration: 10,
+        relatedMk: [16],
+        title: {
+          ru: 'От первого обзора к стабильным заказам',
+          kg: 'Алгачкы обзордон туруктуу буйрутмаларга',
+          kz: 'Алғашқы шолудан тұрақты тапсырыстарға',
+          uz: 'Birinchi obzordan barqaror buyurtmalarga'
+        },
+        summary: {
+          ru: 'Учимся помогать человеку подобрать продукт под его задачу через бесплатные инструменты WE Community Bot (NAQ-диагностика, Body Detox, Body Guru), чтобы он покупал сам и возвращался.',
+          kg: 'WE Community Bot’тун акысыз инструменттери (NAQ-тест, Body Detox, Body Guru) аркылуу адамга өз муктаждыгына жараша продукт тандоого жардам беребиз.',
+          kz: 'WE Community Bot-тың тегін құралдары (NAQ-тест, Body Detox, Body Guru) арқылы адамға дұрыс өнім таңдауға көмектесеміз.',
+          uz: 'WE Community Botning bepul vositalari (NAQ-test, Body Detox, Body Guru) orqali odamlarga toʻgʻri mahsulot tanlashda yordam beramiz.'
+        },
+        mainPoint: {
+          ru: 'Не уговаривай купить — дай пройти бесплатный тест здоровья или 14-дневный марафон в боте. Когда человек сам видит результат диагностики, заказ происходит естественно.',
+          kg: 'Сатып ал деп көндүрбө — боттогу акысыз тесттен же марафондон өтүүгө сунушта. Адам өз жыйынтыгын көргөндө буйрутма табигый түрдө болот.',
+          kz: 'Сатып ал деп үгіттеме — боттағы тегін тест немесе марафон ұсын. Адам нәтижесін өзі көргенде тапсырыс табиғи түрде жасалады.',
+          uz: 'Sotib ol deb majburlamang — botdagi bepul test yoki marafonni taklif qiling. Inson natijasini oʻzi koʻrganda buyurtma tabiiy boʻladi.'
+        },
+        steps: [
+          {
+            ru: 'Приглашай зрителей из Reels на бесплатный разбор через NAQ-тест в боте — бот сам покажет персональную программу.',
+            kg: 'Reels көрүүчүлөрүн боттогу акысыз NAQ-тестке чакыр — бот өзү жеке программаны чыгарып берет.',
+            kz: 'Reels көрермендерін боттағы тегін NAQ-тестке шақыр — бот жеке бағдарламаны өзі көрсетеді.',
+            uz: 'Reels tomoshabinlarini botdagi bepul NAQ-testga taklif qiling — bot shaxsiy dasturni oʻzi chiqarib beradi.'
+          },
+          {
+            ru: 'Помоги оформить первый заказ по официальной ссылке — объясни кэшбэк и выгоду, без навязчивости.',
+            kg: 'Расмий шилтеме аркылуу биринчи буйрутманы тариздөөгө жардам бер — пайдасын жөнөкөй түшүндүр.',
+            kz: 'Ресми сілтеме арқылы алғашқы тапсырысты рәсімдеуге көмектес — тиімділігін қарапайым түсіндір.',
+            uz: 'Rasmiy havola orqali birinchi buyurtmani rasmiylashtirishga yordam bering.'
+          },
+          {
+            ru: 'Через 7 дней после покупки напиши тёплое сообщение: «Как ощущения от комплекса?». Забота превращает разового клиента в постоянного.',
+            kg: 'Сатып алгандан 7 күн өткөндөн кийин жылуу жаз: «Комплекстен сезимдер кандай?». Камкордук туруктуу кардар жаратат.',
+            kz: 'Сатып алғаннан 7 күн өткен соң жылы хабарлама жаз: «Кешеннен әсеріңіз қалай?». Қамқорлық тұрақты клиент әкеледі.',
+            uz: 'Xariddan 7 kun oʻtgach iliq xabar yozing: «Kompleksdan taassurotlaringiz qanday?». Gʻamxoʻrlik doimiy mijoz yaratadi.'
+          }
+        ]
+      },
+      {
+        id: 6,
+        accent: 'pink',
+        duration: 10,
+        relatedMk: [26, 24],
+        title: {
+          ru: 'Уровень «Тимлид креаторов» (Модель 3×3)',
+          kg: '«Креаторлор тимлиди» деңгээли (3×3 модели)',
+          kz: '«Креаторлар тимлиді» деңгейі (3×3 моделі)',
+          uz: '«Kreatorlar timlidi» darajasi (3×3 modeli)'
+        },
+        summary: {
+          ru: 'Когда у тебя уже есть стабильные обзоры и первые заказы, подписчики сами начинают спрашивать: «Как ты это делаешь?». Переходим на уровень продюсера своей команды UGC-креаторов.',
+          kg: 'Сенде туруктуу обзорлор жана буйрутмалар пайда болгондо, катталуучулар өздөрү сурай баштайт: «Муну кантип жасайсың?». Өз UGC-командаңды куруу деңгээлине өтөбүз.',
+          kz: 'Тұрақты шолулар мен тапсырыстар пайда болғанда, оқырмандар өздері сұрай бастайды. Өз UGC-креаторлар командаңды құру деңгейіне өтеміз.',
+          uz: 'Barqaror obzorlar va buyurtmalar paydo boʻlganda, obunachilar oʻzlari soʻray boshlaydi. Oʻz UGC-kreatorlar jamoangizni tuzish darajasiga oʻtamiz.'
+        },
+        mainPoint: {
+          ru: 'Модель 3×3 проста: помоги 3 новым креаторам пройти эту же бесплатную Академию и собрать свой контент-бокс (50 PV) → научи их повторить то же самое → твой доход растёт вместе с оборотом всей команды.',
+          kg: '3×3 модели жөнөкөй: 3 жаңы креаторго ушул акысыз Академиядан өтүп, өз контент-боксун (50 PV) чогултууга жардам бер → алар да ошону кайталайт → кирешең команда менен өсөт.',
+          kz: '3×3 моделі қарапайым: 3 жаңа креаторға осы тегін Академиядан өтіп, контент-боксын (50 PV) жинауға көмектес → табысың команда айналымымен бірге өседі.',
+          uz: '3×3 modeli oddiy: 3 ta yangi kreatorga ushbu bepul Akademiyadan oʻtib, 50 PV kontent-boksini yigʻishga yordam bering → daromadingiz jamoa aylanmasi bilan oʻsadi.'
+        },
+        steps: [
+          {
+            ru: 'Раз в неделю выкладывай Reels про закулисье: как ты снимаешь обзоры из дома, пользуешься AI-помощниками и получаешь бонусы — с кодовым словом «КРЕАТОР».',
+            kg: 'Жумасына 1 жолу иш процессиңди көрсөткөн Reels сал — «КРЕАТОР» код сөзү менен.',
+            kz: 'Аптасына 1 рет жұмыс процесіңді көрсететін Reels сал — «КРЕАТОР» код сөзімен.',
+            uz: 'Haftada 1 marta ish jarayoningizni koʻrsatuvchi Reels joylang — «KREATOR» kod soʻzi bilan.'
+          },
+          {
+            ru: 'Когда человек пишет «КРЕАТОР», отправляй ему ссылку на WE Community Bot, где он сразу пройдёт эту бесплатную Академию и 7-дневный трекер.',
+            kg: 'Адам «КРЕАТОР» деп жазганда, ага WE Community Bot шилтемесин жөнөт — ал дароо ушул акысыз Академиядан өтөт.',
+            kz: 'Адам «КРЕАТОР» деп жазғанда, WE Community Bot сілтемесін жібер — ол бірден осы тегін Академиядан өтеді.',
+            uz: 'Inson «KREATOR» deb yozganda, unga WE Community Bot havolasini yuboring — u darhol shu bepul Akademiyadan oʻtadi.'
+          },
+          {
+            ru: 'Открой вкладку «🚀 Рост» и при желании прокачайся до уровня киношных AI-сериалов на практикуме Albina.ai (990 сом).',
+            kg: '«🚀 Өсүү» бөлүмүн ачып, кааласаң Albina.ai (990 сом) практикумунда кино AI-сериалдарды өздөштүр.',
+            kz: '«🚀 Өсу» бөлімін ашып, қаласаң Albina.ai (990 сом) практикумында AI-сериалдарды меңгер.',
+            uz: '«🚀 Oʻsish» boʻlimini ochib, xohlasangiz Albina.ai (990 som) praktikumida kino AI-seriallarni oʻrganing.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 📅 7-ДНЕВНЫЙ ТРЕКЕР СТАРТА UGC-КРЕАТОРА
+    // =========================================================================
+    const TRACKER_DAYS = [
+      {
+        day: 1,
+        ru: ['Выбрать контент-бокс (2–3 продукта)', 'Сделать 3 светлых фото продуктов у окна и записать свою мини-историю.'],
+        kg: ['Контент-боксту тандоо (2–3 продукт)', 'Терезенин жанында 3 сүрөт тартып, кыска окуяңды жаз.'],
+        kz: ['Контент-боксты таңдау (2–3 өнім)', 'Терезе жанында 3 фото түсіріп, қысқа оқиғаңды жаз.'],
+        uz: ['Kontent-boksni tanlash (2–3 mahsulot)', 'Deraza yonida 3 ta rasm olib, qisqa hikoyangizni yozing.']
+      },
+      {
+        day: 2,
+        ru: ['Упаковать профиль за 15 минут', 'Собрать шапку в Конструкторе, поставить ссылку на бота и создать 3 хайлайтса.'],
+        kg: ['Профилди 15 мүнөттө жасалгалоо', 'Конструктордо шапка түзүп, бот шилтемесин жана 3 хайлайтс кой.'],
+        kz: ['Профильді 15 минутта безендіру', 'Конструкторда шапка жасап, бот сілтемесі мен 3 хайлайтс қой.'],
+        uz: ['Profilni 15 daqiqada bezash', 'Konstruktorda shapka tuzib, bot havolasi va 3 ta aktual yarating.']
+      },
+      {
+        day: 3,
+        ru: ['Выложить 1-й Reels «Моя рутина»', '15 секунд: продукт в деле + титры в CapCut + кодовое слово «НУТРИ» или «УХОД».'],
+        kg: ['1-Reels «Менин рутинам» чыгаруу', '15 секунд: продукт + CapCut титри + «НУТРИ» же «УХОД» код сөзү.'],
+        kz: ['1-Reels «Менің рутинам» шығару', '15 секунд: өнім + CapCut титрі + «НУТРИ» немесе «УХОД» сөзі.'],
+        uz: ['1-Reels «Mening rutinam» joylash', '15 soniya: mahsulot + CapCut matni + «NUTRI» yoki «UXOD» kod soʻzi.']
+      },
+      {
+        day: 4,
+        ru: ['Выложить 2-й Reels «Миф vs Факт»', 'Развей 1 популярный миф о витаминах или уходе — добавь призыв на бесплатный тест.'],
+        kg: ['2-Reels «Миф жана Факт» чыгаруу', 'Витамин же кам көрүү боюнча 1 мифти ачып, акысыз тестке чакыр.'],
+        kz: ['2-Reels «Миф пен Факт» шығару', 'Дәрумен не күтім туралы 1 мифті ашып, тегін тестке шақыр.'],
+        uz: ['2-Reels «Mif va Fakt» joylash', 'Vitamin yoki parvarish haqidagi 1 mifni ochib, bepul testga taklif qiling.']
+      },
+      {
+        day: 5,
+        ru: ['Написать 2 живых поста в Threads', 'Поделись наблюдением из жизни и умного потребления — Threads даёт отличный локальный охват.'],
+        kg: ['Threads’ке 2 жандуу пост жазуу', 'Жашооңдон жана акылдуу керектөөдөн 2 байкоо бөлүш.'],
+        kz: ['Threads-ке 2 жанды пост жазу', 'Өмірден және ақылды тұтынудан 2 ой бөліс.'],
+        uz: ['Threadsda 2 ta samimiy post yozish', 'Hayotiy kuzatuv va aqlli isteʼmol haqida 2 ta post joylang.']
+      },
+      {
+        day: 6,
+        ru: ['Сделать 3-й Reels с помощью AI', 'Попробуй сценарий через ChatGPT/Claude или цифровой аватар из Бонус-МК SYNTX.'],
+        kg: ['AI жардамы менен 3-Reels жасоо', 'ChatGPT/Claude сценарийин же Бонус-МК ичинен AI-аватарды сынап көр.'],
+        kz: ['AI көмегімен 3-Reels жасау', 'ChatGPT/Claude сценарийін немесе Бонус-МК-дан AI-аватарды қолдан.'],
+        uz: ['AI yordamida 3-Reels yaratish', 'ChatGPT/Claude ssenariysi yoki Bonus-MKdan AI-avatarni sinab koʻring.']
+      },
+      {
+        day: 7,
+        ru: ['Обработать Direct и позвать 1-го креатора', 'Ответь всем по мягким скриптам, покажи закулисье в сторис и отправь ссылку на Академию тем, кто спросил «как так же?».'],
+        kg: ['Direct’ке жооп берип, 1-креаторду чакыруу', 'Жумшак скрипттер менен жооп берип, кызыккандарга Академия шилтемесин жөнөт.'],
+        kz: ['Direct-ке жауап беріп, 1-креаторды шақыру', 'Жұмсақ скрипттермен жауап беріп, қызыққандарға Академия сілтемесін жібер.'],
+        uz: ['Directga javob berib, 1-kreatorni taklif qilish', 'Yumshoq skriptlar bilan javob bering va qiziqqanlarga Akademiya havolasini yuboring.']
+      }
+    ];
+
+    // =========================================================================
+    // 💬 МЯГКИЕ СКРИПТЫ DIRECT
+    // =========================================================================
+    const DM_SCRIPTS = [
+      {
+        title: { ru: '1. На кодовое слово про продукт (НУТРИ / УХОД)', kg: '1. Продукт боюнча код сөзгө (НУТРИ / УХОД)', kz: '1. Өнім бойынша код сөзге (НУТРИ / УХОД)', uz: '1. Mahsulot kod soʻziga (NUTRI / UXOD)' },
+        text: 'Привет! Лови ссылку на бесплатный экспресс-тест, о котором говорила в ролике 👇\n' + ACADEMY_CONFIG.BOT_URL + '\nОн займёт 2 минуты и сразу покажет, чего сейчас не хватает организму / коже. Напиши, если будут вопросы по результатам — подскажу по-человечески 😊'
+      },
+      {
+        title: { ru: '2. На вопрос «Как стать таким же креатором?»', kg: '2. «Кантип сендей креатор болом?» суроосуна', kz: '2. «Сендей креатор қалай боламын?» сұрағына', uz: '2. «Qanday qilib sizdek kreator boʻlaman?» savoliga' },
+        text: 'Привет! Рада, что откликнулось 💛 У нас есть бесплатная мини-Академия UGC-креаторов прямо в Telegram — там 6 коротких шагов, как делать обзоры (даже без лица через AI) и получать % с рекомендаций без склада и вложений:\n' + ACADEMY_CONFIG.BOT_URL + '\nПосмотри первый модуль — если зайдёт, подскажу с чего начать!'
+      },
+      {
+        title: { ru: '3. Мягкое касание через 24 часа (если не ответили)', kg: '3. 24 сааттан кийин жумшак суроо', kz: '3. 24 сағаттан кейін жұмсақ хабарлама', uz: '3. 24 soatdan keyin yumshoq eslatma' },
+        text: 'Привет! Просто проверяю — ссылка на тест нормально открылась? Если что, дублирую тут, без спешки, посмотришь когда будет удобно 🙌'
+      }
+    ];
+
+    // =========================================================================
+    // 🧠 СОСТОЯНИЕ
+    // =========================================================================
+    const STORAGE_KEY = 'we_ugc_academy_v1';
+    const defaultState = {
+      lang: 'ru',
+      theme: 'dark',
+      font: 'normal',
+      tab: 'academy',
+      activeModId: null,
+      completedMods: [],
+      checkedSteps: {},
+      quizAnswers: {},
+      trackerDays: [],
+      bonusFilter: 'all',
+      bonusQuery: '',
+      bio: { niche: 'health', name: '', city: '' }
+    };
+
+    let state = JSON.parse(JSON.stringify(defaultState));
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = Object.assign({}, defaultState, JSON.parse(raw));
+      } catch (e) {}
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    let tgUserName = '';
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+          tgUserName = tg.initDataUnsafe.user.first_name;
+        }
+      } catch (e) {}
+    }
+
+    function haptic(type) {
+      if (tg && tg.HapticFeedback) {
+        try {
+          if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+          else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
+          else tg.HapticFeedback.impactOccurred('light');
+        } catch (e) {}
+      }
+    }
+    function fireConfetti() {
+      if (typeof confetti === 'function') {
+        try { confetti({ particleCount: 55, spread: 68, origin: { y: 0.72 }, colors: ['#facc15', '#f472b6', '#4ade80', '#38bdf8'] }); } catch (e) {}
+      }
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+    function copyText(text) {
+      haptic('success');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(t().copiedToast)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(t().copiedToast);
+    }
+    function t() { return I18N[state.lang] || I18N.ru; }
+    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function applyAppearance() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('data-font', state.font);
+      document.getElementById('themeToggle').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('fontToggle').classList.toggle('active', state.font === 'large');
+      document.querySelectorAll('#langSwitcher .lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
+
+      const d = t();
+      document.getElementById('navAcademy').textContent = d.nav.academy;
+      document.getElementById('navTracker').textContent = d.nav.tracker;
+      document.getElementById('navScripts').textContent = d.nav.scripts;
+      document.getElementById('navBonus').textContent = d.nav.bonus;
+      document.getElementById('navGrowth').textContent = d.nav.growth;
+      document.querySelectorAll('#bottomNav .nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+    }
+
+    function render() {
+      applyAppearance();
+      const main = document.getElementById('mainContent');
+      if (state.tab === 'academy') {
+        if (state.activeModId) {
+          main.innerHTML = renderModuleDetail(state.activeModId);
+          bindModuleDetailEvents(state.activeModId);
+        } else {
+          main.innerHTML = renderAcademyHome();
+          bindAcademyHomeEvents();
+        }
+      } else if (state.tab === 'tracker') {
+        main.innerHTML = renderTrackerTab();
+        bindTrackerEvents();
+      } else if (state.tab === 'scripts') {
+        main.innerHTML = renderScriptsTab();
+        bindScriptsEvents();
+      } else if (state.tab === 'bonus') {
+        main.innerHTML = renderBonusTab();
+        bindBonusEvents();
+      } else if (state.tab === 'growth') {
+        main.innerHTML = renderGrowthTab();
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderAcademyHome() {
+      const d = t();
+      const done = state.completedMods.length;
+      const pct = Math.round((done / MODULES_DATA.length) * 100);
+      const pColors = ['p-gold', 'p-pink', 'p-green'];
+
+      const cards = MODULES_DATA.map(m => {
+        const isDone = state.completedMods.includes(m.id);
+        const ch = m.steps.filter((_, i) => state.checkedSteps[`M${m.id}_${i}`]).length;
+        return `
+          <div class="lesson-card accent-${m.accent} ${isDone ? 'done' : ''}" data-open-mod="${m.id}">
+            <div class="lesson-num">${isDone ? '✓' : m.id}</div>
+            <div class="lesson-info">
+              <div class="lesson-title">${esc(m.title[state.lang])}</div>
+              <div class="lesson-meta">
+                <span>⏱ ${m.duration} ${d.minLabel}</span>
+                ${isDone ? `<span class="badge-tag done-tag">${d.doneBadge}</span>` : `<span class="badge-tag">${ch}/${m.steps.length}</span>`}
+              </div>
+            </div>
+            <div style="font-size:1.15rem;color:var(--text-muted);font-weight:700;">›</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="card card-gold">
+          <div class="hero-eyebrow">${d.heroEyebrow}</div>
+          <div style="font-size:0.86rem;font-weight:700;color:var(--text-soft);margin-bottom:2px;">${esc(d.heroHello(tgUserName))}</div>
+          <h1 class="hero-title">${d.heroTitle}</h1>
+          <p class="hero-sub">${d.heroSub}</p>
+          <div class="progress-meta">
+            <span>${d.progressLabel}</span>
+            <span style="color:var(--gold);">${d.modsOf(done, MODULES_DATA.length)} · ${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </section>
+
+        <div class="main-point-box">
+          <span class="pill-label">${d.mainPill}</span>
+          <div class="main-point-text">${d.homeMain}</div>
+        </div>
+
+        <div class="pillars-grid">
+          ${d.pillars.map((p, i) => `
+            <div class="pillar ${pColors[i]}">
+              <div class="pillar-ico">${p.ico}</div>
+              <div class="pillar-t">${esc(p.t)}</div>
+              <div class="pillar-d">${esc(p.d)}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <section class="card card-gold formula-card">
+          <div class="formula-title">${d.formulaTitle}</div>
+          <div class="formula-nodes">
+            <span class="f-node gold">${esc(d.formulaNodes[0])}</span>
+            <span class="f-op">+</span>
+            <span class="f-node pink">${esc(d.formulaNodes[1])}</span>
+            <span class="f-op">+</span>
+            <span class="f-node green">${esc(d.formulaNodes[2])}</span>
+            <span class="f-op">=</span>
+            <span style="font-size:1.3rem;">💸</span>
+          </div>
+          <div class="formula-result">${d.formulaResult}</div>
+        </section>
+
+        <h2 class="section-h">🎓 ${d.modulesHeading}</h2>
+        <div>${cards}</div>
+      `;
+    }
+
+    function bindAcademyHomeEvents() {
+      document.querySelectorAll('[data-open-mod]').forEach(el => {
+        el.addEventListener('click', () => {
+          haptic('light');
+          state.activeModId = Number(el.dataset.openMod);
+          saveState();
+      
+    document.addEventListener('click', function(e) {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (tg && href.startsWith('https://t.me/')) {
+        e.preventDefault();
+        tg.openTelegramLink(href);
+        if (href.includes('care_system_bot')) {
+          setTimeout(() => tg.close(), 150);
+        }
+      }
+    });
+
+    // 🔐 Защита: открытие только внутри Telegram + водяной знак с ID
+    (function() {
+      const hasTgAuth = !!(window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData && window.Telegram.WebApp.initData.length > 10);
+      if (!hasTgAuth) {
+        document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#080c15;color:#f3f5fa;font-family:Inter,sans-serif;text-align:center;"><div style="max-width:360px;background:#111727;border:1.5px solid rgba(250,204,21,0.5);border-radius:20px;padding:24px;"><div style="font-size:2.4rem;margin-bottom:8px;">🔒</div><h2 style="margin:0 0 8px;font-size:1.2rem;">Доступ только для участников WE Community</h2><p style="color:#b8c1d6;font-size:0.9rem;margin:0 0 16px;">Эта страница защищена и открывается только внутри официального Telegram-бота.</p><a href="https://t.me/care_system_bot" style="display:inline-block;padding:12px 20px;border-radius:12px;background:linear-gradient(90deg,#facc15,#fb7185);color:#0b0e17;font-weight:800;text-decoration:none;">Открыть @care_system_bot</a></div></div>';
+        return;
+      }
+      const u = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+      if (u && u.id) {
+        const wm = document.createElement('div');
+        wm.textContent = 'WE · ID ' + u.id + (u.username ? ' @' + u.username : '');
+        wm.style.cssText = 'position:fixed;right:10px;bottom:74px;z-index:999;font-size:11px;font-weight:700;color:#facc15;opacity:0.28;pointer-events:none;user-select:none;';
+        document.body.appendChild(wm);
+      }
+    })();
+    render();
+        });
+      });
+    }
+
+    function renderModuleDetail(id) {
+      const d = t();
+      const m = MODULES_DATA.find(x => x.id === id);
+      if (!m) return '';
+      const isDone = state.completedMods.includes(id);
+
+      const stepsHtml = m.steps.map((st, idx) => {
+        const key = `M${id}_${idx}`;
+        const checked = !!state.checkedSteps[key];
+        return `
+          <div class="step-item ${checked ? 'checked' : ''}" data-step-key="${key}">
+            <div class="step-check">${checked ? '✓' : (idx + 1)}</div>
+            <div class="step-label">${esc(st[state.lang])}</div>
+          </div>
+        `;
+      }).join('');
+
+      const relatedMks = (m.relatedMk || []).map(mkId => BONUS_MK_DATA.find(x => x.id === mkId)).filter(Boolean);
+      const mkHtml = relatedMks.length ? `
+        <div class="card card-blue">
+          <div class="section-h" style="margin-top:0;">${d.relatedMkTitle}</div>
+          ${relatedMks.map(item => `
+            <div class="mk-card" style="background:var(--bg-elevated);">
+              <div class="mk-head">
+                <span class="mk-num">#${item.id}</span>
+                <div class="mk-title">${esc(item.title)}</div>
+              </div>
+              <div class="tool-links">
+                ${item.yt ? `<a class="mini-link gold" href="${item.yt}" target="_blank" rel="noopener">▶ YouTube</a>` : ''}
+                ${item.vk ? `<a class="mini-link" href="${item.vk}" target="_blank" rel="noopener">ВК Видео</a>` : ''}
+                ${item.mat ? `<a class="mini-link" href="${item.mat}" target="_blank" rel="noopener">${d.bonusMat}</a>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const quizHtml = m.quiz ? (() => {
+        const chosen = state.quizAnswers[id];
+        const opts = m.quiz.opts[state.lang].map((opt, idx) => {
+          let cls = '';
+          if (chosen !== undefined) {
+            if (idx === m.quiz.correct) cls = 'correct';
+            else if (idx === chosen) cls = 'wrong';
+          }
+          return `<button type="button" class="quiz-opt ${cls}" data-quiz-opt="${idx}">${esc(opt)}</button>`;
+        }).join('');
+        const fb = chosen === undefined ? '' : (chosen === m.quiz.correct
+          ? `<div style="font-size:0.82rem;font-weight:700;color:var(--green);margin-top:6px;">✅ ${d.quizRight}</div>`
+          : `<div style="font-size:0.82rem;font-weight:700;color:var(--pink);margin-top:6px;">💡 ${d.quizWrong}</div>`);
+        return `
+          <div class="quiz-box">
+            <div style="font-size:0.72rem;font-weight:800;color:var(--blue);text-transform:uppercase;margin-bottom:4px;">🧠 ${d.quizTitle}</div>
+            <div class="quiz-q">${esc(m.quiz.q[state.lang])}</div>
+            ${opts}
+            ${fb}
+          </div>
+        `;
+      })() : '';
+
+      return `
+        <button type="button" class="back-btn" id="backModBtn">${d.backToList}</button>
+        <div class="card card-${m.accent}">
+          <div class="hero-eyebrow">МОДУЛЬ #${m.id} · ⏱ ${m.duration} ${d.minLabel}</div>
+          <h1 class="hero-title" style="font-size:1.3rem;">${esc(m.title[state.lang])}</h1>
+          <div class="lead-box" style="margin-bottom:10px;">${esc(m.summary[state.lang])}</div>
+          <div class="main-point-box" style="margin-bottom:0;">
+            <span class="pill-label">${d.mainPill}</span>
+            <div class="main-point-text">${esc(m.mainPoint[state.lang])}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-h" style="margin-top:0;">✅ ${d.stepsTitle}</div>
+          ${stepsHtml}
+        </div>
+
+        ${mkHtml}
+        ${quizHtml}
+
+        <button type="button" class="btn ${isDone ? 'btn-outline' : 'btn-green'}" id="toggleModDoneBtn">
+          ${isDone ? d.markedDone : d.markDone}
+        </button>
+        ${id < MODULES_DATA.length ? `<button type="button" class="btn btn-primary" id="nextModBtn" style="margin-top:10px;">${d.nextMod}</button>` : ''}
+      `;
+    }
+
+    function bindModuleDetailEvents(id) {
+      document.getElementById('backModBtn').addEventListener('click', () => {
+        haptic('light');
+        state.activeModId = null;
+        saveState();
+        render();
+      });
+      document.querySelectorAll('[data-step-key]').forEach(el => {
+        el.addEventListener('click', () => {
+          haptic('light');
+          const k = el.dataset.stepKey;
+          state.checkedSteps[k] = !state.checkedSteps[k];
+          saveState();
+          render();
+        });
+      });
+      document.querySelectorAll('[data-quiz-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.quizOpt);
+          const m = MODULES_DATA.find(x => x.id === id);
+          state.quizAnswers[id] = chosen;
+          saveState();
+          haptic(chosen === m.quiz.correct ? 'success' : 'error');
+          render();
+        });
+      });
+      document.getElementById('toggleModDoneBtn').addEventListener('click', () => {
+        const idx = state.completedMods.indexOf(id);
+        if (idx === -1) {
+          state.completedMods.push(id);
+          haptic('success');
+          fireConfetti();
+        } else {
+          state.completedMods.splice(idx, 1);
+          haptic('light');
+        }
+        saveState();
+        render();
+      });
+      const nb = document.getElementById('nextModBtn');
+      if (nb) {
+        nb.addEventListener('click', () => {
+          haptic('light');
+          state.activeModId = id + 1;
+          saveState();
+          render();
+        });
+      }
+    }
+
+    function renderTrackerTab() {
+      const d = t();
+      const done = state.trackerDays.length;
+      const pct = Math.round((done / 7) * 100);
+      const list = TRACKER_DAYS.map(item => {
+        const isDone = state.trackerDays.includes(item.day);
+        const [title, desc] = item[state.lang];
+        return `
+          <div class="step-item ${isDone ? 'checked' : ''}" data-day="${item.day}">
+            <div class="step-check">${isDone ? '✓' : item.day}</div>
+            <div>
+              <div class="step-label">День ${item.day}: ${esc(title)}</div>
+              <div class="step-sub">${esc(desc)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <h1 class="section-h">📅 ${d.trackerTitle}</h1>
+        <div class="card card-green">
+          <p class="muted-small" style="margin:0 0 10px;">${d.trackerSub}</p>
+          <div class="progress-meta">
+            <span>${d.trackerDone(done)}</span>
+            <span style="color:var(--green);">${pct}%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div>${list}</div>
+      `;
+    }
+
+    function bindTrackerEvents() {
+      document.querySelectorAll('[data-day]').forEach(el => {
+        el.addEventListener('click', () => {
+          const day = Number(el.dataset.day);
+          const idx = state.trackerDays.indexOf(day);
+          if (idx === -1) {
+            state.trackerDays.push(day);
+            haptic('success');
+            if (state.trackerDays.length === 7) fireConfetti();
+          } else {
+            state.trackerDays.splice(idx, 1);
+            haptic('light');
+          }
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function buildBioText() {
+      const name = (state.bio.name || '').trim() || 'Айгерим';
+      const city = (state.bio.city || '').trim();
+      const cityPart = city ? ` · ${city}` : '';
+      const presets = {
+        health: `${name} | UGC & Здоровье${cityPart}\n🌿 Разбираю витамины и энергию простым языком\n✨ Личный опыт без воды и навязывания\n👇 Бесплатный экспресс-тест здоровья за 2 мин:`,
+        beauty: `${name} | UGC & Уход за кожей${cityPart}\n✨ Честные обзоры ухода и сияния кожи дома\n💡 Показываю, что реально работает\n👇 Бесплатный подбор ухода в боте:`,
+        home: `${name} | Осознанный дом & UGC${cityPart}\n🏡 Эко-быт, энергия семьи и умное потребление\n🤖 Делюсь системой дохода с телефона\n👇 Полезный бот и Академия креаторов:`,
+        ai: `${name} | UGC & AI-креатор${cityPart}\n🎬 Делаю обзоры и AI-ролики прямо с телефона\n🚀 Помогаю запустить входящие заявки из Reels\n👇 Бесплатная Академия креаторов здесь:`
+      };
+      return presets[state.bio.niche] || presets.health;
+    }
+
+    function renderScriptsTab() {
+      const d = t();
+      const bioPreview = buildBioText();
+      const scriptsHtml = DM_SCRIPTS.map((sc, i) => `
+        <div class="card card-blue">
+          <div style="font-weight:800;font-size:0.92rem;">${esc(sc.title[state.lang])}</div>
+          <div class="script-box">${esc(sc.text)}</div>
+          <button type="button" class="btn btn-outline" data-copy-dm="${i}">${d.copyBtn}</button>
+        </div>
+      `).join('');
+
+      return `
+        <h1 class="section-h">✍️ ${d.scriptsTitle}</h1>
+        <div class="card card-gold">
+          <div class="section-h" style="margin-top:0;">${d.bioCardTitle}</div>
+          <label class="field-label" for="bioNiche">${d.bioNiche}</label>
+          <select id="bioNiche" class="select">
+            <option value="health" ${state.bio.niche === 'health' ? 'selected' : ''}>🌿 Здоровье и энергия (Nutrilite)</option>
+            <option value="beauty" ${state.bio.niche === 'beauty' ? 'selected' : ''}>✨ Уход за кожей (Artistry)</option>
+            <option value="home" ${state.bio.niche === 'home' ? 'selected' : ''}>🏡 Осознанный дом и семья</option>
+            <option value="ai" ${state.bio.niche === 'ai' ? 'selected' : ''}>🎬 UGC + AI-контент с телефона</option>
+          </select>
+
+          <label class="field-label" for="bioName">${d.bioName}</label>
+          <input id="bioName" class="input" type="text" value="${esc(state.bio.name)}" placeholder="Например: Алина" />
+
+          <label class="field-label" for="bioCity">${d.bioCity}</label>
+          <input id="bioCity" class="input" type="text" value="${esc(state.bio.city)}" placeholder="Например: Бишкек" />
+
+          <div class="field-label">${d.bioResult}</div>
+          <div class="script-box" id="bioPreviewBox">${esc(bioPreview)}</div>
+          <button type="button" class="btn btn-primary" id="copyBioBtn">${d.copyBtn}</button>
+        </div>
+
+        <h2 class="section-h">${d.dmTitle}</h2>
+        ${scriptsHtml}
+      `;
+    }
+
+    function bindScriptsEvents() {
+      const updateBio = () => {
+        state.bio.niche = document.getElementById('bioNiche').value;
+        state.bio.name = document.getElementById('bioName').value;
+        state.bio.city = document.getElementById('bioCity').value;
+        saveState();
+        document.getElementById('bioPreviewBox').textContent = buildBioText();
+      };
+      document.getElementById('bioNiche').addEventListener('change', updateBio);
+      document.getElementById('bioName').addEventListener('input', updateBio);
+      document.getElementById('bioCity').addEventListener('input', updateBio);
+      document.getElementById('copyBioBtn').addEventListener('click', () => copyText(buildBioText()));
+      document.querySelectorAll('[data-copy-dm]').forEach(btn => {
+        btn.addEventListener('click', () => copyText(DM_SCRIPTS[Number(btn.dataset.copyDm)].text));
+      });
+    }
+
+    function renderBonusCardsHtml() {
+      const d = t();
+      const q = (state.bonusQuery || '').toLowerCase().trim();
+      const list = BONUS_MK_DATA.filter(item => {
+        if (state.bonusFilter !== 'all' && item.cat !== state.bonusFilter) return false;
+        if (q && !item.title.toLowerCase().includes(q) && !String(item.id).includes(q)) return false;
+        return true;
+      });
+      return list.map(item => `
+        <div class="mk-card">
+          <div class="mk-head">
+            <span class="mk-num">#${item.id}</span>
+            <div class="mk-title">${esc(item.title)}</div>
+          </div>
+          <div class="tool-links">
+            ${item.yt ? `<a class="mini-link gold" href="${item.yt}" target="_blank" rel="noopener">▶ YouTube</a>` : ''}
+            ${item.vk ? `<a class="mini-link" href="${item.vk}" target="_blank" rel="noopener">ВК Видео</a>` : ''}
+            ${item.mat ? `<a class="mini-link" href="${item.mat}" target="_blank" rel="noopener">${d.bonusMat}</a>` : ''}
+          </div>
+        </div>
+      `).join('') || '<div class="card muted-small" style="text-align:center;">Ничего не найдено</div>';
+    }
+
+    function renderBonusTab() {
+      const d = t();
+      return `
+        <h1 class="section-h">🎁 ${d.bonusTitle}</h1>
+        <div class="lead-box" style="margin-bottom:12px;">${d.bonusSub}</div>
+        <input id="bonusSearchInput" class="input" type="text" value="${esc(state.bonusQuery)}" placeholder="${esc(d.bonusSearch)}" />
+        <div class="filter-row">
+          <button type="button" class="filter-chip ${state.bonusFilter === 'all' ? 'active' : ''}" data-bfilter="all">${d.bonusFilters.all}</button>
+          <button type="button" class="filter-chip ${state.bonusFilter === 'social' ? 'active' : ''}" data-bfilter="social">${d.bonusFilters.social}</button>
+          <button type="button" class="filter-chip ${state.bonusFilter === 'video' ? 'active' : ''}" data-bfilter="video">${d.bonusFilters.video}</button>
+          <button type="button" class="filter-chip ${state.bonusFilter === 'base' ? 'active' : ''}" data-bfilter="base">${d.bonusFilters.base}</button>
+        </div>
+        <div id="bonusListWrap">${renderBonusCardsHtml()}</div>
+      `;
+    }
+
+    function bindBonusEvents() {
+      const inp = document.getElementById('bonusSearchInput');
+      if (inp) {
+        inp.addEventListener('input', () => {
+          state.bonusQuery = inp.value;
+          const wrap = document.getElementById('bonusListWrap');
+          if (wrap) wrap.innerHTML = renderBonusCardsHtml();
+        });
+      }
+      document.querySelectorAll('[data-bfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          haptic('light');
+          state.bonusFilter = btn.dataset.bfilter;
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function renderGrowthTab() {
+      const d = t();
+      return `
+        <h1 class="section-h">🚀 ${d.growthTitle}</h1>
+        <p class="muted-small" style="margin:-4px 0 12px;">${d.growthSub}</p>
+
+        <div class="card card-pink">
+          <div class="section-h" style="margin-top:0;">${d.albinaTitle}</div>
+          <p class="muted-small" style="margin:0 0 12px;">${d.albinaSub}</p>
+          <a class="btn btn-primary" href="${ACADEMY_CONFIG.ALBINA_COURSE_URL}" target="_blank" rel="noopener">${d.albinaBtn}</a>
+        </div>
+
+        <div class="tool-card" style="border-color:rgba(250,204,21,0.5);">
+          <div>
+            <div class="tool-name">⚡ Syntx.ai</div>
+            <div class="tool-desc">Все нейросети (Claude, GPT Image, Seedance, ElevenLabs)</div>
+          </div>
+          <div class="tool-links">
+            <a class="mini-link gold" href="${ACADEMY_CONFIG.SYNTX_REF_URL}" target="_blank" rel="noopener">Открыть →</a>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div>
+            <div class="tool-name">🧠 Claude / 🐳 DeepSeek</div>
+            <div class="tool-desc">Бесплатные AI-ассистенты для сценариев Reels</div>
+          </div>
+          <div class="tool-links">
+            <a class="mini-link" href="${ACADEMY_CONFIG.CLAUDE_IOS}" target="_blank" rel="noopener">Claude iOS</a>
+            <a class="mini-link" href="${ACADEMY_CONFIG.DEEPSEEK_ANDROID}" target="_blank" rel="noopener">DeepSeek</a>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div>
+            <div class="tool-name">✂️ CapCut & 🎥 Dola AI</div>
+            <div class="tool-desc">Бесплатный монтаж на телефоне и AI-видео</div>
+          </div>
+          <div class="tool-links">
+            <a class="mini-link" href="${ACADEMY_CONFIG.CAPCUT_URL}" target="_blank" rel="noopener">CapCut</a>
+            <a class="mini-link" href="${ACADEMY_CONFIG.DOLA_URL}" target="_blank" rel="noopener">Dola AI</a>
+          </div>
+        </div>
+
+        <div class="card card-green" style="margin-top:12px;">
+          <a class="btn btn-green" href="${ACADEMY_CONFIG.CREATORS_CHAT_URL}" target="_blank" rel="noopener" style="margin-bottom:8px;">${d.chatBtn}</a>
+          <a class="btn btn-outline" href="${ACADEMY_CONFIG.BOT_URL}" target="_blank" rel="noopener">${d.botBtn}</a>
+        </div>
+      `;
+    }
+
+    // Init
+    loadState();
+    document.querySelectorAll('#langSwitcher .lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        haptic('light');
+        state.lang = btn.dataset.lang;
+        saveState();
+        render();
+      });
+    });
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      haptic('light');
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyAppearance();
+    });
+    document.getElementById('fontToggle').addEventListener('click', () => {
+      haptic('light');
+      state.font = state.font === 'normal' ? 'large' : 'normal';
+      saveState();
+      applyAppearance();
+    });
+    document.querySelectorAll('#bottomNav .nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        haptic('light');
+        state.tab = btn.dataset.tab;
+        if (state.tab !== 'academy') state.activeModId = null;
+        saveState();
+        render();
+      });
+    });
+    state.tab = 'academy'; state.activeModId = null;
+    render();
+  </script>
+</body>
+</html>

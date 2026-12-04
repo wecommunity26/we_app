@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-font="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>UGC-Студия WE Community</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #080c15;
+      --bg-glow-1: rgba(251, 113, 133, 0.14);
+      --bg-glow-2: rgba(250, 204, 21, 0.10);
+      --bg-glow-3: rgba(34, 197, 94, 0.08);
+      --card: #111727;
+      --card-elevated: #172036;
+      --card-hover: #1c2742;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(250, 204, 21, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --gold: #facc15;
+      --gold-dim: rgba(250, 204, 21, 0.14);
+      --pink: #fb7185;
+      --pink-dim: rgba(251, 113, 133, 0.15);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.15);
+      --nav-bg: rgba(11, 16, 28, 0.92);
+      --header-bg: rgba(8, 12, 21, 0.88);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-base: 15px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fc;
+      --bg-glow-1: rgba(251, 113, 133, 0.12);
+      --bg-glow-2: rgba(250, 204, 21, 0.16);
+      --bg-glow-3: rgba(34, 197, 94, 0.10);
+      --card: #ffffff;
+      --card-elevated: #f8fafc;
+      --card-hover: #eef2ff;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(217, 119, 6, 0.42);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #334155;
+      --gold: #ca8a04;
+      --gold-dim: rgba(202, 138, 4, 0.13);
+      --pink: #e11d48;
+      --pink-dim: rgba(225, 29, 72, 0.11);
+      --green: #16a34a;
+      --green-dim: rgba(22, 163, 74, 0.12);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --header-bg: rgba(243, 246, 252, 0.92);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-font="large"] {
+      --font-base: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: var(--font-base);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1), transparent 38%),
+        radial-gradient(circle at 88% 14%, var(--bg-glow-2), transparent 36%),
+        radial-gradient(circle at 50% 92%, var(--bg-glow-3), transparent 42%);
+      background-attachment: fixed;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15 0%, #fb7185 55%, #22c55e 100%);
+      color: #080c15;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(251, 113, 133, 0.32);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.2px;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #facc15, #fb7185);
+      color: #080c15;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      height: 32px;
+      min-width: 34px;
+      padding: 0 8px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    /* Main Container */
+    .app-main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Badges & Cards */
+    .badge-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #facc15 0%, #fb7185 100%);
+      color: #080c15;
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-highlight {
+      border-color: var(--border-strong);
+      background:
+        linear-gradient(180deg, rgba(250, 204, 21, 0.06) 0%, transparent 45%),
+        var(--card);
+    }
+
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 10px 0 8px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin: 16px 0 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--card-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #facc15 0%, #fb7185 60%, #22c55e 100%);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Quiz Question */
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0 0 14px;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 15px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: rgba(250, 204, 21, 0.55);
+      background: var(--card-hover);
+    }
+
+    .option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .option-emoji {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .option-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .option-hint {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .quiz-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 10px;
+    }
+
+    .saved-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--green-dim);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .saved-banner-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Result Card */
+    .result-archetype {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin: 10px 0 6px;
+      line-height: 1.22;
+      background: linear-gradient(90deg, #facc15 0%, #fb7185 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html[data-theme="light"] .result-archetype {
+      background: linear-gradient(90deg, #b45309 0%, #e11d48 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 4px;
+    }
+
+    .meta-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .info-block {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .info-block-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-block-title.pink {
+      color: var(--pink);
+    }
+
+    .info-block-title.green {
+      color: var(--green);
+    }
+
+    .price-tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    /* Formula Chain "ЧТО В ИТОГЕ" */
+    .formula-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.08), rgba(251, 113, 133, 0.08), rgba(34, 197, 94, 0.08));
+      border: 1px solid var(--border-strong);
+    }
+
+    .formula-label {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .formula-chain {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .formula-step {
+      flex: 1;
+      min-width: 84px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .formula-arrow {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #facc15 0%, #fb7185 100%);
+      color: #080c15;
+      box-shadow: 0 8px 22px rgba(251, 113, 133, 0.28);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      color: #04130a;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--card-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+    }
+
+    .btn-flex {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    /* Generator Controls */
+    .step-section {
+      margin-bottom: 14px;
+    }
+
+    .step-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--card-elevated);
+      color: var(--text-soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .chip.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--text);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.3);
+    }
+
+    .chip.pink-active.active {
+      border-color: var(--pink);
+      background: var(--pink-dim);
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.3);
+    }
+
+    .chip.green-active.active {
+      border-color: var(--green);
+      background: var(--green-dim);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.3);
+    }
+
+    /* Script Output */
+    .script-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .variant-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--pink-dim);
+      color: var(--pink);
+      border: 1px solid rgba(251, 113, 133, 0.32);
+    }
+
+    .script-block {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .script-block-label {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      color: var(--gold);
+    }
+
+    .script-block-label.pink { color: var(--pink); }
+    .script-block-label.green { color: var(--green); }
+
+    .hook-quote {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 0 0 6px;
+    }
+
+    .screen-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      background: var(--card);
+      border-left: 3px solid var(--pink);
+      padding: 6px 10px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .frame-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .frame-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+
+    .frame-time {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    .threads-text {
+      white-space: pre-line;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--text-soft);
+    }
+
+    .cta-box {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .style-tip {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Favorites */
+    .fav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .fav-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .fav-count {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    .fav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fav-item {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+
+    .fav-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .fav-tags {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .fav-hook {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .fav-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty-fav {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 14px;
+      padding: 10px 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(251, 113, 133, 0.16));
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Watermark */
+    .watermark {
+      position: fixed;
+      right: 12px;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      z-index: 90;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      opacity: 0.25;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Lock Screen */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: #080c15;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(251, 113, 133, 0.20), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(250, 204, 21, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(34, 197, 94, 0.12), transparent 45%);
+      color: #f8fafc;
+    }
+
+    .lock-card {
+      max-width: 420px;
+      width: 100%;
+      background: #111727;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lock-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(251, 113, 133, 0.22));
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .lock-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .lock-desc {
+      font-size: 0.94rem;
+      color: #94a3b8;
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+
+    .lock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #facc15 0%, #fb7185 100%);
+      color: #080c15;
+      font-weight: 900;
+      font-size: 0.96rem;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(251, 113, 133, 0.32);
+    }
+
+    @media (max-width: 420px) {
+      .header-inner { gap: 6px; }
+      .brand-sub { display: none; }
+      .formula-chain { gap: 4px; }
+      .formula-step { font-size: 0.73rem; padding: 8px 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">WE</div>
+        <div class="brand-text">
+          <span class="brand-title" id="brandTitle">UGC-Студия</span>
+          <span class="brand-sub" id="brandSub">WE Community · AI &amp; Smart Living</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="kg">KG</button>
+          <button type="button" class="lang-btn" data-lang="kz">KZ</button>
+          <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Переключить тему">🌙</button>
+        <button type="button" class="icon-btn" id="fontToggle" aria-label="Крупный шрифт">Аа</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: UGC-ТЕСТ -->
+    <section id="tab-quiz" class="tab-panel active">
+      <div id="savedResultBanner" class="saved-banner" style="display:none;">
+        <span class="saved-banner-text" id="savedBannerText">У вас есть сохранённая Карта старта</span>
+        <button type="button" class="btn btn-emerald btn-sm" id="openSavedResultBtn">Открыть карту</button>
+      </div>
+
+      <div id="quizCard" class="card card-highlight">
+        <span class="badge-main" id="quizBadge">⚡ ГЛАВНОЕ · 60 СЕКУНД</span>
+        <h1 class="hero-title" id="quizHeroTitle">Какой ты UGC-креатор?</h1>
+        <p class="hero-desc" id="quizHeroDesc">Ответь на 4 быстрых вопроса и получи личную карту старта, контент-бокс и идею первого Reels.</p>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressStepText">Вопрос 1 из 4</span>
+            <span id="progressPercent">25%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <h2 class="quiz-question" id="questionText"></h2>
+        <div class="option-list" id="optionsContainer"></div>
+
+        <div class="quiz-nav-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="quizBackBtn" style="visibility:hidden;">← Назад</button>
+          <span style="font-size:0.78rem;color:var(--text-muted);" id="quizTipText">Нажми на подходящую карточку</span>
+        </div>
+      </div>
+
+      <div id="resultCard" class="card card-highlight" style="display:none;">
+        <span class="badge-main" id="resultBadge">✨ ГЛАВНОЕ · КАРТА СТАРТА</span>
+        <h2 class="result-archetype" id="resultArchetype"></h2>
+        <div class="meta-pills" id="resultPills"></div>
+
+        <div class="info-block">
+          <div class="info-block-title" id="resBoxTitle">📦 Рекомендованный контент-бокс (50 PV)</div>
+          <div id="resBoxDesc" style="font-size:0.9rem;color:var(--text-soft);"></div>
+          <div class="price-tag" id="resBoxPrice"></div>
+        </div>
+
+        <div class="info-block">
+          <div class="info-block-title pink" id="resReelTitle">🎬 Идея твоего первого Reels на 15 секунд</div>
+          <div id="resReelIdea" style="font-size:0.9rem;color:var(--text-soft);"></div>
+        </div>
+
+        <div class="formula-box">
+          <span class="formula-label" id="formulaLabel">ЧТО В ИТОГЕ · ФОРМУЛА СТАРТА</span>
+          <div class="formula-chain">
+            <div class="formula-step" id="formulaStep1">📦 Контент-бокс</div>
+            <span class="formula-arrow">→</span>
+            <div class="formula-step" id="formulaStep2">🎬 Reels / Threads</div>
+            <span class="formula-arrow">→</span>
+            <div class="formula-step" id="formulaStep3">🤖 Авто-бот 24/7</div>
+          </div>
+        </div>
+
+        <div class="btn-stack">
+          <button type="button" class="btn btn-primary" id="goToGeneratorBtn">🎬 Перейти в Генератор Reels</button>
+          <button type="button" class="btn btn-emerald" id="applyCommunityBtn">🔑 Подать заявку в WE Community</button>
+          <button type="button" class="btn btn-secondary" id="retakeQuizBtn">🔄 Пройти тест заново</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ГЕНЕРАТОР REELS & THREADS -->
+    <section id="tab-generator" class="tab-panel">
+      <div class="card">
+        <span class="badge-main" id="genBadge">🎬 ГЛАВНОЕ · ОФЛАЙН ЗА 3 КЛИКА</span>
+        <h2 class="hero-title" id="genHeroTitle">Генератор Reels &amp; Threads</h2>
+        <p class="hero-desc" id="genHeroDesc">Выбери тему из контент-бокса, формат и стиль подачи — сценарий соберётся мгновенно.</p>
+
+        <div style="margin-top:16px;">
+          <div class="step-section">
+            <div class="step-label"><span class="step-num">1</span> <span id="lblStep1">Тема / продукт из бокса</span></div>
+            <div class="chip-grid" id="topicChips"></div>
+          </div>
+
+          <div class="step-section">
+            <div class="step-label"><span class="step-num">2</span> <span id="lblStep2">Формат ролика</span></div>
+            <div class="chip-grid" id="formatChips"></div>
+          </div>
+
+          <div class="step-section" style="margin-bottom:0;">
+            <div class="step-label"><span class="step-num">3</span> <span id="lblStep3">Стиль подачи</span></div>
+            <div class="chip-grid" id="styleChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-highlight" id="scriptOutputCard">
+        <div class="script-header">
+          <span class="badge-emerald" id="scriptReadyBadge">✓ Сценарий готов</span>
+          <span class="variant-pill" id="variantCounter">Вариант 1 / 3</span>
+        </div>
+
+        <div class="script-block">
+          <div class="script-block-label" id="lblHook">🪝 Хук (0–3 сек)</div>
+          <p class="hook-quote" id="outHook"></p>
+          <div class="screen-text" id="outScreenText"></div>
+        </div>
+
+        <div class="script-block">
+          <div class="script-block-label pink" id="lblFrames">🎥 Раскадровка (3–4 кадра)</div>
+          <ul class="frame-list" id="outFrames"></ul>
+          <div class="style-tip" id="outStyleTip"></div>
+        </div>
+
+        <div class="script-block">
+          <div class="script-block-label green" id="lblThreads">🧵 Пост-компаньон для Threads</div>
+          <p class="threads-text" id="outThreads"></p>
+        </div>
+
+        <div class="script-block" style="margin-bottom:0;">
+          <div class="script-block-label" id="lblCta">📩 Мягкий призыв в бота</div>
+          <p class="cta-box" id="outCta"></p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary btn-flex" id="shuffleVariantBtn">🎲 Другой вариант</button>
+          <button type="button" class="btn btn-primary btn-flex" id="copyScriptBtn">📋 Скопировать сценарий</button>
+          <button type="button" class="btn btn-emerald btn-flex" id="saveFavBtn">⭐ В избранное</button>
+        </div>
+      </div>
+
+      <div class="card" id="favoritesCard">
+        <div class="fav-header">
+          <h3 class="fav-title" id="favTitle">⭐ Избранные сценарии</h3>
+          <span class="fav-count" id="favCount">0</span>
+        </div>
+        <div class="fav-list" id="favList"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Навигация">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-tab="quiz" id="navQuiz">🎯 UGC-Тест</button>
+      <button type="button" class="nav-tab" data-tab="generator" id="navGen">🎬 Генератор Reels</button>
+    </div>
+  </nav>
+
+  <div class="watermark" id="watermark">WE · ID —</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. TELEGRAM WEBAPP API + TELEGRAM-ONLY LOCK + WATERMARK
+      // ============================================================
+      var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      var hasValidTelegramAuth = Boolean(tg && tg.initData && tg.initData.length > 10);
+
+      if (!hasValidTelegramAuth) {
+        document.body.innerHTML = '' +
+          '<div class="lock-screen">' +
+            '<div class="lock-card">' +
+              '<div class="lock-icon">🔒</div>' +
+              '<h1 class="lock-title">Доступ только внутри Telegram-бота WE Community</h1>' +
+              '<p class="lock-desc">Эта мини-студия работает внутри экосистемы @care_system_bot. Открой бота в Telegram, чтобы пройти UGC-тест и запустить генератор Reels &amp; Threads.</p>' +
+              '<a class="lock-btn" href="https://t.me/care_system_bot" target="_blank" rel="noopener noreferrer">✈️ Открыть @care_system_bot</a>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (e) {}
+
+      function updateWatermark() {
+        var wm = document.getElementById('watermark');
+        if (!wm) return;
+        var user = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
+        var uid = user.id ? String(user.id) : 'guest';
+        var uname = user.username ? (' @' + user.username) : '';
+        wm.textContent = 'WE · ID ' + uid + uname;
+      }
+      updateWatermark();
+
+      function openBotLink(url) {
+        try {
+          if (tg && typeof tg.openTelegramLink === 'function') {
+            tg.openTelegramLink(url);
+            setTimeout(function () {
+              try { tg.close(); } catch (err) {}
+            }, 150);
+            return;
+          }
+        } catch (err) {}
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      // ============================================================
+      // 2. SAFE STORAGE HELPERS
+      // ============================================================
+      function storeGet(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function storeSet(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      // ============================================================
+      // 3. LOCALIZATION (RU / KG / KZ / UZ) & CURRENCIES
+      // ============================================================
+      var CURRENCY = {
+        ru: { box: '10 000 ₽', goal1: '15–30 тыс. ₽', goal2: '50–100+ тыс. ₽' },
+        kg: { box: '9 250 сом', goal1: '15–30 тыс. сом', goal2: '50–100+ тыс. сом' },
+        kz: { box: '50 000 ₸', goal1: '80–160 тыс. ₸', goal2: '270–540+ тыс. ₸' },
+        uz: { box: '1 350 000 сум', goal1: '2–4 млн сум', goal2: '7–14+ млн сум' }
+      };
+
+      var I18N = {
+        ru: {
+          brandTitle: 'UGC-Студия',
+          brandSub: 'WE Community · AI & Smart Living',
+          navQuiz: '🎯 UGC-Тест',
+          navGen: '🎬 Генератор Reels',
+          savedBanner: 'У вас есть сохранённая Карта старта',
+          openSaved: 'Открыть карту',
+          quizBadge: '⚡ ГЛАВНОЕ · 60 СЕКУНД',
+          quizHeroTitle: 'Какой ты UGC-креатор?',
+          quizHeroDesc: 'Ответь на 4 быстрых вопроса и получи личную карту старта, контент-бокс и идею первого Reels.',
+          qStep: 'Вопрос {n} из 4',
+          back: '← Назад',
+          quizTip: 'Нажми на подходящую карточку',
+          resultBadge: '✨ ГЛАВНОЕ · КАРТА СТАРТА',
+          resBoxTitle: '📦 Рекомендованный контент-бокс (ориентир 50 PV)',
+          resReelTitle: '🎬 Идея твоего первого Reels на 15 секунд',
+          formulaLabel: 'ЧТО В ИТОГЕ · ПРОСТАЯ ФОРМУЛА СТАРТА',
+          f1: '📦 Контент-бокс',
+          f2: '🎬 Reels / Threads',
+          f3: '🤖 Авто-бот 24/7',
+          goGen: '🎬 Перейти в Генератор Reels',
+          applyBtn: '🔑 Подать заявку в WE Community',
+          retakeBtn: '🔄 Пройти тест заново',
+          genBadge: '🎬 ГЛАВНОЕ · ОФЛАЙН ЗА 3 КЛИКА',
+          genHeroTitle: 'Генератор Reels & Threads',
+          genHeroDesc: 'Выбери тему из бокса, формат ролика и стиль подачи — готовый сценарий соберётся мгновенно.',
+          step1: 'Тема / продукт из бокса',
+          step2: 'Формат ролика',
+          step3: 'Стиль подачи',
+          scriptReady: '✓ Сценарий готов',
+          variantLbl: 'Вариант {i} / {t}',
+          lblHook: '🪝 Хук (0–3 сек)',
+          lblScreen: 'Текст на экране: ',
+          lblFrames: '🎥 Раскадровка (3–4 кадра)',
+          lblThreads: '🧵 Готовый пост-компаньон для Threads',
+          lblCta: '📩 Мягкий призыв в бота на кодовое слово',
+          btnShuffle: '🎲 Другой вариант',
+          btnCopy: '📋 Скопировать сценарий',
+          btnSave: '⭐ В избранное',
+          btnSaved: '★ В избранном',
+          favTitle: '⭐ Избранные сценарии',
+          emptyFav: 'Пока пусто. Нажми «⭐ В избранное», чтобы сохранить лучшие идеи под рукой.',
+          toastCopied: 'Сценарий скопирован в буфер!',
+          toastSaved: 'Сохранено в избранное ⭐',
+          toastRemoved: 'Удалено из избранного',
+          toastVariant: 'Подобран другой вариант 🎲',
+          copyShort: '📋 Копировать',
+          delShort: '🗑 Удалить',
+          q1: 'Как ты относишься к камере?',
+          q1o1: 'Люблю сниматься вживую',
+          q1o1h: 'Живые эмоции, голос и доверие с первых секунд',
+          q1o2: 'Стесняюсь, хочу без лица (руки, эстетика, текст)',
+          q1o2h: 'Эстетичные кадры, распаковки и титры без камеры в лицо',
+          q1o3: 'Хочу делать ролики через AI-аватара и нейросети',
+          q1o3h: 'Цифровой двойник, озвучка и контент в 5 раз быстрее',
+          q2: 'Какая тема ближе в жизни?',
+          q2o1: 'Здоровье и энергия (витамины, Body Guru)',
+          q2o2: 'Уход за кожей и красота',
+          q2o3: 'Эко-дом и уют',
+          q2o4: 'Нейросети и контент',
+          q3: 'Сколько времени готов(а) уделять в день?',
+          q3o1: '15–20 минут',
+          q3o1h: 'Комфортный ритм параллельно с работой или семьёй',
+          q3o2: '1 час',
+          q3o2h: 'Системный выпуск Reels и рост охватов каждый день',
+          q3o3: '2+ часа как основное дело',
+          q3o3h: 'Быстрый запуск личного бренда и партнёрской экосистемы',
+          q4: 'Главная цель на ближайшие 3 месяца?',
+          q4o1: 'Свой бесплатный продукт и первые {g1}',
+          q4o2: 'Стабильный доп. доход {g2}',
+          q4o3: 'Собрать свою команду креаторов и масштаб'
+        },
+        kg: {
+          brandTitle: 'UGC-Студия',
+          brandSub: 'WE Community · AI & Smart Living',
+          navQuiz: '🎯 UGC-Тест',
+          navGen: '🎬 Reels Генератор',
+          savedBanner: 'Сиздин сакталган Старт картаңыз бар',
+          openSaved: 'Картаны ачуу',
+          quizBadge: '⚡ НЕГИЗГИ · 60 СЕКУНД',
+          quizHeroTitle: 'Сен кандай UGC-креаторсуң?',
+          quizHeroDesc: '4 тез суроого жооп берип, жеке старт картаңды, контент-боксуңду жана биринчи Reels идеяңды ал.',
+          qStep: 'Суроо {n} / 4',
+          back: '← Артка',
+          quizTip: 'Ылайыктуу карточканы бас',
+          resultBadge: '✨ НЕГИЗГИ · СТАРТ КАРТАСЫ',
+          resBoxTitle: '📦 Сунушталган контент-бокс (50 PV)',
+          resReelTitle: '🎬 Сенин биринчи 15 секунддук Reels идеяң',
+          formulaLabel: 'ЖЫЙЫНТЫКТА · ЖӨНӨКӨЙ СТАРТ ФОРМУЛАСЫ',
+          f1: '📦 Контент-бокс',
+          f2: '🎬 Reels / Threads',
+          f3: '🤖 Авто-бот 24/7',
+          goGen: '🎬 Reels Генераторуна өтүү',
+          applyBtn: '🔑 WE Community’ге арыз калтыруу',
+          retakeBtn: '🔄 Тестти кайра өтүү',
+          genBadge: '🎬 НЕГИЗГИ · 3 БАСУУДА ОФЛАЙН',
+          genHeroTitle: 'Reels & Threads Генератору',
+          genHeroDesc: 'Бокстогу теманы, форматты жана берүү стилин танда — даяр сценарий заматта чыгат.',
+          step1: 'Тема / бокстогу продукт',
+          step2: 'Роликтин форматы',
+          step3: 'Берүү стили',
+          scriptReady: '✓ Сценарий даяр',
+          variantLbl: 'Вариант {i} / {t}',
+          lblHook: '🪝 Хук (0–3 сек)',
+          lblScreen: 'Экрандагы текст: ',
+          lblFrames: '🎥 Кадрлар тизмеси (3–4 кадр)',
+          lblThreads: '🧵 Threads үчүн даяр пост',
+          lblCta: '📩 Ботко жумшак чакыруу (код сөз)',
+          btnShuffle: '🎲 Башка вариант',
+          btnCopy: '📋 Сценарийди көчүрүү',
+          btnSave: '⭐ Тандалгандарга',
+          btnSaved: '★ Сакталды',
+          favTitle: '⭐ Сакталган сценарийлер',
+          emptyFav: 'Азырынча бош. Жаккан идеяларды сактоо үчүн «⭐ Тандалгандарга» баскычын бас.',
+          toastCopied: 'Сценарий көчүрүлдү!',
+          toastSaved: 'Тандалгандарга сакталды ⭐',
+          toastRemoved: 'Өчүрүлдү',
+          toastVariant: 'Жаңы вариант тандалды 🎲',
+          copyShort: '📋 Көчүрүү',
+          delShort: '🗑 Өчүрүү',
+          q1: 'Камерага кандай карайсың?',
+          q1o1: 'Жандуу тартылганды жакшы көрөм',
+          q1o1h: 'Жандуу эмоция, үн жана бат ишеним',
+          q1o2: 'Тартынам, жүзсүз тарткым келет (кол, эстетика, текст)',
+          q1o2h: 'Эстетикалык кадрлар, распаковка жана титрлер',
+          q1o3: 'AI-аватар жана нейротармак аркылуу жасагым келет',
+          q1o3h: 'Санарип аватар, үн коштоо жана 5 эсе тез контент',
+          q2: 'Кайсы тема жашоодо жакын?',
+          q2o1: 'Ден соолук жана энергия (витаминдер, Body Guru)',
+          q2o2: 'Териге кам көрүү жана сулуулук',
+          q2o3: 'Эко-үй жана ыңгайлуулук',
+          q2o4: 'Нейротармактар жана контент',
+          q3: 'Күнүнө канча убакыт бөлө аласың?',
+          q3o1: '15–20 мүнөт',
+          q3o1h: 'Негизги иш же үй-бүлө менен айкалыштырып',
+          q3o2: '1 саат',
+          q3o2h: 'Туруктуу Reels чыгарып, камтууну өстүрүү',
+          q3o3: '2+ саат негизги иш катары',
+          q3o3h: 'Жеке брендди жана команданы тез масштабдоо',
+          q4: 'Кийинки 3 айга башкы максатың?',
+          q4o1: 'Өзүңө бекер продукт жана алгачкы {g1}',
+          q4o2: 'Туруктуу кошумча киреше {g2}',
+          q4o3: 'Өз креаторлор командасын чогултуу жана масштаб'
+        },
+        kz: {
+          brandTitle: 'UGC-Студия',
+          brandSub: 'WE Community · AI & Smart Living',
+          navQuiz: '🎯 UGC-Тест',
+          navGen: '🎬 Reels Генераторы',
+          savedBanner: 'Сізде сақталған Старт картасы бар',
+          openSaved: 'Картаны ашу',
+          quizBadge: '⚡ БАСТЫ · 60 СЕКУНД',
+          quizHeroTitle: 'Сен қандай UGC-креаторсың?',
+          quizHeroDesc: '4 жылдам сұраққа жауап беріп, жеке старт картаңды, контент-боксыңды және алғашқы Reels идеяңды ал.',
+          qStep: 'Сұрақ {n} / 4',
+          back: '← Артқа',
+          quizTip: 'Сәйкес карточканы таңда',
+          resultBadge: '✨ БАСТЫ · СТАРТ КАРТАСЫ',
+          resBoxTitle: '📦 Ұсынылған контент-бокс (50 PV)',
+          resReelTitle: '🎬 Алғашқы 15 секундтық Reels идеясы',
+          formulaLabel: 'НӘТИЖЕДЕ · ҚАРАПАЙЫМ СТАРТ ФОРМУЛАСЫ',
+          f1: '📦 Контент-бокс',
+          f2: '🎬 Reels / Threads',
+          f3: '🤖 Авто-бот 24/7',
+          goGen: '🎬 Reels Генераторына өту',
+          applyBtn: '🔑 WE Community-ге өтінім беру',
+          retakeBtn: '🔄 Тестті қайта өту',
+          genBadge: '🎬 БАСТЫ · 3 БАСУДА ОФЛАЙН',
+          genHeroTitle: 'Reels & Threads Генераторы',
+          genHeroDesc: 'Бокстағы тақырыпты, форматты және стильді таңда — дайын сценарий бір сәтте шығады.',
+          step1: 'Тақырып / бокстағы өнім',
+          step2: 'Ролик форматы',
+          step3: 'Беру стилі',
+          scriptReady: '✓ Сценарий дайын',
+          variantLbl: 'Нұсқа {i} / {t}',
+          lblHook: '🪝 Хук (0–3 сек)',
+          lblScreen: 'Экрандағы мәтін: ',
+          lblFrames: '🎥 Кадр жоспары (3–4 кадр)',
+          lblThreads: '🧵 Threads-ке дайын пост',
+          lblCta: '📩 Ботқа жұмсақ шақыру (код сөз)',
+          btnShuffle: '🎲 Басқа нұсқа',
+          btnCopy: '📋 Сценарийді көшіру',
+          btnSave: '⭐ Таңдаулыға',
+          btnSaved: '★ Сақталды',
+          favTitle: '⭐ Сақталған сценарийлер',
+          emptyFav: 'Әзірге бос. Үздік идеяларды сақтау үшін «⭐ Таңдаулыға» батырмасын бас.',
+          toastCopied: 'Сценарий көшірілді!',
+          toastSaved: 'Таңдаулыға сақталды ⭐',
+          toastRemoved: 'Өшірілді',
+          toastVariant: 'Басқа нұсқа таңдалды 🎲',
+          copyShort: '📋 Көшіру',
+          delShort: '🗑 Өшіру',
+          q1: 'Камераға көзқарасың қандай?',
+          q1o1: 'Тікелей кадрда түскенді ұнатамын',
+          q1o1h: 'Жанды эмоция, дауыс және сенім',
+          q1o2: 'Ұяламын, бет-жүзсіз түсіргім келеді (қол, эстетика, мәтін)',
+          q1o2h: 'Эстетикалық кадрлар, распаковка және титрлер',
+          q1o3: 'AI-аватар мен нейрожелі арқылы жасағым келеді',
+          q1o3h: 'Цифрлық аватар, дыбыстау және 5 есе жылдам контент',
+          q2: 'Өмірде қай тақырып жақын?',
+          q2o1: 'Денсаулық пен энергия (дәрумендер, Body Guru)',
+          q2o2: 'Тері күтімі және сұлулық',
+          q2o3: 'Эко-үй және жайлылық',
+          q2o4: 'Нейрожелілер және контент',
+          q3: 'Күніне қанша уақыт бөлуге дайынсың?',
+          q3o1: '15–20 минут',
+          q3o1h: 'Негізгі жұмыспен немесе отбасымен қатар',
+          q3o2: '1 сағат',
+          q3o2h: 'Күнделікті жүйелі Reels және қаралым өсімі',
+          q3o3: '2+ сағат негізгі іс ретінде',
+          q3o3h: 'Жеке бренд пен серіктестік жүйені жылдам өсіру',
+          q4: 'Алдағы 3 айдағы басты мақсатың?',
+          q4o1: 'Өзіңе тегін өнім және алғашқы {g1}',
+          q4o2: 'Тұрақты қосымша табыс {g2}',
+          q4o3: 'Өз креаторлар командасын жинау және масштаб'
+        },
+        uz: {
+          brandTitle: 'UGC-Studiya',
+          brandSub: 'WE Community · AI & Smart Living',
+          navQuiz: '🎯 UGC-Test',
+          navGen: '🎬 Reels Generator',
+          savedBanner: 'Sizda saqlangan Start xaritasi bor',
+          openSaved: 'Xaritani ochish',
+          quizBadge: '⚡ ASOSIY · 60 SONIYA',
+          quizHeroTitle: 'Siz qanday UGC-kreatorsiz?',
+          quizHeroDesc: '4 ta tezkor savolga javob bering va shaxsiy start xaritasi, kontent-boks hamda ilk Reels g‘oyasini oling.',
+          qStep: 'Savol {n} / 4',
+          back: '← Orqaga',
+          quizTip: 'Mos kartochkani bosing',
+          resultBadge: '✨ ASOSIY · START XARITASI',
+          resBoxTitle: '📦 Tavsiya etilgan kontent-boks (50 PV)',
+          resReelTitle: '🎬 Ilk 15 soniyalik Reels g‘oyangiz',
+          formulaLabel: 'NATIJADA · ODDIY START FORMULASI',
+          f1: '📦 Kontent-boks',
+          f2: '🎬 Reels / Threads',
+          f3: '🤖 Avto-bot 24/7',
+          goGen: '🎬 Reels Generatoriga o‘tish',
+          applyBtn: '🔑 WE Community-ga ariza topshirish',
+          retakeBtn: '🔄 Testni qayta topshirish',
+          genBadge: '🎬 ASOSIY · 3 BOSISHDA OFLAYN',
+          genHeroTitle: 'Reels & Threads Generatori',
+          genHeroDesc: 'Boksdan mavzu, format va uslubni tanlang — tayyor ssenariy bir zumda yig‘iladi.',
+          step1: 'Mavzu / boksdagi mahsulot',
+          step2: 'Rolik formati',
+          step3: 'Taqdimot uslubi',
+          scriptReady: '✓ Ssenariy tayyor',
+          variantLbl: 'Variant {i} / {t}',
+          lblHook: '🪝 Xuk (0–3 soniya)',
+          lblScreen: 'Ekrandagi matn: ',
+          lblFrames: '🎥 Kadrlar rejasi (3–4 kadr)',
+          lblThreads: '🧵 Threads uchun tayyor post',
+          lblCta: '📩 Botga yumshoq chaqiriq (kod so‘z)',
+          btnShuffle: '🎲 Boshqa variant',
+          btnCopy: '📋 Ssenariyni nusxalash',
+          btnSave: '⭐ Saqlash',
+          btnSaved: '★ Saqlangan',
+          favTitle: '⭐ Saqlangan ssenariylar',
+          emptyFav: 'Hozircha bo‘sh. Eng yaxshi g‘oyalarni saqlash uchun «⭐ Saqlash» tugmasini bosing.',
+          toastCopied: 'Ssenariy nusxalandi!',
+          toastSaved: 'Saqlanganlarga qo‘shildi ⭐',
+          toastRemoved: 'O‘chirildi',
+          toastVariant: 'Yangi variant tanlandi 🎲',
+          copyShort: '📋 Nusxalash',
+          delShort: '🗑 O‘chirish',
+          q1: 'Kameraga munosabatingiz qanday?',
+          q1o1: 'Jonli tasvirga tushishni yaxshi ko‘raman',
+          q1o1h: 'Jonli emotsiya, ovoz va tez ishonch',
+          q1o2: 'Uyalish bor, yuzsiz xohlayman (qo‘llar, estetika, matn)',
+          q1o2h: 'Estetik kadrlar, ochish va titrlar yuzni ko‘rsatmasdan',
+          q1o3: 'AI-avatar va neyrotarmoqlar orqali qilmoqchiman',
+          q1o3h: 'Raqamli avatar, ovozlashtirish va 5 barobar tez kontent',
+          q2: 'Hayotda qaysi mavzu yaqinroq?',
+          q2o1: 'Salomatlik va energiya (vitaminlar, Body Guru)',
+          q2o2: 'Teri parvarishi va go‘zallik',
+          q2o3: 'Eko-uy va shinamlik',
+          q2o4: 'Neyrotarmoqlar va kontent',
+          q3: 'Kuniga qancha vaqt ajrata olasiz?',
+          q3o1: '15–20 daqiqa',
+          q3o1h: 'Asosiy ish yoki oila bilan qulay tarzda',
+          q3o2: '1 soat',
+          q3o2h: 'Muntazam Reels va qamrovni oshirish',
+          q3o3: '2+ soat asosiy ish sifatida',
+          q3o3h: 'Shaxsiy brend va jamoani tez rivojlantirish',
+          q4: 'Yaqin 3 oydagi asosiy maqsadingiz?',
+          q4o1: 'O‘zimga bepul mahsulot va ilk {g1}',
+          q4o2: 'Barqaror qo‘shimcha daromad {g2}',
+          q4o3: 'O‘z kreatorlar jamoasini yig‘ish va masshtab'
+        }
+      };
+
+      // ============================================================
+      // 4. QUIZ DATA & ARCHETYPE BUILDER
+      // ============================================================
+      var ARCHETYPES = {
+        live: {
+          title: 'Живой UGC-креатор · Энергия в кадре',
+          formatLabel: 'Живой UGC в кадре',
+          styleKey: 'live'
+        },
+        faceless: {
+          title: 'Эстетика без лица · Визуальный минималист',
+          formatLabel: 'Эстетика без лица',
+          styleKey: 'faceless'
+        },
+        ai: {
+          title: 'AI-креатор нового поколения · Цифровой продюсер',
+          formatLabel: 'AI-аватар и нейросети',
+          styleKey: 'ai'
+        }
+      };
+
+      var NICHE_MAP = {
+        health: {
+          genTopic: 'nutri',
+          label: 'Здоровье и энергия',
+          boxItems: 'Nutrilite Омега-3 + Протеиновый порошок (или Daily) + базовый трекер привычек Body Guru — всё, что легко показывать в утренней рутине и обзорах рационов.',
+          ideas: {
+            live: 'Кадр у окна с кружкой воды и порцией Nutrilite: «Раньше к 15:00 глаза закрывались, а потом я поменял(а) всего 1 утреннюю привычку». 3 коротких кадра + кодовое слово НУТРИ в комментарии.',
+            faceless: 'Эстетика крупным планом: наливается вода, открывается банка Nutrilite, аккуратный титр «Как я поддерживаю ресурс без 4 чашек кофе». Финал — кнопка в бота на слово НУТРИ.',
+            ai: 'AI-аватар за 15 секунд: «3 признака, что твоему рациону не хватает базовых нутриентов — и как закрыть это за 1 минуту утром». В конце — приглашение забрать чек-лист по слову НУТРИ.'
+          }
+        },
+        beauty: {
+          genTopic: 'artistry',
+          label: 'Уход за кожей и красота',
+          boxItems: 'Artistry Skin Nutrition: мягкая пенка для очищения + увлажняющий тоник + дневной крем с SPF — идеальный набор для чистых «до/после» текстур и утреннего ухода.',
+          ideas: {
+            live: 'У зеркала без фильтров: «Убрал(а) 5 лишних банок и оставил(а) 3 шага клеточного ухода Artistry — смотри на сияние кожи через неделю». Кодовое слово УХОД.',
+            faceless: 'ASMR-ролик на 15 сек: звук дозатора, текстура крема на руке, солнечный блик и титры «Мой минималистичный ритуал за 2 минуты». Призыв написать УХОД.',
+            ai: 'AI-аватар с разбором этикетки: «Почему 80% кремов работают только на поверхности, а клеточный уход даёт другое ощущение кожи». Призыв написать УХОД в комментарии.'
+          }
+        },
+        home: {
+          genTopic: 'home',
+          label: 'Эко-дом и уют',
+          boxItems: 'Универсальный концентрат L.O.C. + средство для посуды Dish Drops + зубная паста Glister — хиты, которые окупаются в 1-й же месяц и дают вирусные наглядные ролики.',
+          ideas: {
+            live: 'На кухне: «Один флакон концентрата заменил мне половину полки под раковиной — показываю, сколько реально экономит семья». Кодовое слово ЭКО.',
+            faceless: 'Таймлапс уборки 15 сек: одна капля L.O.C. в распылитель, сияющая столешница без разводов, крупные титры с расчётом выгоды. Кодовое слово ЭКО.',
+            ai: 'AI-аватар в формате лайфхака: «Сколько денег мы смываем в раковину на обычной бытовой химии — честный расчёт за 15 секунд». Призыв написать ЭКО.'
+          }
+        },
+        ai_content: {
+          genTopic: 'ugc_ai',
+          label: 'Нейросети и контент',
+          boxItems: 'Микс хитов WE Community (Nutrilite Daily + Artistry мини-уход + Glister) + доступ к шаблонам AI-сценариев и авто-боту @care_system_bot для монетизации обзоров.',
+          ideas: {
+            live: 'Держишь телефон в руке: «Снял(а) 1 ролик на 15 секунд, подключил(а) авто-бота — и он отвечает людям 24/7, пока я занимаюсь своими делами». Кодовое слово КРЕАТОР.',
+            faceless: 'Запись экрана + эстетика ноутбука и кофе: «Как я собираю 7 роликов на неделю за 30 минут с нейросетями и без съёмок в кадре». Кодовое слово КРЕАТОР.',
+            ai: 'Твой первый AI-аватар в кадре: «Это видео озвучила и собрала нейросеть за 10 минут — покажу пошагово, как запустить свою UGC-студию». Кодовое слово КРЕАТОР.'
+          }
+        }
+      };
+
+      var PACE_LABELS = {
+        '15m': '⏱ 15–20 мин/день',
+        '1h': '⏱ 1 час/день',
+        '2h': '🚀 2+ часа/день'
+      };
+
+      var GOAL_LABELS = {
+        free_start: '🎯 Бесплатный бокс + старт',
+        side_income: '💎 Стабильный доп. доход',
+        scale: '🌍 Команда креаторов и масштаб'
+      };
+
+      // ============================================================
+      // 5. RICH OFFLINE GENERATOR DATABASE (5 TOPICS x 5 FORMATS = 25)
+      //    Each has 2-3 hook/angle variants + 3 style adaptations
+      // ============================================================
+      var TOPICS = [
+        { id: 'nutri', label: '🌿 Nutrilite · Энергия' },
+        { id: 'body', label: '🔥 Body Guru · Стройность' },
+        { id: 'artistry', label: '✨ Artistry · Уход' },
+        { id: 'home', label: '🏡 Эко-дом · LOC / Glister' },
+        { id: 'ugc_ai', label: '🤖 UGC & AI · Монетизация' }
+      ];
+
+      var FORMATS = [
+        { id: 'morning15', label: '☀️ Утро за 15 сек' },
+        { id: 'breakdown', label: '🔍 Разбор состава' },
+        { id: 'before_after', label: '⚡ До / После' },
+        { id: 'mistake', label: '🚫 1 ошибка новичков' },
+        { id: 'story', label: '💬 Личная история' }
+      ];
+
+      var STYLES = [
+        { id: 'live', label: '🎙 Живой обзор в кадре' },
+        { id: 'faceless', label: '🎞 Без лица (руки + титры)' },
+        { id: 'ai', label: '🤖 AI-аватар / озвучка' }
+      ];
+
+      var STYLE_TIPS = {
+        live: 'Совет для живого кадра: стань лицом к окну, держи продукт на уровне груди, говори чуть быстрее обычного и делай паузы между короткими фразами.',
+        faceless: 'Совет без лица: снимай в 60 fps со штатива или с рук у окна, чередуй крупный и средний план каждые 2 секунды, текст ставь по центру в безопасной зоне.',
+        ai: 'Совет для AI-аватара: разбей текст на предложения по 6–9 слов, добавь B-roll вставки с продуктом на 4–10 секунде, чтобы ролик выглядел живо и динамично.'
+      };
+
+      var SCRIPTS_DB = {
+        // ---- 1. NUTRILITE ----
+        nutri: {
+          morning15: {
+            variants: [
+              {
+                hook: 'Почему в 15:00 у меня больше нет желания уснуть за столом — всё решает 1 минута утром.',
+                screen: 'Мой утренний ритуал энергии за 60 секунд ⚡'
+              },
+              {
+                hook: 'Я перестал(а) пить по 3 чашки кофе до обеда, когда закрыл(а) базовый дефицит рациона.',
+                screen: 'Минус 3 кофе в день — что я изменил(а)?'
+              },
+              {
+                hook: 'Пока чайник закипает, я уже собираю ресурс на весь рабочий день.',
+                screen: 'Утро за 15 сек: база Nutrilite 🌿'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Улыбка у окна со стаканом тёплой воды, произносишь хук глядя в камеру.'],
+                ['3–7 сек', 'Показываешь баночку Nutrilite (Омега-3 / Daily), достаёшь порцию на ладонь.'],
+                ['7–11 сек', 'Короткий кадр за ноутбуком или в движении: «Голова ясная, фокус держится до вечера».'],
+                ['11–15 сек', 'Кивок в камеру и мягкий призыв написать кодовое слово в комментариях.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Крупный план: вода наливается в прозрачный стакан в утреннем свете + титр хука.'],
+                ['3–7 сек', 'Руки открывают упаковку Nutrilite, аккуратно выкладывают капсулу/таблетку рядом с завтраком.'],
+                ['7–11 сек', 'Кадр блокнота с планом дня и свежего салата — эстетика собранного утра.'],
+                ['11–15 сек', 'Финальный кадр бокса на столе + крупный титр с кодовым словом.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар в современном интерьере уверенно озвучивает хук, крупный заголовок сверху.'],
+                ['3–7 сек', 'Вставка видео/фото баночек Nutrilite с подписями: «Растительные концентраты · Контроль от семечка».'],
+                ['7–11 сек', 'Возврат к аватару: объяснение, почему системный рацион работает мягче стимуляторов.'],
+                ['11–15 сек', 'Финальный слайд с кодовым словом и стрелкой на комментарии.']
+              ]
+            },
+            threads: 'Честный вопрос: во сколько у вас обычно садится батарейка?\n\nРаньше к 15:00 я уже искал(а) сладкое или очередной кофе. Оказалось, проблема не в лени — обычный городской рацион просто не закрывает базовую потребность в нутриентах.\n\nСобрал(а) простую утреннюю связку из умного потребления Nutrilite. Занимает 1 минуту после завтрака, а ресурс держится ровно до вечера.\n\nЕсли нужен разбор, с чего начать без лишних банок — напишите «НУТРИ», скину гид от бота.',
+            cta: 'Напиши в комментариях слово НУТРИ — авто-бот сразу пришлёт бесплатный мини-разбор базового набора под твой ритм.'
+          },
+          breakdown: {
+            variants: [
+              {
+                hook: '9 из 10 человек выбирают витамины по красивой банке, а смотреть нужно всего на 2 строчки.',
+                screen: 'Как читать состав витаминов за 10 секунд 🔍'
+              },
+              {
+                hook: 'В чём разница между случайной банкой из маркетплейса и прослеживаемым растительным составом?',
+                screen: 'Разбор состава Nutrilite без сложных слов'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Поворачиваешь баночку этикеткой к камере, озвучиваешь хук.'],
+                ['3–8 сек', 'Пальцем показываешь на состав: фитонутриенты, собственные фермы, прозрачность сырья.'],
+                ['8–12 сек', 'Объясняешь простыми словами: «Организм лучше воспринимает то, что ближе к цельной еде».'],
+                ['12–15 сек', 'Призыв забрать памятку по разбору составов через бота.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Макро-кадр обратной стороны банки Nutrilite + титр хука.'],
+                ['3–8 сек', 'На экране появляются 2 галочки: «Растительные концентраты» и «Контроль сырья от фермы».'],
+                ['8–12 сек', 'Рука ставит баночку рядом со свежей зеленью и ягодами — визуальная метафора.'],
+                ['12–15 сек', 'Титр с кодовым словом и чистый кадр контент-бокса.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар держит паузу и задаёт вопрос-хук про выбор витаминов.'],
+                ['3–8 сек', 'На экране появляется простая инфографика: 3 критерия осознанного выбора состава.'],
+                ['8–12 сек', 'Аватар коротко рассказывает про стандарт прослеживаемости Nutrilite.'],
+                ['12–15 сек', 'Призыв написать слово НУТРИ и получить чек-лист проверки своих банок.']
+              ]
+            },
+            threads: 'Маленький лайфхак из мира умного потребления: никогда не покупайте добавки, не перевернув банку.\n\nНа что я смотрю в первую очередь:\n1. Происхождение сырья и наличие фитонутриентов.\n2. Прозрачность производства и сертификация.\n3. Понятная дозировка на день без «лошадиных» цифр.\n\nИменно поэтому в моей полке прижился Nutrilite — без гаданий, что внутри. Хотите мой чек-лист разбора? Пишите НУТРИ.',
+            cta: 'Напиши в комментариях НУТРИ — бот пришлёт понятный чек-лист, как проверять составы за 1 минуту.'
+          },
+          before_after: {
+            variants: [
+              {
+                hook: 'Что поменялось в моих ощущениях за 3 недели, когда я перестал(а) пропускать завтрак и базу нутриентов.',
+                screen: 'До / После: 21 день системного утра ✨'
+              },
+              {
+                hook: 'Раньше утро начиналось с тумана в голове. Вот 3 ощущения, которые я заметил(а) через месяц.',
+                screen: 'Честный дневник ощущений за 30 дней'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Кадр «До»: уставший взгляд на часы/кофе, на экране подпись «3 недели назад».'],
+                ['3–7 сек', 'Переход хлопком или поворотом камеры — бодрое утро, стакан воды и Nutrilite.'],
+                ['7–12 сек', 'Называешь 3 спокойных ощущения: легче просыпаться, ровный фокус, меньше тяги к перекусам.'],
+                ['12–15 сек', 'Мягкий призыв забрать стартовый чек-лист в боте.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Приглушённый кадр пустой чашки кофе в 16:00 + титр «Как было раньше».'],
+                ['3–7 сек', 'Светлый утренний кадр: завтрак, стакан воды, порция Nutrilite + титр «Что изменилось».'],
+                ['7–12 сек', 'Три коротких кадра: прогулка, работа за ноутбуком, вечер без выгорания.'],
+                ['12–15 сек', 'Титр «Никакой магии — только система. Пиши НУТРИ».']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар озвучивает контраст «До / После» с мягкой подачей без громких обещаний.'],
+                ['3–8 сек', 'Разделённый экран: слева хаотичные перекусы, справа понятная утренняя рутина.'],
+                ['8–12 сек', 'Аватар объясняет, что поддержка ресурса строится на регулярности 21+ день.'],
+                ['12–15 сек', 'Призыв написать слово НУТРИ, чтобы подобрать свой комфортный старт.']
+              ]
+            },
+            threads: 'Никаких «волшебных таблеток» — просто 21 день регулярности.\n\nЧто я заметил(а), когда добавил(а) нормальный завтрак, воду и базовую поддержку рациона Nutrilite:\n— перестал(а) клевать носом после обеда;\n— вечером остаются силы на семью и прогулку;\n— пропало желание постоянно что-то жевать.\n\nПоддержка ресурса — это скучная база, которая работает лучше любых марафонов на силе воли. Кому скинуть мой трекер? Пишите НУТРИ.',
+            cta: 'Напиши в комментариях НУТРИ — бот отправит трекер привычек и разбор базового набора.'
+          },
+          mistake: {
+            variants: [
+              {
+                hook: 'Главная ошибка с витаминами, из-за которой они просто пылятся на полке.',
+                screen: '1 ошибка, которую делают почти все 🚫'
+              },
+              {
+                hook: 'Зачем покупать 10 разных банок, если ты забываешь пить их уже на 4-й день?',
+                screen: 'Почему витамины не работают в шкафу'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Открываешь шкафчик, где стоят забытые баночки, и говоришь хук.'],
+                ['3–8 сек', 'Достаёшь только 2 базовых продукта Nutrilite и ставишь их прямо рядом с чайником/кружкой.'],
+                ['8–12 сек', 'Объясняешь правило: «Сначала 1–2 понятные позиции и якорь к завтраку — потом всё остальное».'],
+                ['12–15 сек', 'Призыв написать НУТРИ за минималистичной схемой старта.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Рука закрывает переполненный шкафчик + титр «Ошибка №1: скупить всё сразу».'],
+                ['3–8 сек', 'На чистом столе остаются всего 2 продукта Nutrilite рядом с утренней кружкой.'],
+                ['8–12 сек', 'Титр: «Минимальный набор + привязка к завтраку = 100% регулярность».'],
+                ['12–15 сек', 'Финальный титр с кодовым словом НУТРИ.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар энергично называет главную ошибку новичков в уходе за рационом.'],
+                ['3–8 сек', 'Вставка минималистичного стола с 2 продуктами и текстом «Меньше банок — выше регулярность».'],
+                ['8–12 сек', 'Аватар даёт простое правило 1 минуты после завтрака.'],
+                ['12–15 сек', 'Призыв написать НУТРИ для подбора базовой связки.']
+              ]
+            },
+            threads: 'Самая частая ошибка в теме витаминов — купить сразу 8 банок на энтузиазме, попить 3 дня и забросить.\n\nРаботает обратный подход: 1–2 базовые позиции под ваш образ жизни и жёсткая привязка к завтраку. Всё.\n\nЕсли хотите собрать компактный набор без лишних трат, напишите НУТРИ — бот покажет понятную базу.',
+            cta: 'Напиши НУТРИ в комментариях — бот поможет собрать компактную базу без лишних банок.'
+          },
+          story: {
+            variants: [
+              {
+                hook: 'Я долго скептически относился(ась) к БАДам, пока не посчитал(а), что реально ем за неделю.',
+                screen: 'Честная история скептика 💬'
+              },
+              {
+                hook: 'Мне не хотелось ничего никому «впаривать» — я просто стал(а) делиться тем, чем пользуюсь сам(а).',
+                screen: 'Как личная полка превратилась в контент'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Спокойный разговорный кадр за чаем: озвучиваешь хук искренним тоном.'],
+                ['3–8 сек', 'Показываешь свой реальный утренний набор Nutrilite — без постановки и глянца.'],
+                ['8–12 сек', 'Делишься выводом: «Когда сам(а) видишь результат по ресурсу, про это легко рассказывать».'],
+                ['12–15 сек', 'Мягкое приглашение забрать разбор по кодовому слову.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Уютный кадр дневника и чашки чая + титр «Я тоже не верил(а) в баночки…».'],
+                ['3–8 сек', 'Кадры обычного дня: сборы, работа, стакан воды и баночка Nutrilite.'],
+                ['8–12 сек', 'Титр: «Оказалось, умное потребление — это просто забота о себе без фанатизма».'],
+                ['12–15 сек', 'Финальный кадр с мягким приглашением написать НУТРИ.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар в тёплом разговорном стиле делится историей перехода от скепсиса к системе.'],
+                ['3–8 сек', 'Слайды-кадры повседневной рутины и простого состава Nutrilite.'],
+                ['8–12 сек', 'Вывод: «Не нужно быть нутрициологом, чтобы навести порядок в базовом рационе».'],
+                ['12–15 сек', 'Мягкий призыв написать НУТРИ и посмотреть гид в боте.']
+              ]
+            },
+            threads: 'Признаюсь: раньше я закатывал(а) глаза при слове «витамины». Казалось, достаточно просто «нормально есть».\n\nПотом ради интереса 5 дней записывал(а) свой реальный рацион. Овощей в два раза меньше нормы, рыбы почти нет, белка не хватает.\n\nТак я пришёл(а) к умному потреблению с Nutrilite — без крайностей, просто закрываю пробелы в питании. Кому интересно, с чего я начал(а) — пишите НУТРИ.',
+            cta: 'Напиши в комментариях НУТРИ — бот пришлёт мой стартовый список без лишней воды.'
+          }
+        },
+
+        // ---- 2. BODY GURU ----
+        body: {
+          morning15: {
+            variants: [
+              {
+                hook: 'Минус тяжесть с утра без голодовок — показываю свой завтрак по системе Body Guru за 15 секунд.',
+                screen: 'Завтрак для лёгкости за 2 минуты 🔥'
+              },
+              {
+                hook: 'Когда завтрак собран правильно по белку и клетчатке, до обеда вообще не тянет на сладкое.',
+                screen: 'Правило сытого утра Body Guru'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'На кухне собираешь быстрый коктейль/тарелку, смотришь в камеру и даёшь хук.'],
+                ['3–7 сек', 'Показываешь мерную ложку протеина Nutrilite / клетчатки и простую тарелку.'],
+                ['7–11 сек', 'Делаешь глоток/пробуешь: «Вкусно, сытно, без подсчёта каждой крошки».'],
+                ['11–15 сек', 'Призыв написать БОДИ, чтобы забрать гайд по тарелке.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Вид сверху на красивую тарелку + шейкер с протеином Nutrilite, титр хука.'],
+                ['3–7 сек', 'Крупный план: добавляешь мерную ложку, взбиваешь, выкладываешь зелень и ягоды.'],
+                ['7–11 сек', 'Титр: «Белок + клетчатка + вода = спокойный аппетит до самого обеда».'],
+                ['11–15 сек', 'Финальный кадр + кодовое слово БОДИ.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар озвучивает хук про лёгкость без жёстких диет.'],
+                ['3–7 сек', 'На экране простая схема «Правило тарелки Body Guru» (белок / овощи / сложные углеводы).'],
+                ['7–11 сек', 'Аватар поясняет, как протеин Nutrilite экономит 20 минут утром.'],
+                ['11–15 сек', 'Призыв написать БОДИ в комментариях и получить стартовый гайд.']
+              ]
+            },
+            threads: 'Главная причина вечерних срывов — пустой завтрак из одной булки и кофе.\n\nВ системе Body Guru я полюбил(а) простую вещь: утром даёшь организму белок + клетчатку + воду — и весь день спокойная голова без мыслей о печенье.\n\nНикаких жёстких диет и запретов. Хотите схему «умной тарелки» на каждый день? Пишите БОДИ.',
+            cta: 'Напиши в комментариях БОДИ — авто-бот пришлёт схему «умной тарелки» и обзор программы Body Guru.'
+          },
+          breakdown: {
+            variants: [
+              {
+                hook: 'Почему 80% диет заканчиваются откатом, а подход Body Guru держится легко?',
+                screen: 'Разбираем систему Body Guru за 20 сек 🔍'
+              },
+              {
+                hook: 'Что внутри набора Body Guru и зачем там именно протеин и клетчатка — простой разбор.',
+                screen: 'Что внутри бокса стройности?'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Держишь в руках 2 ключевых продукта из программы Body Guru, озвучиваешь хук.'],
+                ['3–8 сек', 'Простыми словами раскладываешь 3 опоры: понятная еда, поддержка нутриентами, трекер привычек.'],
+                ['8–12 сек', 'Акцент: «Мы не голодаем — мы меняем состав тарелки и привычки на 28 дней».'],
+                ['12–15 сек', 'Призыв написать БОДИ за подробной картой маршрута.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Раскладка набора Body Guru на столе + титр хука.'],
+                ['3–8 сек', 'По очереди появляются подписи: «Растительный белок», «Клетчатка», «Чек-лист дня».'],
+                ['8–12 сек', 'Кадр блокнота с галочками «Вода · Шаги · Сон · Тарелка».'],
+                ['12–15 сек', 'Титр: «Пиши БОДИ — бот пришлёт маршрут на 28 дней».']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар сравнивает жёсткие диеты и мягкую систему привычек Body Guru.'],
+                ['3–8 сек', 'Слайды с 3 шагами: Неделя подготовки → 28 дней ритма → 21 день закрепления.'],
+                ['8–12 сек', 'Аватар объясняет роль белка и клетчатки для комфортной сытости.'],
+                ['12–15 сек', 'Призыв написать БОДИ в комментарии.']
+              ]
+            },
+            threads: 'Я против голодных марафонов, после которых хочется съесть холодильник.\n\nВ Body Guru всё построено на 3 простых вещах:\n1. Сытная тарелка с достаточным белком.\n2. Поддержка рациона нутриентами, чтобы не проваливаться в усталость.\n3. Понятный маршрут без стресса.\n\nКому скинуть разбор программы и калькулятор порций? Напишите БОДИ.',
+            cta: 'Напиши в комментариях БОДИ — бот сразу откроет разбор программы и калькулятор порций.'
+          },
+          before_after: {
+            variants: [
+              {
+                hook: 'До Body Guru я боялся(ась) весов. После 28 дней главная победа — не цифры, а лёгкость в теле.',
+                screen: 'До / После: 4 недели без диет ⚡'
+              },
+              {
+                hook: 'Что происходит с одеждой и энергией, когда 28 дней просто следуешь правилу ладони?',
+                screen: 'Результат мягкой системы за месяц'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Уверенный кадр в любимой одежде, озвучиваешь хук с улыбкой.'],
+                ['3–8 сек', 'Делишься 3 главными переменами: лёгкость после еды, спокойный вечер без сладкого, стабильный сон.'],
+                ['8–12 сек', 'Показываешь свой трекер или шейкер Body Guru: «Без изнурительного спорта и голода».'],
+                ['12–15 сек', 'Призыв написать БОДИ, чтобы узнать формат участия.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Кадр чашки с пирожным перечёркнут мягким титром «Вечерние качели сахара».'],
+                ['3–8 сек', 'Светлые кадры: прогулка, красивая тарелка, стакан воды, свободный пиджак.'],
+                ['8–12 сек', 'Титр: «За 28 дней поменялись не просто объёмы — поменялось отношение к еде».'],
+                ['12–15 сек', 'Финальный титр с кодовым словом БОДИ.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар озвучивает честное «До / После» ощущений без нереалистичных обещаний.'],
+                ['3–8 сек', 'Визуал сравнения: «Хаос и усталость» vs «Понятная тарелка и лёгкость».'],
+                ['8–12 сек', 'Аватар подчёркивает, что система подходит даже при плотном графике.'],
+                ['12–15 сек', 'Призыв написать БОДИ и пройти быстрый тест в боте.']
+              ]
+            },
+            threads: 'Самое приятное в программе Body Guru — ты перестаёшь воевать с едой.\n\nЧерез 4 недели замечаешь:\n— утром просыпаешься без отёчности;\n— любимые джинсы сидят свободнее;\n— на сладкое тянет в разы меньше, потому что организм реально накормлен.\n\nЕсли тоже устали от качелей «диета — срыв», напишите БОДИ. Покажу, как устроена система.',
+            cta: 'Напиши БОДИ в комментариях — бот пришлёт короткий тест и план мягкого старта.'
+          },
+          mistake: {
+            variants: [
+              {
+                hook: 'Ошибка №1 всех, кто хочет стройность к сезону: урезать еду вдвое с понедельника.',
+                screen: 'Почему урезать калории — плохая идея 🚫'
+              },
+              {
+                hook: 'Не ешь после 18:00, а вес стоит? Вот что реально мешает лёгкости.',
+                screen: 'Главная ловушка строгих запретов'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Смотришь в камеру и уверенно называешь ошибку из хука.'],
+                ['3–8 сек', 'Объясняешь просто: «Когда телу не хватает белка и воды, оно включает режим экономии и требует сладкого».'],
+                ['8–12 сек', 'Показываешь альтернативу: сбалансированный ужин + белковая поддержка Nutrilite.'],
+                ['12–15 сек', 'Призыв написать БОДИ за памяткой по сытным ужинам.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Кадр пустой тарелки с одним листом салата + титр «Ошибка: голодный старт».'],
+                ['3–8 сек', 'Смена кадра на яркую сытную тарелку с рыбой/птицей, овощами и водой.'],
+                ['8–12 сек', 'Титр: «Сначала добавь белок и клетчатку — лишнее уйдёт само».'],
+                ['12–15 сек', 'Кодовое слово БОДИ на финальном экране.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар разбирает миф «меньше есть = быстрее результат».'],
+                ['3–8 сек', 'Простая графика: баланс БЖУ + вода + шаги против жёсткого дефицита.'],
+                ['8–12 сек', 'Аватар даёт 1 шаг, который можно внедрить уже сегодня за ужином.'],
+                ['12–15 сек', 'Призыв написать БОДИ в комментарии.']
+              ]
+            },
+            threads: 'Каждый понедельник тысячи людей решают «просто меньше есть». И к четвергу срываются.\n\nВместо того чтобы всё запрещать, попробуйте обратное правило Body Guru: сначала добавьте в каждый приём пищи порцию белка и овощей.\n\nВы удивитесь, как быстро исчезнет тяга к случайным перекусам. Нужен список простых сочетаний? Пишите БОДИ.',
+            cta: 'Напиши БОДИ в комментариях — бот отправит шпаргалку по сытным приёмам пищи.'
+          },
+          story: {
+            variants: [
+              {
+                hook: 'Я пробовал(а) считать калории 3 раза и каждый раз бросал(а) через неделю. Спасла система без весов.',
+                screen: 'Как я нашёл(а) свой ритм без подсчётов 💬'
+              },
+              {
+                hook: 'Мне казалось, стройность — это для тех, у кого есть 2 часа на зал каждый день. Оказалось, нет.',
+                screen: 'Личная история про лёгкость и график'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Тёплый кадр на прогулке или на кухне: делишься личным опытом из хука.'],
+                ['3–8 сек', 'Рассказываешь, как метод ладони и трекер Body Guru сняли стресс с питания.'],
+                ['8–12 сек', 'Показываешь, что можно спокойно есть с семьёй, а не готовить отдельно.'],
+                ['12–15 сек', 'Мягкий призыв написать БОДИ, если откликается такой подход.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Кадр кухонных весов, которые убирают в шкаф + титр хука.'],
+                ['3–8 сек', 'Уютная нарезка: прогулка в парке, стакан воды, обычная вкусная еда.'],
+                ['8–12 сек', 'Титр: «Когда система вписывается в жизнь, она работает вдолгую».'],
+                ['12–15 сек', 'Финальный экран с кодовым словом БОДИ.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар в доверительной манере рассказывает историю отказа от утомительных подсчётов.'],
+                ['3–8 сек', 'Кадры реальной еды и простого чек-листа Body Guru.'],
+                ['8–12 сек', 'Мысль: «Не нужен идеальный день — нужна понятная опора на каждый день».'],
+                ['12–15 сек', 'Призыв написать БОДИ и посмотреть маршрут в боте.']
+              ]
+            },
+            threads: 'Я честно пытался(ась) взвешивать каждую ложку каши. Хватило ровно на 6 дней — потом началась злость на весь мир.\n\nВ Body Guru меня подкупило то, что всё строится на правиле ладони и простых привычках. Не нужно готовить отдельно от семьи или жить в спортзале.\n\nЕсли вам тоже близок адекватный подход без насилия над собой — напишите БОДИ, поделюсь программой.',
+            cta: 'Напиши БОДИ в комментариях — бот пришлёт подробный обзор системы без жёстких диет.'
+          }
+        },
+
+        // ---- 3. ARTISTRY ----
+        artistry: {
+          morning15: {
+            variants: [
+              {
+                hook: 'Утренний клеточный уход за 90 секунд — кожа выглядит свежей даже после 6 часов сна.',
+                screen: 'Мой 3-шаговый ритуал Artistry ✨'
+              },
+              {
+                hook: 'Почему я оставил(а) на полке всего 3 флакона и забыл(а) про чувство стянутости?',
+                screen: 'Утро за 15 сек: база Artistry'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'У зеркала с чистой кожей без фильтров, улыбка и фраза-хук.'],
+                ['3–7 сек', 'Быстро показываешь 3 шага: мягкая пенка → тоник → дневной крем Artistry Skin Nutrition.'],
+                ['7–11 сек', 'Крупный план свежего финиша на коже при дневном свете.'],
+                ['11–15 сек', 'Призыв написать УХОД, чтобы получить подбор по типу кожи.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Эстетичный кадр флаконов Artistry в солнечных лучах + титр хука.'],
+                ['3–7 сек', 'ASMR-нарезка: нажатие помпы, воздушная пенка, капля тоника и лёгкая текстура крема на руке.'],
+                ['7–11 сек', 'Титр: «Очищение → Тонизирование → Увлажнение и защита».'],
+                ['11–15 сек', 'Финальный кадр чистой полки + кодовое слово УХОД.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар озвучивает хук про быстрый утренний уход для занятых.'],
+                ['3–7 сек', 'Вставка красивых кадров линейки Artistry Skin Nutrition с подписями 3 шагов.'],
+                ['7–11 сек', 'Аватар объясняет принцип «здоровое питание для кожи» — фитонутриенты с ферм Nutrilite.'],
+                ['11–15 сек', 'Призыв написать слово УХОД и пройти мини-подбор в боте.']
+              ]
+            },
+            threads: 'Раньше на моей полке в ванной стояло 12 случайных банок, а кожа всё равно сохла.\n\nКогда перешёл(а) на 3-шаговую систему Artistry Skin Nutrition (очищение + тоник + крем с SPF), утренний уход сократился до 90 секунд, а ощущение комфорта держится до вечера.\n\nЕсли хотите подобрать базовую тройку под свой тип кожи без переплат — напишите УХОД.',
+            cta: 'Напиши в комментариях УХОД — бот поможет подобрать базовую 3-шаговую систему Artistry.'
+          },
+          breakdown: {
+            variants: [
+              {
+                hook: 'Что общего у крема Artistry и органических ферм? Спойлер: это редкость для бьюти-рынка.',
+                screen: 'Разбираем состав Artistry Skin Nutrition 🔍'
+              },
+              {
+                hook: 'Почему в клеточном уходе важен микробиом кожи — объясняю за 15 секунд.',
+                screen: 'Находка в составе: семена белой чиа'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Держишь флакон Artistry близко к камере, задаёшь интригующий вопрос-хук.'],
+                ['3–8 сек', 'Рассказываешь про ключевой ингредиент: фитонутриенты семян белой чиа и поддержку барьера.'],
+                ['8–12 сек', 'Показываешь лёгкую текстуру на тыльной стороне ладони — впитывается без липкости.'],
+                ['12–15 сек', 'Призыв написать УХОД за полным гидом по линейкам.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Макро-съёмка текстуры крема на стекле или руке + титр хука.'],
+                ['3–8 сек', 'На экране появляются 3 тезиса: «Фитонутриенты Nutrilite», «Поддержка барьера», «Чистая формула».'],
+                ['8–12 сек', 'Кадр линейки флаконов с мягким светом.'],
+                ['12–15 сек', 'Титр: «Пиши УХОД — пришлю разбор всех 3 линеек».']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар в стиле бьюти-эксперта открывает разбор состава Artistry.'],
+                ['3–8 сек', 'Визуал ключевых компонентов: белая чиа, гранат, ацерола — без сложных терминов.'],
+                ['8–12 сек', 'Объяснение, почему комплексный уход из одной линейки работает гармоничнее случайных банок.'],
+                ['12–15 сек', 'Призыв написать УХОД в комментариях.']
+              ]
+            },
+            threads: 'Обожаю разбираться, за что именно я плачу в уходовой косметике.\n\nВ Artistry Skin Nutrition меня зацепила формула с фитонутриентами семян белой чиа с собственных ферм Nutrilite. Это не просто «маскировка сухости», а ежедневная поддержка защитного барьера кожи.\n\nИ самое крутое — лёгкие текстуры, которые не скатываются под макияжем. Кому скинуть разбор линеек? Пишите УХОД.',
+            cta: 'Напиши в комментариях УХОД — авто-бот пришлёт шпаргалку по линейкам Artistry.'
+          },
+          before_after: {
+            variants: [
+              {
+                hook: 'Ощущение кожи после умывания обычным гелем vs мягкой пенкой Artistry — небо и земля.',
+                screen: 'До / После: тест на стянутость ✨'
+              },
+              {
+                hook: 'Через 14 дней системного увлажнения я перестал(а) носить плотный тон каждый день.',
+                screen: '2 недели клеточного ухода: мои ощущения'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Кадр умывания или нанесения тоника, озвучиваешь хук про комфорт кожи.'],
+                ['3–8 сек', 'Показываешь кожу при естественном дневном свете без бьюти-масок.'],
+                ['8–12 сек', 'Делишься ощущениями: мягкость, ровный тон, нет сухости после воды.'],
+                ['12–15 сек', 'Призыв написать УХОД в комментариях.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Титр «Раньше: умылся(ась) — сразу хочется нанести 3 слоя крема» на тёмном фоне.'],
+                ['3–8 сек', 'Светлый кадр мягкой пенки Artistry на ладони и лёгкого крема-геля.'],
+                ['8–12 сек', 'Титр: «Сейчас: ощущение свежести и увлажнённости сразу после умывания».'],
+                ['12–15 сек', 'Кодовое слово УХОД на финальном кадре.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар озвучивает разницу в ощущениях кожи до и после смены очищения.'],
+                ['3–8 сек', 'Визуальная карточка «До: стянутость и тусклость» → «После: мягкость и свежесть».'],
+                ['8–12 сек', 'Аватар напоминает, что 50% успеха ухода начинается именно с правильного очищения.'],
+                ['12–15 сек', 'Призыв написать УХОД и забрать подборку в боте.']
+              ]
+            },
+            threads: 'Если после умывания кожу тянет так, что хочется срочно намазать крем — проблема не в вашей коже, а в слишком агрессивном средстве.\n\nКогда я сменил(а) умывалку и тоник на мягкую базу Artistry, ощущение стянутости пропало уже в первую неделю. Кожа просто стала спокойной и свежей.\n\nХотите подобрать мягкий старт под свой тип кожи? Пишите УХОД.',
+            cta: 'Напиши УХОД в комментариях — бот пришлёт быстрый подбор мягкого базового ухода.'
+          },
+          mistake: {
+            variants: [
+              {
+                hook: '1 ошибка в уходе, из-за которой даже дорогой крем работает вполсилы.',
+                screen: 'Не пропускай этот шаг после умывания 🚫'
+              },
+              {
+                hook: 'Наносишь крем на сухую кожу через 10 минут после душа? Показываю, как лучше.',
+                screen: 'Правило 60 секунд для увлажнения'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Показываешь тоник Artistry и задаёшь вопрос-хук.'],
+                ['3–8 сек', 'Наносишь тоник мягкими движениями сразу после умывания — объясняешь, что он готовит кожу.'],
+                ['8–12 сек', 'Следом капля крема: «Расход меньше, а увлажнение держится дольше».'],
+                ['12–15 сек', 'Призыв написать УХОД за чек-листом правильной последовательности.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Крупный план: рука ставит тоник в центр между пенкой и кремом + титр ошибки.'],
+                ['3–8 сек', 'Нанесение тоника на ватный диск или ладони + таймер «60 секунд».'],
+                ['8–12 сек', 'Титр: «Тоник восстанавливает pH и помогает крему впитаться глубже».'],
+                ['12–15 сек', 'Финальный экран с кодовым словом УХОД.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар называет самую частую ошибку — пропуск тоника и задержка с кремом.'],
+                ['3–8 сек', 'Схема 3 шагов: Пенка → Тоник (сразу) → Крем.'],
+                ['8–12 сек', 'Совет: проверь это правило всего 5 дней и сравни ощущения.'],
+                ['12–15 сек', 'Призыв написать УХОД в комментариях.']
+              ]
+            },
+            threads: 'Самый недооценённый шаг в уходе — тоник.\n\nМногие думают, что это «просто водичка», и сразу наносят крем. Но после водопроводной воды коже нужно вернуть баланс и влагу в первые 60 секунд.\n\nПопробуйте добавить мягкий тоник перед кремом (я использую Artistry) — расход крема сразу уменьшится, а кожа станет мягче. Нужен гид по шагам? Пишите УХОД.',
+            cta: 'Напиши УХОД в комментариях — бот пришлёт памятку по 3 шагам утреннего и вечернего ухода.'
+          },
+          story: {
+            variants: [
+              {
+                hook: 'Как я перестал(а) скупать трендовые баночки из соцсетей и сэкономил(а) бюджет.',
+                screen: 'Честный опыт минимализма в уходе 💬'
+              },
+              {
+                hook: 'Мне всегда казалось, что хороший уход — это сложно и долго. Пока я не попробовал(а) систему из 3 шагов.',
+                screen: 'История про спокойную полку в ванной'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Спокойный разговорный кадр у зеркала: делишься личной историей про лишние банки.'],
+                ['3–8 сек', 'Показываешь аккуратную полку, где стоят только 3 флакона Artistry.'],
+                ['8–12 сек', 'Мысль: «Умное потребление — это когда каждая баночка работает и расходуется экономно».'],
+                ['12–15 сек', 'Призыв написать УХОД, если хочешь такой же порядок.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Рука убирает лишние разноцветные тюбики в коробку + титр хука.'],
+                ['3–8 сек', 'На полке выстраиваются 3 стильных флакона Artistry.'],
+                ['8–12 сек', 'Титр: «Меньше хаоса — больше стабильного результата для кожи».'],
+                ['12–15 сек', 'Финальный кадр с кодовым словом УХОД.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар рассказывает историю перехода от импульсивных покупок к умному уходу.'],
+                ['3–8 сек', 'Кадры минималистичной ванной и линейки Artistry.'],
+                ['8–12 сек', 'Вывод: «Хватает на месяцы, а кожа благодарит ровным свежим видом».'],
+                ['12–15 сек', 'Призыв написать УХОД в комментариях.']
+              ]
+            },
+            threads: 'Сколько денег у вас уходило на «тот самый вирусный крем», который потом стоял без дела?\n\nУ меня был целый ящик таких экспериментов. В какой-то момент я просто устал(а) и перешёл(а) на одну понятную систему Artistry Skin Nutrition.\n\nИтог: в ванной порядок, бюджет не утекает на случайные покупки, а кожа каждый день спокойная и ухоженная. Кому показать мой набор? Пишите УХОД.',
+            cta: 'Напиши УХОД в комментариях — бот покажет компактный стартовый набор Artistry.'
+          }
+        },
+
+        // ---- 4. ECO HOME ----
+        home: {
+          morning15: {
+            variants: [
+              {
+                hook: 'Уборка кухни за 3 минуты без едкого запаха хлорки — показываю мой концентрат-фаворит.',
+                screen: 'Утро без химии: 1 колпачок L.O.C. 🏡'
+              },
+              {
+                hook: 'Один флакон заменяет 5 средств под раковиной — идеальный старт для эко-дома.',
+                screen: 'Быстрый порядок за 15 секунд ✨'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'На кухне держишь флакон L.O.C. и распылитель, озвучиваешь хук.'],
+                ['3–7 сек', 'Добавляешь буквально чуть-чуть концентрата в воду и протираешь столешницу.'],
+                ['7–11 сек', 'Показываешь чистую поверхность без разводов и улыбаешься: «Руки не сохнут, запаха нет».'],
+                ['11–15 сек', 'Призыв написать ЭКО за таблицей экономии.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Крупный план: вода + концентрат L.O.C. переливаются в стильный флакон-спрей + титр.'],
+                ['3–7 сек', 'Два быстрых пшика на столешницу/зеркало, микрофибра делает идеальный блеск.'],
+                ['7–11 сек', 'Титр: «1 литр концентрата = до 20 флаконов готового спрея».'],
+                ['11–15 сек', 'Кадр Glister + L.O.C. + Dish Drops и кодовое слово ЭКО.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар озвучивает хук про безопасную уборку в доме с детьми и питомцами.'],
+                ['3–7 сек', 'Вставка видео/фото концентрата L.O.C. с расчётом выгоды на экране.'],
+                ['7–11 сек', 'Аватар объясняет, почему концентраты выгоднее обычных бутылок из супермаркета.'],
+                ['11–15 сек', 'Призыв написать ЭКО в комментариях.']
+              ]
+            },
+            threads: 'Самая неожиданная экономия в семейном бюджете — бытовые концентраты.\n\nРаньше мы каждый месяц покупали 4–5 разных спреев с резким запахом. Сейчас стоит 1 литр L.O.C. — разводишь в распылителе с водой, и хватает на месяцы. И столешница блестит, и дышать легко.\n\nХотите таблицу расчёта, сколько реально экономит эко-дом за год? Пишите ЭКО.',
+            cta: 'Напиши в комментариях ЭКО — бот пришлёт таблицу экономии и список хитов для дома.'
+          },
+          breakdown: {
+            variants: [
+              {
+                hook: 'Почему зубную пасту Glister покупают повторно годами — честный разбор без рекламы.',
+                screen: 'Разбираем хит Glister за 15 секунд 🔍'
+              },
+              {
+                hook: 'Посчитал(а), сколько стоит 1 мытьё посуды с Dish Drops против обычного геля — цифра удивила.',
+                screen: 'Честная математика концентратов 💡'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Показываешь тюбик Glister (или флакон Dish Drops) и озвучиваешь хук.'],
+                ['3–8 сек', 'Выдавливаешь на щётку крошечную горошину: «Вот столько реально нужно на 1 раз».'],
+                ['8–12 сек', 'Делишься расчётом: одного тюбика хватает на несколько месяцев, мягкий уход за эмалью.'],
+                ['12–15 сек', 'Призыв написать ЭКО за обзором топ-5 средств для дома.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Макро-кадр: горошина пасты Glister на щётке + титр «Почему её хватает на полгода?».'],
+                ['3–8 сек', 'Рядом кадр Dish Drops с флаконом-дозатором для разведения 1:3 / 1:5.'],
+                ['8–12 сек', 'На экране простая таблица: «Обычные бутылки каждый месяц vs 1 концентрат».'],
+                ['12–15 сек', 'Финальный титр с кодовым словом ЭКО.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар задаёт вопрос: «Почему дешёвое средство из магазина часто выходит дороже?»'],
+                ['3–8 сек', 'Наглядный разбор на экране: Glister + Dish Drops + L.O.C. по цене за 1 применение.'],
+                ['8–12 сек', 'Аватар подчёркивает мягкость формул и заботу о руках и экологии дома.'],
+                ['12–15 сек', 'Призыв написать ЭКО и забрать расчёт в боте.']
+              ]
+            },
+            threads: 'Люблю проверять маркетинг калькулятором.\n\nКогда смотришь на цену концентрата Dish Drops или пасты Glister, сначала кажется «дороже масс-маркета». А потом делишь на 6–8 месяцев использования — и выходит выгоднее, чем каждый месяц таскать пластик из супермаркета.\n\nПлюс руки не пересыхают и нет резкой отдушки. Кому скинуть топ-5 хитов эко-дома? Пишите ЭКО.',
+            cta: 'Напиши ЭКО в комментариях — авто-бот пришлёт обзор топ-5 хитов с расчётом выгоды.'
+          },
+          before_after: {
+            variants: [
+              {
+                hook: 'Полка под раковиной ДО и ПОСЛЕ перехода на эко-концентраты — минус 70% пластика.',
+                screen: 'До / После: расхламление кухни 🏡'
+              },
+              {
+                hook: 'Заметил(а), как поменялась кожа рук после того, как сменил(а) средство для посуды.',
+                screen: 'Маленькая замена — заметный комфорт'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Открываешь шкафчик под раковиной и показываешь порядок (или фото «до» в углу).'],
+                ['3–8 сек', 'Показываешь 3 аккуратных флакона: L.O.C., Dish Drops, средство для стирки.'],
+                ['8–12 сек', 'Говоришь про ощущение чистоты без едкого запаха и экономию места.'],
+                ['12–15 сек', 'Призыв написать ЭКО, чтобы собрать свой стартовый эко-бокс.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Кадр «До»: 10 пёстрых бутылок под раковиной + титр «Как было».'],
+                ['3–8 сек', 'Переход: чистая полка и всего 3 концентрата + дозатор.'],
+                ['8–12 сек', 'Кадр мытья посуды и протирания стекла — идеально чисто без перчаток и резкого запаха.'],
+                ['12–15 сек', 'Титр с кодовым словом ЭКО.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар сравнивает «склад бытовой химии» и минималистичный эко-дом.'],
+                ['3–8 сек', 'На экране 3 плюса: меньше пластика, мягкий состав для семьи, реальная экономия.'],
+                ['8–12 сек', 'Аватар показывает, с каких 3 продуктов проще всего начать замену.'],
+                ['12–15 сек', 'Призыв написать ЭКО в комментариях.']
+              ]
+            },
+            threads: 'Самое приятное расхламление — открыть шкафчик под раковиной и увидеть там 3 аккуратных флакона вместо 12 полупустых бутылок.\n\nПереход на концентраты L.O.C. и Dish Drops занял ровно один заказ, а ощущение порядка и свежести в доме радует каждый день.\n\nЕсли хотите список из 3 средств для мягкого старта эко-дома — напишите ЭКО.',
+            cta: 'Напиши ЭКО в комментариях — бот отправит список 3 базовых средств для эко-дома.'
+          },
+          mistake: {
+            variants: [
+              {
+                hook: 'Почему у некоторых концентрат заканчивается за месяц? Всё дело в 1 ошибке.',
+                screen: 'Главная ошибка с концентратами 🚫'
+              },
+              {
+                hook: 'Не лей концентрат прямо на губку! Показываю, как растянуть 1 литр на полгода.',
+                screen: 'Правило дозатора за 10 секунд'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Останавливаешь руку, тянущуюся налить Dish Drops прямо на губку, озвучиваешь хук.'],
+                ['3–8 сек', 'Показываешь флакон-дозатор с мерными делениями: сначала вода, потом концентрат.'],
+                ['8–12 сек', 'Демонстрируешь густую пену из разведённого раствора — чистота и экономия в разы.'],
+                ['12–15 сек', 'Призыв написать ЭКО за шпаргалкой пропорций.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Крупный план: красный крестик над «лить неразбавленным» + титр хука.'],
+                ['3–8 сек', 'Аккуратно наливаешь воду до отметки во флакон-дозатор и добавляешь Dish Drops.'],
+                ['8–12 сек', 'Титр: «Правильное разведение = 1 бутылки хватает на 6–8 месяцев».'],
+                ['12–15 сек', 'Кодовое слово ЭКО на финальном кадре.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар с улыбкой разбирает главную ошибку новичков с эко-концентратами.'],
+                ['3–8 сек', 'Инфографика пропорций для Dish Drops и L.O.C.'],
+                ['8–12 сек', 'Аватар советует сразу взять дозатор, чтобы экономить с первого дня.'],
+                ['12–15 сек', 'Призыв написать ЭКО за полной памяткой пропорций.']
+              ]
+            },
+            threads: 'Мини-секрет для тех, кто впервые пробует Dish Drops или L.O.C.: никогда не используйте их «как обычный гель» прямо из литровой бутылки.\n\nЭто концентраты. Разводите их в дозаторе с водой по мерной шкале — тогда 1 флакон реально работает по полгода и идеально смывается.\n\nСохранил(а) удобную шпаргалку пропорций в боте — пишите ЭКО, пришлю.',
+            cta: 'Напиши ЭКО в комментариях — бот пришлёт шпаргалку пропорций и лайфхаки по эко-дому.'
+          },
+          story: {
+            variants: [
+              {
+                hook: 'Начинал(а) с одной зубной пасты Glister «просто попробовать» — через 2 месяца перевели весь дом.',
+                screen: 'Как я пришёл(а) к умному дому 💬'
+              },
+              {
+                hook: 'Когда дома дети, начинаешь читать не только состав еды, но и чем моешь пол и посуду.',
+                screen: 'Личная причина выбрать эко-средства'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Тёплый домашний кадр, делишься искренней историей из хука.'],
+                ['3–8 сек', 'Показываешь 2–3 любимых продукта на кухне и в ванной.'],
+                ['8–12 сек', 'Вывод: «Умное потребление — это когда покупаешь для семьи лучшее и ещё получаешь кешбэк/бонус».'],
+                ['12–15 сек', 'Призыв написать ЭКО и познакомиться с системой.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Уютный кадр светлой кухни утром + титр личной истории.'],
+                ['3–8 сек', 'Нарезка бытовых моментов: мытьё фруктов/посуды, чистый стол, тюбик Glister.'],
+                ['8–12 сек', 'Титр: «Безопасность для семьи + экономия бюджета без компромиссов».'],
+                ['12–15 сек', 'Финальный кадр с кодовым словом ЭКО.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар тёплым голосом рассказывает историю осознанного перехода на эко-дом.'],
+                ['3–8 сек', 'Кадры чистой кухни и 3 базовых продуктов WE Community.'],
+                ['8–12 сек', 'Аватар поясняет, как личные покупки становятся основой для UGC-обзоров.'],
+                ['12–15 сек', 'Призыв написать ЭКО в комментариях.']
+              ]
+            },
+            threads: 'Я не планировал(а) менять всю бытовую химию за один день.\n\nВсё началось с одной пасты Glister и L.O.C. «просто проверить, правда ли так хвалят». Через месяц понял(а), что возвращаться к резким магазинным запахам уже не хочется.\n\nТак обычный быт превратился в умное потребление. Если хотите посмотреть, с чего лучше начать — пишите ЭКО.',
+            cta: 'Напиши ЭКО в комментариях — бот покажет стартовый эко-набор и условия личного эко-маркета.'
+          }
+        },
+
+        // ---- 5. UGC & AI ----
+        ugc_ai: {
+          morning15: {
+            variants: [
+              {
+                hook: 'Как я снимаю и публикую Reels за 15 минут утром — и дальше за меня работает авто-бот 24/7.',
+                screen: 'Утро UGC-креатора за 15 секунд 🤖'
+              },
+              {
+                hook: 'Раньше я тратил(а) 3 часа на 1 ролик. Сейчас контент-бокс + AI собирают всё за 15 минут.',
+                screen: 'Моя система контента без выгорания ⚡'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Сидишь с телефоном и чашкой кофе, уверенно произносишь хук.'],
+                ['3–7 сек', 'Показываешь экран телефона: готовый сценарий → короткий ролик → входящая заявка в боте.'],
+                ['7–11 сек', 'Объясняешь формулу: «Показываешь реальный продукт → даёшь кодовое слово → бот выдаёт разбор».'],
+                ['11–15 сек', 'Призыв написать КРЕАТОР, чтобы получить доступ к системе.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Эстетичный кадр: кофе, телефон, контент-бокс на столе + титр хука.'],
+                ['3–7 сек', 'Запись экрана: выбор сценария в UGC-Студии и публикация Reels + поста в Threads.'],
+                ['7–11 сек', 'Кадр уведомлений из @care_system_bot: «Воронка отвечает сама 24/7».'],
+                ['11–15 сек', 'Финальный титр: «Пиши КРЕАТОР — пришлю пошаговую карту старта».']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар в стильном свете озвучивает хук: «Этот ролик собран за 15 минут».'],
+                ['3–7 сек', 'На экране простая цепочка: Контент-бокс → Reels/Threads → Авто-бот 24/7.'],
+                ['7–11 сек', 'Аватар объясняет, что не нужно 100 000 подписчиков, чтобы получать первые заявки.'],
+                ['11–15 сек', 'Призыв написать КРЕАТОР в комментариях.']
+              ]
+            },
+            threads: 'Многие думают, что для заработка на контенте нужно быть блогером-миллионником и жить в сторис 24/7.\n\nВ WE Community мы делаем иначе:\n1. Берёшь реальный контент-бокс для себя (здоровье, уход или эко-дом).\n2. Снимаешь короткий Reels или делаешь его через AI-аватара.\n3. Авто-бот сам отвечает людям и выдаёт разборы 24/7.\n\nХотите пройти 60-секундный тест и узнать свой формат старта? Пишите КРЕАТОР.',
+            cta: 'Напиши в комментариях КРЕАТОР — бот пришлёт доступ в бесплатную Академию UGC & AI.'
+          },
+          breakdown: {
+            variants: [
+              {
+                hook: 'Разбираем модель UGC-креатора 2026: как обычные обзоры приносят продукт и доход.',
+                screen: 'Как работает экосистема WE Community 🔍'
+              },
+              {
+                hook: 'Почему не нужно писать знакомым в личку, когда у тебя есть Reels и авто-бот.',
+                screen: 'Цифровая воронка вместо навязчивых переписок'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Смотришь в камеру и сразу обозначаешь суть модели простыми словами.'],
+                ['3–8 сек', 'Загибаешь 3 пальца: «1 — свой контент-бокс, 2 — короткие ролики (можно без лица или с AI), 3 — авто-бот».'],
+                ['8–12 сек', 'Поясняешь: «Люди сами пишут кодовое слово, когда им интересна тема».'],
+                ['12–15 сек', 'Призыв написать КРЕАТОР, чтобы увидеть схему изнутри.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Запись экрана блокнота/планшета: рисуешь схему из 3 блоков + титр хука.'],
+                ['3–8 сек', 'Кадр контент-бокса → кадр монтажа на телефоне → кадр Telegram-бота.'],
+                ['8–12 сек', 'Титр: «Без навязчивых сообщений. Только входящий интерес через контент».'],
+                ['12–15 сек', 'Финальный экран с кодовым словом КРЕАТОР.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар чётко раскладывает механику современной UGC-экосистемы.'],
+                ['3–8 сек', 'На экране 3 карточки: Продукт для себя → Контент и AI → Автоматизация в Telegram.'],
+                ['8–12 сек', 'Аватар объясняет, что обучение и готовые сценарии уже внутри.'],
+                ['12–15 сек', 'Призыв написать КРЕАТОР в комментариях.']
+              ]
+            },
+            threads: 'Если вас тоже передергивает от навязчивых сообщений в директ — вы не одиноки.\n\nСовременная система рекомендаций работает через контент и пользу:\n— ты реально пользуешься качественными продуктами;\n— делишься короткими честными обзорами в Reels и Threads (вживую, без лица или через AI);\n— заинтересованные люди сами переходят в Telegram-бота.\n\nПоказать, как запустить такую связку с нуля? Напишите КРЕАТОР.',
+            cta: 'Напиши КРЕАТОР в комментариях — бот пришлёт пошаговую схему старта без навязчивых продаж.'
+          },
+          before_after: {
+            variants: [
+              {
+                hook: 'Месяц назад я боялся(ась) нажать «опубликовать». Сегодня у меня система контента и первые заявки.',
+                screen: 'До / После: как убрать страх камеры ⚡'
+              },
+              {
+                hook: 'Раньше просто листал(а) ленту по часу вечером. Теперь эти 30 минут работают на мой проект.',
+                screen: 'Из зрителя — в UGC-креатора'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Улыбка в кадре: искренне делишься тем, что тоже было страшно начинать.'],
+                ['3–8 сек', 'Показываешь готовые шаблоны и AI-инструменты: «Когда есть сценарий, страх исчезает».'],
+                ['8–12 сек', 'Рассказываешь, как поддерживающее комьюнити помогает не слиться на 3-й день.'],
+                ['12–15 сек', 'Призыв написать КРЕАТОР и забрать тест своего формата.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Кадр бесконечного скролла ленты + титр «Раньше: просто смотрел(а) чужие ролики».'],
+                ['3–8 сек', 'Смена кадра: сборка собственного ролика за 10 минут по готовому шаблону.'],
+                ['8–12 сек', 'Титр: «Сейчас: 20 минут в день на свой блог и входящие в боте».'],
+                ['12–15 сек', 'Кодовое слово КРЕАТОР на экране.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар озвучивает трансформацию от «не знаю, что снимать» к системному контенту.'],
+                ['3–8 сек', 'Сравнение: хаос в идеях vs готовый генератор Reels & Threads в кармане.'],
+                ['8–12 сек', 'Аватар подчёркивает, что начать можно вообще без появления в кадре.'],
+                ['12–15 сек', 'Призыв написать КРЕАТОР в комментариях.']
+              ]
+            },
+            threads: 'Самый большой барьер в блоге — не отсутствие камеры, а вопрос «о чём вообще снимать и вдруг я скажу глупость?».\n\nКогда у тебя под рукой есть готовые сценарии, комьюнити и инструменты AI, первый ролик выходит уже в первый вечер. И оказывается, что это вообще не страшно.\n\nКто хочет попробовать формат UGC & AI без стресса — напишите КРЕАТОР, скину тест.',
+            cta: 'Напиши КРЕАТОР в комментариях — бот пришлёт тест формата и бесплатный старт в Академии.'
+          },
+          mistake: {
+            variants: [
+              {
+                hook: 'Ошибка №1 новичков в Reels: пытаться сразу снимать «как в кино» и так ничего не выложить.',
+                screen: 'Что мешает запустить блог с нуля 🚫'
+              },
+              {
+                hook: 'Почему 15-секундный честный ролик с телефона набирает лучше идеальной студийной съёмки?',
+                screen: 'Главный секрет живого UGC'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Говоришь хук прямо с рук на обычный телефон, показывая простоту формата.'],
+                ['3–8 сек', 'Объясняешь: «Люди устали от идеальной рекламы — им интересны живые находки и честный опыт».'],
+                ['8–12 сек', 'Даёшь формулу: сильный хук + 3 кадра + мягкое кодовое слово.'],
+                ['12–15 сек', 'Призыв написать КРЕАТОР за шаблонами первых 7 роликов.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Титр «Ждёшь идеальный свет и камеру?» на кадре обычного смартфона.'],
+                ['3–8 сек', 'Кадр съёмки у окна без софтбоксов — картинка уже чистая и стильная.'],
+                ['8–12 сек', 'Титр: «В UGC побеждает регулярность и понятный смысл, а не дорогой продакшн».'],
+                ['12–15 сек', 'Финальный экран с кодовым словом КРЕАТОР.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар разбирает ловушку перфекционизма у начинающих авторов.'],
+                ['3–8 сек', 'На экране чек-лист: «Телефон + дневной свет + 15 секунд пользы».'],
+                ['8–12 сек', 'Аватар напоминает: если стесняешься камеры, можно стартовать без лица или с AI.'],
+                ['12–15 сек', 'Призыв написать КРЕАТОР в комментариях.']
+              ]
+            },
+            threads: 'Перфекционизм убил больше блогов, чем алгоритмы.\n\nВ UGC не нужна студия за 1000$. Работают короткие 15-секундные видео, где есть понятная польза, реальная вещь в руках и живой тон.\n\nЕсли вы давно откладываете первый ролик, напишите КРЕАТОР — бот пришлёт 3 простых сценария, которые можно снять сегодня за 10 минут.',
+            cta: 'Напиши КРЕАТОР в комментариях — авто-бот пришлёт готовые сценарии для быстрого старта.'
+          },
+          story: {
+            variants: [
+              {
+                hook: 'Почему я выбрал(а) развиваться через нейросети и UGC, а не устаревшие методы прошлых лет.',
+                screen: 'Моя история в WE Community 💬'
+              },
+              {
+                hook: 'Хотелось дополнительный доход в комфортном ритме — без офиса и без неудобных разговоров.',
+                screen: 'Как я нашёл(а) свой формат онлайн'
+              }
+            ],
+            frames: {
+              live: [
+                ['0–3 сек', 'Искренний разговорный кадр за кофе или на прогулке: озвучиваешь хук.'],
+                ['3–8 сек', 'Рассказываешь, что привлекло: сильные продукты для себя, обучение AI и автоматизация.'],
+                ['8–12 сек', 'Делишься атмосферой: «Здесь не давят — здесь помогают собрать свою систему».'],
+                ['12–15 сек', 'Мягкое приглашение написать КРЕАТОР и посмотреть изнутри.']
+              ],
+              faceless: [
+                ['0–3 сек', 'Атмосферный кадр ноутбука, телефона и вечернего света + титр хука.'],
+                ['3–8 сек', 'Короткая нарезка: контент-бокс, работа с нейросетью, тёплый чат команды.'],
+                ['8–12 сек', 'Титр: «Современный онлайн — это свобода ритма, технологии и живое сообщество».'],
+                ['12–15 сек', 'Финальный кадр с кодовым словом КРЕАТОР.']
+              ],
+              ai: [
+                ['0–3 сек', 'AI-аватар спокойно и вдохновляюще делится историей выбора современного пути.'],
+                ['3–8 сек', 'Кадры экосистемы WE Community: Академия, UGC-Студия, авто-бот 24/7.'],
+                ['8–12 сек', 'Мысль: «Технологии позволяют совмещать рост с семьёй и личной жизнью».'],
+                ['12–15 сек', 'Призыв написать КРЕАТОР и познакомиться с проектом ближе.']
+              ]
+            },
+            threads: 'Я долго искал(а) онлайн-направление, в котором не придётся ломать себя.\n\nМне важно, чтобы:\n— за продукт было не стыдно, а я сам(а) им пользовался(ась);\n— всё работало через современные инструменты (Reels, Threads, AI, Telegram-бот);\n— можно было уделять 30–60 минут в день в своём ритме.\n\nВсё это я нашёл(а) в WE Community. Хотите посмотреть, как у нас всё устроено? Пишите КРЕАТОР.',
+            cta: 'Напиши КРЕАТОР в комментариях — бот познакомит с экосистемой WE Community за 2 минуты.'
+          }
+        }
+      };
+
+      // ============================================================
+      // 6. APPLICATION STATE
+      //    Always starts on Tab 1 ('quiz') on every open!
+      // ============================================================
+      var state = {
+        activeTab: 'quiz',
+        lang: storeGet('we_ugc_lang', 'ru'),
+        theme: storeGet('we_ugc_theme', 'dark'),
+        font: storeGet('we_ugc_font', 'normal'),
+        quizStep: 0,
+        answers: { camera: null, niche: null, time: null, goal: null },
+        savedResult: storeGet('we_ugc_quiz_result', null),
+        viewingResult: false,
+        genTopic: 'nutri',
+        genFormat: 'morning15',
+        genStyle: 'live',
+        genVariantIdx: 0,
+        favorites: storeGet('we_ugc_favorites', [])
+      };
+
+      if (!I18N[state.lang]) state.lang = 'ru';
+      if (state.theme !== 'light' && state.theme !== 'dark') state.theme = 'dark';
+      if (state.font !== 'large' && state.font !== 'normal') state.font = 'normal';
+      if (!Array.isArray(state.favorites)) state.favorites = [];
+
+      function t(key) {
+        var pack = I18N[state.lang] || I18N.ru;
+        return pack[key] !== undefined ? pack[key] : (I18N.ru[key] || key);
+      }
+
+      // ============================================================
+      // 7. TOAST & CLIPBOARD
+      // ============================================================
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(t('toastCopied'));
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(t('toastCopied'));
+        } catch (e) {
+          showToast(t('toastCopied'));
+        }
+      }
+
+      // ============================================================
+      // 8. THEME, FONT, LANGUAGE, TABS
+      // ============================================================
+      function applyThemeAndFont() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('data-font', state.font);
+        document.documentElement.setAttribute('lang', state.lang);
+        var themeBtn = document.getElementById('themeToggle');
+        var fontBtn = document.getElementById('fontToggle');
+        if (themeBtn) themeBtn.textContent = state.theme === 'dark' ? '🌙' : '☀️';
+        if (fontBtn) fontBtn.classList.toggle('active', state.font === 'large');
+
+        var langBtns = document.querySelectorAll('.lang-btn');
+        for (var i = 0; i < langBtns.length; i++) {
+          langBtns[i].classList.toggle('active', langBtns[i].getAttribute('data-lang') === state.lang);
+        }
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        var quizPanel = document.getElementById('tab-quiz');
+        var genPanel = document.getElementById('tab-generator');
+        var navQuiz = document.getElementById('navQuiz');
+        var navGen = document.getElementById('navGen');
+        quizPanel.classList.toggle('active', tabName === 'quiz');
+        genPanel.classList.toggle('active', tabName === 'generator');
+        navQuiz.classList.toggle('active', tabName === 'quiz');
+        navGen.classList.toggle('active', tabName === 'generator');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderStaticTranslations() {
+        var map = {
+          brandTitle: 'brandTitle',
+          brandSub: 'brandSub',
+          navQuiz: 'navQuiz',
+          navGen: 'navGen',
+          savedBannerText: 'savedBanner',
+          openSavedResultBtn: 'openSaved',
+          quizBadge: 'quizBadge',
+          quizHeroTitle: 'quizHeroTitle',
+          quizHeroDesc: 'quizHeroDesc',
+          quizBackBtn: 'back',
+          quizTipText: 'quizTip',
+          resultBadge: 'resultBadge',
+          resBoxTitle: 'resBoxTitle',
+          resReelTitle: 'resReelTitle',
+          formulaLabel: 'formulaLabel',
+          formulaStep1: 'f1',
+          formulaStep2: 'f2',
+          formulaStep3: 'f3',
+          goToGeneratorBtn: 'goGen',
+          applyCommunityBtn: 'applyBtn',
+          retakeQuizBtn: 'retakeBtn',
+          genBadge: 'genBadge',
+          genHeroTitle: 'genHeroTitle',
+          genHeroDesc: 'genHeroDesc',
+          lblStep1: 'step1',
+          lblStep2: 'step2',
+          lblStep3: 'step3',
+          scriptReadyBadge: 'scriptReady',
+          lblHook: 'lblHook',
+          lblFrames: 'lblFrames',
+          lblThreads: 'lblThreads',
+          lblCta: 'lblCta',
+          shuffleVariantBtn: 'btnShuffle',
+          copyScriptBtn: 'btnCopy',
+          favTitle: 'favTitle'
+        };
+        for (var id in map) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = t(map[id]);
+        }
+      }
+
+      // ============================================================
+      // 9. QUIZ RENDERING & LOGIC
+      // ============================================================
+      function getQuestions() {
+        var cur = CURRENCY[state.lang] || CURRENCY.ru;
+        return [
+          {
+            key: 'camera',
+            text: t('q1'),
+            options: [
+              { value: 'live', emoji: '🎥', label: t('q1o1'), hint: t('q1o1h') },
+              { value: 'faceless', emoji: '✨', label: t('q1o2'), hint: t('q1o2h') },
+              { value: 'ai', emoji: '🤖', label: t('q1o3'), hint: t('q1o3h') }
+            ]
+          },
+          {
+            key: 'niche',
+            text: t('q2'),
+            options: [
+              { value: 'health', emoji: '🌿', label: t('q2o1'), hint: '' },
+              { value: 'beauty', emoji: '💆', label: t('q2o2'), hint: '' },
+              { value: 'home', emoji: '🏡', label: t('q2o3'), hint: '' },
+              { value: 'ai_content', emoji: '⚡', label: t('q2o4'), hint: '' }
+            ]
+          },
+          {
+            key: 'time',
+            text: t('q3'),
+            options: [
+              { value: '15m', emoji: '⏱', label: t('q3o1'), hint: t('q3o1h') },
+              { value: '1h', emoji: '🔥', label: t('q3o2'), hint: t('q3o2h') },
+              { value: '2h', emoji: '🚀', label: t('q3o3'), hint: t('q3o3h') }
+            ]
+          },
+          {
+            key: 'goal',
+            text: t('q4'),
+            options: [
+              { value: 'free_start', emoji: '🎁', label: t('q4o1').replace('{g1}', cur.goal1), hint: '' },
+              { value: 'side_income', emoji: '💎', label: t('q4o2').replace('{g2}', cur.goal2), hint: '' },
+              { value: 'scale', emoji: '🌍', label: t('q4o3'), hint: '' }
+            ]
+          }
+        ];
+      }
+
+      function renderQuiz() {
+        var banner = document.getElementById('savedResultBanner');
+        var quizCard = document.getElementById('quizCard');
+        var resultCard = document.getElementById('resultCard');
+
+        if (state.viewingResult && state.savedResult) {
+          banner.style.display = 'none';
+          quizCard.style.display = 'none';
+          resultCard.style.display = 'block';
+          renderResultCard(state.savedResult);
+          return;
+        }
+
+        quizCard.style.display = 'block';
+        resultCard.style.display = 'none';
+        banner.style.display = state.savedResult ? 'flex' : 'none';
+
+        var questions = getQuestions();
+        var q = questions[state.quizStep];
+        var pct = Math.round(((state.quizStep + 1) / questions.length) * 100);
+
+        document.getElementById('progressStepText').textContent = t('qStep').replace('{n}', String(state.quizStep + 1));
+        document.getElementById('progressPercent').textContent = pct + '%';
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('questionText').textContent = q.text;
+        document.getElementById('quizBackBtn').style.visibility = state.quizStep > 0 ? 'visible' : 'hidden';
+
+        var container = document.getElementById('optionsContainer');
+        container.innerHTML = '';
+
+        q.options.forEach(function (opt) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (state.answers[q.key] === opt.value ? ' selected' : '');
+          btn.innerHTML =
+            '<span class="option-emoji">' + opt.emoji + '</span>' +
+            '<span class="option-copy">' +
+              '<span>' + opt.label + '</span>' +
+              (opt.hint ? '<span class="option-hint">' + opt.hint + '</span>' : '') +
+            '</span>';
+          btn.addEventListener('click', function () {
+            state.answers[q.key] = opt.value;
+            if (state.quizStep < questions.length - 1) {
+              state.quizStep += 1;
+              renderQuiz();
+            } else {
+              state.savedResult = {
+                camera: state.answers.camera,
+                niche: state.answers.niche,
+                time: state.answers.time,
+                goal: state.answers.goal
+              };
+              storeSet('we_ugc_quiz_result', state.savedResult);
+              state.viewingResult = true;
+              renderQuiz();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderResultCard(res) {
+        var arch = ARCHETYPES[res.camera] || ARCHETYPES.live;
+        var niche = NICHE_MAP[res.niche] || NICHE_MAP.health;
+        var cur = CURRENCY[state.lang] || CURRENCY.ru;
+
+        document.getElementById('resultArchetype').textContent = arch.title;
+
+        var pillsEl = document.getElementById('resultPills');
+        pillsEl.innerHTML =
+          '<span class="meta-pill">🎬 ' + arch.formatLabel + '</span>' +
+          '<span class="meta-pill">✨ ' + niche.label + '</span>' +
+          '<span class="meta-pill">' + (PACE_LABELS[res.time] || PACE_LABELS['1h']) + '</span>' +
+          '<span class="meta-pill">' + (GOAL_LABELS[res.goal] || GOAL_LABELS.free_start) + '</span>';
+
+        document.getElementById('resBoxDesc').textContent = niche.boxItems;
+        document.getElementById('resBoxPrice').textContent = '50 PV · ориентир ' + cur.box;
+        document.getElementById('resReelIdea').textContent = niche.ideas[res.camera] || niche.ideas.live;
+      }
+
+      // ============================================================
+      // 10. GENERATOR RENDERING & FAVORITES
+      // ============================================================
+      function getCurrentScriptObj() {
+        var topicObj = SCRIPTS_DB[state.genTopic] || SCRIPTS_DB.nutri;
+        var formatObj = topicObj[state.genFormat] || topicObj.morning15;
+        var variants = formatObj.variants;
+        var idx = state.genVariantIdx % variants.length;
+        var v = variants[idx];
+        var frames = formatObj.frames[state.genStyle] || formatObj.frames.live;
+        return {
+          id: state.genTopic + '_' + state.genFormat + '_' + state.genStyle + '_' + idx,
+          topicId: state.genTopic,
+          formatId: state.genFormat,
+          styleId: state.genStyle,
+          variantIdx: idx,
+          variantTotal: variants.length,
+          hook: v.hook,
+          screen: v.screen,
+          frames: frames,
+          styleTip: STYLE_TIPS[state.genStyle] || STYLE_TIPS.live,
+          threads: formatObj.threads,
+          cta: formatObj.cta
+        };
+      }
+
+      function formatScriptForCopy(s) {
+        var topicLabel = (TOPICS.find(function (x) { return x.id === s.topicId; }) || {}).label || '';
+        var formatLabel = (FORMATS.find(function (x) { return x.id === s.formatId; }) || {}).label || '';
+        var styleLabel = (STYLES.find(function (x) { return x.id === s.styleId; }) || {}).label || '';
+        var framesText = s.frames.map(function (f, i) {
+          return (i + 1) + '. [' + f[0] + '] ' + f[1];
+        }).join('\n');
+
+        return [
+          '🎬 UGC-Студия WE Community',
+          topicLabel + ' · ' + formatLabel + ' · ' + styleLabel,
+          '',
+          '🪝 ХУК (0–3 сек):',
+          s.hook,
+          'Текст на экране: ' + s.screen,
+          '',
+          '🎥 РАСКАДРОВКА:',
+          framesText,
+          '',
+          '🧵 ПОСТ ДЛЯ THREADS:',
+          s.threads,
+          '',
+          '📩 ПРИЗЫВ В БОТА:',
+          s.cta
+        ].join('\n');
+      }
+
+      function renderChipGroup(containerId, items, activeId, extraClass, onSelect) {
+        var container = document.getElementById(containerId);
+        container.innerHTML = '';
+        items.forEach(function (item) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip ' + (extraClass || '') + (item.id === activeId ? ' active' : '');
+          btn.textContent = item.label;
+          btn.addEventListener('click', function () {
+            onSelect(item.id);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderGenerator() {
+        renderChipGroup('topicChips', TOPICS, state.genTopic, '', function (id) {
+          state.genTopic = id;
+          state.genVariantIdx = 0;
+          renderGenerator();
+        });
+        renderChipGroup('formatChips', FORMATS, state.genFormat, 'pink-active', function (id) {
+          state.genFormat = id;
+          state.genVariantIdx = 0;
+          renderGenerator();
+        });
+        renderChipGroup('styleChips', STYLES, state.genStyle, 'green-active', function (id) {
+          state.genStyle = id;
+          renderGenerator();
+        });
+
+        var s = getCurrentScriptObj();
+        document.getElementById('variantCounter').textContent = t('variantLbl')
+          .replace('{i}', String(s.variantIdx + 1))
+          .replace('{t}', String(s.variantTotal));
+        document.getElementById('outHook').textContent = '«' + s.hook + '»';
+        document.getElementById('outScreenText').textContent = t('lblScreen') + s.screen;
+
+        var framesEl = document.getElementById('outFrames');
+        framesEl.innerHTML = '';
+        s.frames.forEach(function (f) {
+          var li = document.createElement('li');
+          li.className = 'frame-item';
+          li.innerHTML = '<span class="frame-time">' + f[0] + '</span><span>' + f[1] + '</span>';
+          framesEl.appendChild(li);
+        });
+
+        document.getElementById('outStyleTip').textContent = '💡 ' + s.styleTip;
+        document.getElementById('outThreads').textContent = s.threads;
+        document.getElementById('outCta').textContent = s.cta;
+
+        var isFav = state.favorites.some(function (f) { return f.id === s.id; });
+        var saveBtn = document.getElementById('saveFavBtn');
+        saveBtn.textContent = isFav ? t('btnSaved') : t('btnSave');
+
+        renderFavorites();
+      }
+
+      function renderFavorites() {
+        var countEl = document.getElementById('favCount');
+        var listEl = document.getElementById('favList');
+        countEl.textContent = String(state.favorites.length);
+        listEl.innerHTML = '';
+
+        if (!state.favorites.length) {
+          var empty = document.createElement('p');
+          empty.className = 'empty-fav';
+          empty.textContent = t('emptyFav');
+          listEl.appendChild(empty);
+          return;
+        }
+
+        state.favorites.forEach(function (fav) {
+          var item = document.createElement('div');
+          item.className = 'fav-item';
+
+          var topicLabel = (TOPICS.find(function (x) { return x.id === fav.topicId; }) || {}).label || '';
+          var formatLabel = (FORMATS.find(function (x) { return x.id === fav.formatId; }) || {}).label || '';
+          var styleLabel = (STYLES.find(function (x) { return x.id === fav.styleId; }) || {}).label || '';
+
+          var top = document.createElement('div');
+          top.className = 'fav-item-top';
+          var tags = document.createElement('div');
+          tags.className = 'fav-tags';
+          tags.textContent = topicLabel + ' · ' + formatLabel + ' · ' + styleLabel;
+          top.appendChild(tags);
+
+          var hookP = document.createElement('p');
+          hookP.className = 'fav-hook';
+          hookP.textContent = '«' + fav.hook + '»';
+
+          var actions = document.createElement('div');
+          actions.className = 'fav-actions';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn btn-secondary btn-sm';
+          copyBtn.textContent = t('copyShort');
+          copyBtn.addEventListener('click', function () {
+            copyToClipboard(formatScriptForCopy(fav));
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-secondary btn-sm';
+          delBtn.textContent = t('delShort');
+          delBtn.addEventListener('click', function () {
+            state.favorites = state.favorites.filter(function (x) { return x.id !== fav.id; });
+            storeSet('we_ugc_favorites', state.favorites);
+            showToast(t('toastRemoved'));
+            renderGenerator();
+          });
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(delBtn);
+          item.appendChild(top);
+          item.appendChild(hookP);
+          item.appendChild(actions);
+          listEl.appendChild(item);
+        });
+      }
+
+      // ============================================================
+      // 11. EVENT LISTENERS
+      // ============================================================
+      var langBtns = document.querySelectorAll('.lang-btn');
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener('click', function () {
+          state.lang = this.getAttribute('data-lang');
+          storeSet('we_ugc_lang', state.lang);
+          applyThemeAndFont();
+          renderStaticTranslations();
+          renderQuiz();
+          renderGenerator();
+        });
+      }
+
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        storeSet('we_ugc_theme', state.theme);
+        applyThemeAndFont();
+      });
+
+      document.getElementById('fontToggle').addEventListener('click', function () {
+        state.font = state.font === 'normal' ? 'large' : 'normal';
+        storeSet('we_ugc_font', state.font);
+        applyThemeAndFont();
+      });
+
+      document.getElementById('navQuiz').addEventListener('click', function () {
+        switchTab('quiz');
+      });
+
+      document.getElementById('navGen').addEventListener('click', function () {
+        switchTab('generator');
+      });
+
+      document.getElementById('quizBackBtn').addEventListener('click', function () {
+        if (state.quizStep > 0) {
+          state.quizStep -= 1;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById('openSavedResultBtn').addEventListener('click', function () {
+        if (state.savedResult) {
+          state.viewingResult = true;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById('retakeQuizBtn').addEventListener('click', function () {
+        state.quizStep = 0;
+        state.answers = { camera: null, niche: null, time: null, goal: null };
+        state.viewingResult = false;
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('goToGeneratorBtn').addEventListener('click', function () {
+        if (state.savedResult) {
+          var niche = NICHE_MAP[state.savedResult.niche];
+          var arch = ARCHETYPES[state.savedResult.camera];
+          if (niche) state.genTopic = niche.genTopic;
+          if (arch) state.genStyle = arch.styleKey;
+          state.genVariantIdx = 0;
+          renderGenerator();
+        }
+        switchTab('generator');
+      });
+
+      document.getElementById('applyCommunityBtn').addEventListener('click', function () {
+        openBotLink('https://t.me/care_system_bot?start=ask_curator');
+      });
+
+      document.getElementById('shuffleVariantBtn').addEventListener('click', function () {
+        state.genVariantIdx += 1;
+        renderGenerator();
+        showToast(t('toastVariant'));
+      });
+
+      document.getElementById('copyScriptBtn').addEventListener('click', function () {
+        copyToClipboard(formatScriptForCopy(getCurrentScriptObj()));
+      });
+
+      document.getElementById('saveFavBtn').addEventListener('click', function () {
+        var s = getCurrentScriptObj();
+        var exists = state.favorites.some(function (f) { return f.id === s.id; });
+        if (exists) {
+          state.favorites = state.favorites.filter(function (f) { return f.id !== s.id; });
+          showToast(t('toastRemoved'));
+        } else {
+          state.favorites.unshift(s);
+          showToast(t('toastSaved'));
+        }
+        storeSet('we_ugc_favorites', state.favorites);
+        renderGenerator();
+      });
+
+      // ============================================================
+      // 12. INIT (Always starts on Tab 1: 🎯 UGC-Тест)
+      // ============================================================
+      applyThemeAndFont();
+      renderStaticTranslations();
+      renderQuiz();
+      renderGenerator();
+      switchTab('quiz');
+    })();
+  </script>
+</body>
+</html>
