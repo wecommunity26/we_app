@@ -1247,6 +1247,19 @@
         document.body.removeChild(ta);
       }
 
+      function openTgLink(url, shouldClose) {
+        if (tg && typeof tg.openTelegramLink === "function") {
+          try {
+            tg.openTelegramLink(url);
+            if (shouldClose && typeof tg.close === "function") {
+              setTimeout(function () { try { tg.close(); } catch (e) {} }, 120);
+            }
+            return;
+          } catch (e) {}
+        }
+        window.open(url, "_blank", "noopener");
+      }
+
       function getFirstName() {
         try {
           if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
@@ -1396,13 +1409,15 @@
             actions.appendChild(syntxA);
           }
 
-          var videoA = document.createElement("a");
-          videoA.className = "btn btn-glass";
-          videoA.href = LINKS.bot;
-          videoA.target = "_blank";
-          videoA.rel = "noopener";
-          videoA.textContent = t.watchVideo;
-          actions.appendChild(videoA);
+          var videoBtn = document.createElement("button");
+          videoBtn.type = "button";
+          videoBtn.className = "btn btn-glass";
+          videoBtn.textContent = t.watchVideo;
+          videoBtn.addEventListener("click", function () {
+            var payload = "video_" + lesson.code.replace(".", "_");
+            openTgLink(LINKS.bot + "?start=" + payload, true);
+          });
+          actions.appendChild(videoBtn);
 
           var doneBtn = document.createElement("button");
           doneBtn.type = "button";
@@ -1499,6 +1514,18 @@
       });
       document.getElementById("btnCopyCustom").addEventListener("click", function () {
         copyText(document.getElementById("genPreview").textContent);
+      });
+      document.getElementById("btnCurator").addEventListener("click", function (e) {
+        if (tg && typeof tg.openTelegramLink === "function") {
+          e.preventDefault();
+          openTgLink(LINKS.curator, false);
+        }
+      });
+      document.getElementById("btnBotVideos").addEventListener("click", function (e) {
+        if (tg && typeof tg.openTelegramLink === "function") {
+          e.preventDefault();
+          openTgLink(LINKS.bot + "?start=videos", true);
+        }
       });
       document.querySelectorAll(".nav-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
