@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Albina AI — Soft Glass Studio</title>
+  <title>Albina AI — «AI-визуал» Soft Glass Studio</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -11,22 +11,24 @@
       --mesh-1: rgba(255, 166, 158, 0.34);
       --mesh-2: rgba(167, 139, 250, 0.28);
       --mesh-3: rgba(253, 211, 165, 0.35);
-      --glass: rgba(255, 255, 255, 0.78);
-      --glass-strong: rgba(255, 255, 255, 0.92);
-      --glass-border: rgba(255, 255, 255, 0.95);
-      --stroke: rgba(124, 93, 250, 0.12);
+      --glass: rgba(255, 255, 255, 0.80);
+      --glass-strong: rgba(255, 255, 255, 0.93);
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --stroke: rgba(124, 93, 250, 0.13);
       --text: #1b1726;
       --muted: #655f75;
       --accent-grad: linear-gradient(135deg, #ff7a6b 0%, #9b6bff 55%, #6d5dfc 100%);
       --accent-soft: linear-gradient(135deg, rgba(255, 122, 107, 0.14), rgba(124, 93, 250, 0.14));
       --primary: #7357f6;
-      --coral: #ff7364;
       --green: #16a34a;
       --green-soft: rgba(22, 163, 74, 0.12);
       --blue: #2563eb;
-      --amber-bg: rgba(255, 244, 224, 0.88);
-      --amber-border: rgba(245, 158, 11, 0.28);
+      --amber-bg: rgba(255, 244, 224, 0.90);
+      --amber-border: rgba(245, 158, 11, 0.30);
       --amber-text: #854d0e;
+      --red-bg: rgba(254, 242, 242, 0.92);
+      --red-border: rgba(239, 68, 68, 0.28);
+      --red-text: #991b1b;
       --shadow: 0 12px 32px rgba(95, 68, 160, 0.08), 0 2px 8px rgba(27, 23, 38, 0.04);
       --radius: 22px;
       --fs: 15.5px;
@@ -37,10 +39,10 @@
       --mesh-1: rgba(255, 115, 100, 0.20);
       --mesh-2: rgba(124, 93, 250, 0.24);
       --mesh-3: rgba(56, 189, 248, 0.14);
-      --glass: rgba(28, 25, 44, 0.76);
-      --glass-strong: rgba(34, 30, 54, 0.92);
+      --glass: rgba(28, 25, 44, 0.78);
+      --glass-strong: rgba(34, 30, 54, 0.93);
       --glass-border: rgba(255, 255, 255, 0.10);
-      --stroke: rgba(255, 255, 255, 0.09);
+      --stroke: rgba(255, 255, 255, 0.10);
       --text: #f7f5fc;
       --muted: #aba4c2;
       --primary: #937eff;
@@ -49,17 +51,14 @@
       --amber-bg: rgba(245, 158, 11, 0.12);
       --amber-border: rgba(245, 158, 11, 0.30);
       --amber-text: #fcd34d;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-border: rgba(239, 68, 68, 0.30);
+      --red-text: #fca5a5;
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
     }
 
-    body.large-text {
-      --fs: 17.5px;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    body.large-text { --fs: 17.5px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -74,629 +73,167 @@
         radial-gradient(circle at 50% 88%, var(--mesh-3), transparent 50%);
       background-attachment: fixed;
       color: var(--text);
-      padding-bottom: 98px;
+      padding-bottom: 100px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .wrap {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px 14px 24px;
-    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 14px 14px 24px; }
 
-    /* Top bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .brand-orb {
-      width: 44px;
-      height: 44px;
-      border-radius: 16px;
-      background: var(--accent-grad);
-      color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 10px 22px rgba(115, 87, 246, 0.28);
+      width: 44px; height: 44px; border-radius: 16px; background: var(--accent-grad); color: #fff;
+      font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 10px 22px rgba(115, 87, 246, 0.28);
     }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 18px;
-      line-height: 1.15;
-      letter-spacing: -0.3px;
-    }
-
-    .brand-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .brand-title { font-weight: 800; font-size: 18px; line-height: 1.15; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); font-weight: 500; }
 
     .controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      padding: 4px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+      background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border); padding: 4px; border-radius: 14px; box-shadow: var(--shadow);
     }
-
     .pill-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 6px 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      border: none; background: transparent; color: var(--muted); border-radius: 10px;
+      padding: 6px 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
+    .pill-btn.active { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 12px rgba(115, 87, 246, 0.28); }
 
-    .pill-btn.active {
-      background: var(--accent-grad);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(115, 87, 246, 0.28);
-    }
-
-    /* Glass Hero */
     .hero {
-      position: relative;
-      background: var(--glass-strong);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-      overflow: hidden;
+      position: relative; background: var(--glass-strong); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border); border-radius: 26px; padding: 18px; box-shadow: var(--shadow);
+      margin-bottom: 16px; overflow: hidden;
     }
-
     .hero::before {
-      content: "";
-      position: absolute;
-      top: -40px;
-      right: -30px;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 122, 107, 0.25), rgba(115, 87, 246, 0.08), transparent 70%);
-      pointer-events: none;
+      content: ""; position: absolute; top: -40px; right: -30px; width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 122, 107, 0.24), rgba(115, 87, 246, 0.08), transparent 70%); pointer-events: none;
     }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+      color: var(--primary); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     }
-
-    .hero-hi {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin: 0 0 4px;
-    }
-
-    .hero-desc {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0;
-    }
-
+    .hero-hi { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; margin: 0 0 4px; }
+    .hero-desc { font-size: 14px; color: var(--muted); margin: 0; }
     .progress-pill {
-      background: var(--accent-grad);
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 6px 16px rgba(115, 87, 246, 0.26);
+      background: var(--accent-grad); color: #fff; font-weight: 800; font-size: 13px;
+      padding: 7px 13px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 16px rgba(115, 87, 246, 0.26);
     }
+    .progress-track { height: 10px; background: rgba(115, 87, 246, 0.11); border-radius: 999px; overflow: hidden; margin-top: 14px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent-grad); border-radius: 999px; transition: width 0.35s ease; }
+    .hero-foot { margin-top: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
 
-    .progress-track {
-      height: 10px;
-      background: rgba(115, 87, 246, 0.11);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 14px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent-grad);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .hero-foot {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Lesson Cards */
     .lesson-card {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1.5px solid var(--glass-border);
-      border-radius: var(--radius);
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border); border-radius: var(--radius); margin-bottom: 12px;
+      box-shadow: var(--shadow); overflow: hidden;
     }
-
-    .lesson-card.open {
-      background: var(--glass-strong);
-      border-color: rgba(115, 87, 246, 0.38);
-    }
-
-    .lesson-card.done {
-      border-color: rgba(22, 163, 74, 0.34);
-    }
-
+    .lesson-card.open { background: var(--glass-strong); border-color: rgba(115, 87, 246, 0.38); }
+    .lesson-card.done { border-color: rgba(22, 163, 74, 0.34); }
     .lesson-head {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      padding: 14px 15px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-      cursor: pointer;
+      width: 100%; border: none; background: transparent; color: var(--text);
+      padding: 14px 15px; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
     }
-
     .step-orb {
-      width: 42px;
-      height: 42px;
-      border-radius: 15px;
-      background: var(--accent-soft);
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      border: 1px solid var(--stroke);
+      width: 42px; height: 42px; border-radius: 15px; background: var(--accent-soft); color: var(--primary);
+      font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 1px solid var(--stroke);
     }
-
-    .lesson-card.open .step-orb {
-      background: var(--accent-grad);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 14px rgba(115, 87, 246, 0.24);
-    }
-
-    .lesson-card.done .step-orb {
-      background: var(--green-soft);
-      color: var(--green);
-      border-color: rgba(22, 163, 74, 0.25);
-    }
-
-    .lesson-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .lesson-kicker {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 2px;
-    }
-
-    .lesson-card.done .lesson-kicker {
-      color: var(--green);
-    }
-
-    .lesson-tool-chip {
-      background: rgba(115, 87, 246, 0.10);
-      color: var(--primary);
-      padding: 1px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-    }
-
-    .lesson-title {
-      font-weight: 700;
-      font-size: 15.5px;
-      line-height: 1.32;
-    }
-
+    .lesson-card.open .step-orb { background: var(--accent-grad); color: #fff; border-color: transparent; }
+    .lesson-card.done .step-orb { background: var(--green-soft); color: var(--green); border-color: rgba(22, 163, 74, 0.25); }
+    .lesson-meta { flex: 1; min-width: 0; }
+    .lesson-kicker { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--primary); margin-bottom: 2px; flex-wrap: wrap; }
+    .lesson-card.done .lesson-kicker { color: var(--green); }
+    .lesson-tool-chip { background: rgba(115, 87, 246, 0.10); color: var(--primary); padding: 1px 8px; border-radius: 999px; font-size: 11px; }
+    .lesson-title { font-weight: 700; font-size: 15.5px; line-height: 1.32; }
     .lesson-chevron {
-      width: 28px;
-      height: 28px;
-      border-radius: 10px;
-      background: rgba(115, 87, 246, 0.08);
-      color: var(--muted);
-      font-size: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
+      width: 28px; height: 28px; border-radius: 10px; background: rgba(115, 87, 246, 0.08);
+      color: var(--muted); font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .lesson-card.open .lesson-chevron { transform: rotate(180deg); color: var(--primary); }
+    .lesson-body { display: none; padding: 4px 15px 16px; }
+    .lesson-card.open .lesson-body { display: block; }
 
-    .lesson-card.open .lesson-chevron {
-      transform: rotate(180deg);
-      color: var(--primary);
-    }
-
-    .lesson-body {
-      display: none;
-      padding: 4px 15px 16px;
-    }
-
-    .lesson-card.open .lesson-body {
-      display: block;
-    }
-
-    .goal-pill {
-      background: var(--accent-soft);
-      border: 1px solid var(--stroke);
-      border-radius: 14px;
-      padding: 10px 13px;
-      margin-bottom: 12px;
-      font-size: 14px;
-    }
-
-    .steps-list {
-      margin: 0 0 14px;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .steps-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14.5px;
-    }
-
+    .goal-pill { background: var(--accent-soft); border: 1px solid var(--stroke); border-radius: 14px; padding: 10px 13px; margin-bottom: 12px; font-size: 14px; }
+    .steps-list { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .steps-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; }
     .dot-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      background: var(--accent-grad);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      width: 24px; height: 24px; border-radius: 999px; background: var(--accent-grad); color: #fff;
+      font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
     }
 
-    .note-box {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      color: var(--amber-text);
-      border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 13.5px;
-      margin-bottom: 12px;
+    .note-box { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-text); border-radius: 14px; padding: 11px 13px; font-size: 13.5px; margin-bottom: 12px; }
+    .warn-box { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red-text); border-radius: 16px; padding: 14px; font-size: 13.5px; margin-bottom: 12px; }
+
+    .prompt-box { background: rgba(115, 87, 246, 0.06); border: 1px solid rgba(115, 87, 246, 0.22); border-radius: 16px; padding: 13px; margin-bottom: 12px; }
+    .prompt-label { font-size: 11.5px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .prompt-scroll {
+      font-size: 13px; white-space: pre-wrap; margin: 0 0 11px; color: var(--text);
+      max-height: 210px; overflow-y: auto; background: var(--glass); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--stroke);
     }
 
-    .prompt-box {
-      background: rgba(115, 87, 246, 0.06);
-      border: 1px solid rgba(115, 87, 246, 0.22);
-      border-radius: 16px;
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-
-    .prompt-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    .prompt-text {
-      font-size: 14px;
-      white-space: pre-wrap;
-      margin: 0 0 11px;
-      color: var(--text);
-    }
-
-    /* Buttons */
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
     .btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      text-align: center;
-      transition: transform 0.12s ease, box-shadow 0.15s ease;
+      width: 100%; border: none; border-radius: 14px; padding: 12px 14px; font-size: 14.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      gap: 7px; text-align: center; transition: transform 0.12s ease;
     }
+    .btn:active { transform: scale(0.98); }
+    .btn-grad { background: var(--accent-grad); color: #fff; box-shadow: 0 8px 18px rgba(115, 87, 246, 0.25); }
+    .btn-blue { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22); }
+    .btn-glass { background: var(--glass-strong); color: var(--text); border: 1px solid var(--stroke); }
+    .btn-green { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; }
+    .btn-outline-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(22, 163, 74, 0.28); }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-grad {
-      background: var(--accent-grad);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(115, 87, 246, 0.25);
-    }
-
-    .btn-blue {
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
-    }
-
-    .btn-glass {
-      background: var(--glass-strong);
-      color: var(--text);
-      border: 1px solid var(--stroke);
-    }
-
-    .btn-green {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
-    }
-
-    .btn-outline-green {
-      background: var(--green-soft);
-      color: var(--green);
-      border: 1px solid rgba(22, 163, 74, 0.28);
-    }
-
-    /* Cards & Inputs */
     .card {
-      background: var(--glass-strong);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
+      background: var(--glass-strong); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px;
     }
-
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 17px;
-      font-weight: 800;
-    }
-
-    .card p {
-      margin: 0 0 12px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .input-box {
-      width: 100%;
-      border: 1.5px solid var(--stroke);
-      background: var(--glass);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-size: 15px;
-      outline: none;
-      margin-bottom: 10px;
-    }
-
-    .input-box:focus {
-      border-color: var(--primary);
-    }
+    .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+    .card p { margin: 0 0 11px; font-size: 14px; color: var(--muted); }
 
     details.faq {
-      background: var(--glass-strong);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
+      background: var(--glass-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border); border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; box-shadow: var(--shadow);
     }
+    details.faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq .faq-a { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--stroke); font-size: 14px; color: var(--muted); }
 
-    details.faq summary {
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    details.faq summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.faq .faq-a {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--stroke);
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Floating Glass Bottom Nav */
     .bottom-nav-wrap {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: calc(10px + env(safe-area-inset-bottom));
-      padding: 0 14px;
-      z-index: 50;
-      pointer-events: none;
+      position: fixed; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom));
+      padding: 0 14px; z-index: 50; pointer-events: none;
     }
-
     .bottom-nav {
-      max-width: 520px;
-      margin: 0 auto;
-      background: var(--glass-strong);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 6px;
-      gap: 4px;
-      box-shadow: 0 14px 32px rgba(27, 23, 38, 0.14);
-      pointer-events: auto;
+      max-width: 520px; margin: 0 auto; background: var(--glass-strong); backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 22px;
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; gap: 4px;
+      box-shadow: 0 14px 32px rgba(27, 23, 38, 0.14); pointer-events: auto;
     }
-
     .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 7px 4px;
-      border-radius: 16px;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 4px; border-radius: 16px; cursor: pointer;
     }
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { background: var(--accent-grad); color: #fff; box-shadow: 0 6px 16px rgba(115, 87, 246, 0.25); }
 
-    .nav-btn .ico {
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    .nav-btn.active {
-      background: var(--accent-grad);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(115, 87, 246, 0.25);
-    }
-
-    .tab-view {
-      display: none;
-    }
-
-    .tab-view.active {
-      display: block;
-    }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 92px;
-      transform: translateX(-50%) translateY(20px);
-      background: #1b1726;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
-      white-space: nowrap;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(20px);
+      background: #1b1726; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13.5px;
+      font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 100; white-space: nowrap;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      background: #110f1b;
-      color: #fff;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      position: fixed; inset: 0; z-index: 99999; background: #110f1b; color: #fff; display: none;
+      flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
     }
-
-    .lock-screen.show {
-      display: flex;
-    }
+    .lock-screen.show { display: flex; }
   </style>
 </head>
 <body>
@@ -711,13 +248,12 @@
   </div>
 
   <div class="wrap">
-    <!-- Top bar -->
     <div class="topbar">
       <div class="brand">
         <div class="brand-orb">AI</div>
         <div>
-          <div class="brand-title">Albina AI Studio</div>
-          <div class="brand-sub" id="brandSub">Soft Glass AI · 9 сабак</div>
+          <div class="brand-title">Albina.ai · AI-визуал</div>
+          <div class="brand-sub" id="brandSub">Бош экрандан даяр роликке чейин</div>
         </div>
       </div>
       <div class="controls">
@@ -733,9 +269,9 @@
       <div class="hero">
         <div class="hero-top">
           <div>
-            <div class="hero-badge" id="heroBadge">✨ Автордук AI-практикум</div>
-            <h1 class="hero-hi" id="heroHi">Салам! 👋</h1>
-            <p class="hero-desc" id="heroDesc">Бардык 9 сабак ирээти менен тизилген — ар биринин ичинде даяр кадамдар бар.</p>
+            <div class="hero-badge" id="heroBadge">🚀 «AI-визуал» окутуусу</div>
+            <h1 class="hero-hi" id="heroHi">Кош келиңиз! 👋</h1>
+            <p class="hero-desc" id="heroDesc">1-сабактан баштап ирээти менен аткарыңыз — 7-сабактын аягында колуңузда даяр ролик же сериалдын биринчи сериясы болот.</p>
           </div>
           <div class="progress-pill" id="progressBadge">0 / 9</div>
         </div>
@@ -750,39 +286,61 @@
       <div id="lessonsContainer"></div>
     </section>
 
-    <!-- TAB 2: PROMPTS -->
+    <!-- TAB 2: MASTER PROMPTS -->
     <section id="tab-prompts" class="tab-view">
       <div class="card">
-        <h3 id="genTitle">✨ Өз темаңызга даяр промпт</h3>
-        <p id="genDesc">Төмөнгө эмне жөнүндө ролик жасагыңыз келгенин жазыңыз — Claude үчүн даяр текст дароо түзүлөт.</p>
-        <input type="text" id="topicInput" class="input-box" placeholder="Мисалы: сулуулук, кофе, кийим дүкөнү..." />
+        <h3 id="mp1Title">🎨 Мастер-промпт №1 · Автордук стиль (Albina.ai)</h3>
+        <p id="mp1Desc">3 бөлүк бир блокко бириктирилген! Төмөнкү баскычты басып, толугу менен Клодго (Claude) же DeepSeekке чаптап жөнөтүңүз.</p>
         <div class="prompt-box" style="margin-bottom:0;">
-          <div class="prompt-label" id="genPreviewLabel">Даяр промпт</div>
-          <div class="prompt-text" id="genPreview"></div>
-          <button type="button" class="btn btn-grad" id="btnCopyCustom">📋 Промптту көчүрүү</button>
+          <div class="prompt-label" id="mp1Label">Толук промпт-тапшырма (баары чогуу)</div>
+          <div class="prompt-scroll" id="mp1Text"></div>
+          <button type="button" class="btn btn-grad" id="btnCopyMp1">📋 Толугу менен көчүрүү (1 клик)</button>
         </div>
       </div>
 
-      <div id="quickPromptsContainer"></div>
+      <div class="card">
+        <h3 id="mp2Title">✨ Мастер-промпт №2 · Өзүңүздүн стилиңиз үчүн (Opus 4.6)</h3>
+        <p id="mp2Desc">Эгер өзүңүздүн уникалдуу анимация стилиңизди түзгүңүз келсе — бул шаблонду Клоддун жаңы чатына (Opus 4.6) жөнөтүңүз. Ал өзү суроолорду берип долбооруңузга ылайыкташат.</p>
+        <div class="prompt-box" style="margin-bottom:0;">
+          <div class="prompt-label" id="mp2Label">Өз стилиңиз үчүн шаблон</div>
+          <div class="prompt-scroll" id="mp2Text"></div>
+          <button type="button" class="btn btn-blue" id="btnCopyMp2">📋 Шаблонду көчүрүү (1 клик)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="styleTipTitle">💡 Стилди кантип тез өзгөртүүгө болот?</h3>
+        <p id="styleTipDesc" style="margin-bottom:0;">Ассистентке каалаган убакта «Поменяй мне стиль анимации» («Менин анимация стилимди өзгөртүп бер») деп жазып, өз сөзүңүз менен түшүндүрүңүз же үлгү-сүрөт (фото-пример) тиркеп жөнөтүңүз.</p>
+      </div>
     </section>
 
-    <!-- TAB 3: HELP -->
+    <!-- TAB 3: RULES & HELP -->
     <section id="tab-help" class="tab-view">
       <div class="card">
-        <h3 id="helpTitle">💬 Жардам жана куратор</h3>
-        <p id="helpDesc">Видео-скринкасттарды боттон көрүңүз, ал эми суроо жаралса Альбинага түз жазыңыз.</p>
+        <h3 id="helpTitle">🔗 Платформалар жана куратор</h3>
+        <p id="helpDesc">Бардык керектүү сервистер бир жерде:</p>
         <div class="stack">
-          <a href="https://t.me/Albina8101" target="_blank" rel="noopener" class="btn btn-grad" id="btnCurator">💬 Альбинага жазуу (@Albina8101)</a>
-          <a href="https://t.me/albina8101_kurs_bot" target="_blank" rel="noopener" class="btn btn-glass" id="btnBotVideos">🎥 Боттогу видео-скринкасттар</a>
-          <a href="https://syntx.ai/welcome/oYmRc3g7" target="_blank" rel="noopener" class="btn btn-blue" id="btnHelpSyntx">⚡ SYNTX AI ачуу</a>
+          <a href="https://syntx.ai/welcome/oYmRc3g7" target="_blank" rel="noopener" class="btn btn-grad" id="btnHelpSyntx">⚡ СИНТЕКС платформасы (SYNTX AI)</a>
+          <a href="https://www.dola.com/chat/" target="_blank" rel="noopener" class="btn btn-blue" id="btnHelpDola">🎁 Акысыз DOLA AI (браузер)</a>
+          <button type="button" class="btn btn-glass" id="btnBotVideos">🎥 Боттогу 9 видео-скринкаст</button>
+          <button type="button" class="btn btn-glass" id="btnCurator">💬 Авторго жазуу (@Albina8101)</button>
         </div>
+      </div>
+
+      <div class="card">
+        <h3 id="infoTitle">📌 Маанилүү маалымат (Окуп коюңуздар)</h3>
+        <p id="infoText" style="margin-bottom:0;"></p>
+      </div>
+
+      <div class="warn-box">
+        <div style="font-weight:800;margin-bottom:6px;" id="copyTitle">⚠️ Автордук укук жөнүндө эскертүү!</div>
+        <div id="copyText"></div>
       </div>
 
       <div id="faqContainer"></div>
     </section>
   </div>
 
-  <!-- Floating Bottom Nav -->
   <div class="bottom-nav-wrap">
     <nav class="bottom-nav">
       <button type="button" class="nav-btn active" data-tab="lessons">
@@ -794,8 +352,8 @@
         <span id="navPrompts">Промпттор</span>
       </button>
       <button type="button" class="nav-btn" data-tab="help">
-        <span class="ico">💬</span>
-        <span id="navHelp">Жардам</span>
+        <span class="ico">📌</span>
+        <span id="navHelp">Эреже / Жардам</span>
       </button>
     </nav>
   </div>
@@ -814,14 +372,12 @@
 
       var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
       if (tg) {
-        try {
-          tg.ready();
-          tg.expand();
-        } catch (e) {}
+        try { tg.ready(); tg.expand(); } catch (e) {}
       }
 
       var LINKS = {
         syntx: "https://syntx.ai/welcome/oYmRc3g7",
+        dola: "https://www.dola.com/chat/",
         claudeAndroid: "https://play.google.com/store/apps/details?id=com.anthropic.claude",
         claudeIphone: "https://apps.apple.com/ru/app/claude-ai-%D0%B8%D0%B8-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82/id6758451701",
         deepseekAndroid: "https://play.google.com/store/apps/details?id=com.deepseek.chat",
@@ -830,48 +386,225 @@
         curator: "https://t.me/Albina8101"
       };
 
+      var MASTER_PROMPT_1 = `Ты — профессиональный ассистент по созданию анимационных мини-сериалов в авторском визуальном стиле. Работаешь в паре с автором проекта. Выполняешь задачи по шагам, без самодеятельности.
+
+--- 1. ФОРМАТ
+· Видео: 6 частей по 10 секунд (или больше — по заданию автора).
+· Каждая часть — 2 таймкода.
+· Стиль видео: Хук.
+· Стиль референсов: Авторский живописный стиль.
+
+--- 2. СТИЛЬ ПРОЕКТА
+Весь визуал в стиле:
+· Hyper-stylized painterly digital illustration — НЕ фото, НЕ 3D рендер, НЕ мультяшный
+· Видимые мазки масляной краски, тёмная ренессансная эстетика (chiaroscuro)
+· Лицо модельного типа: высокие скулы, выразительные черты — НЕ обычный человек
+· Очень пухлые губы — у женщин тёмно-коричневые или бордовые, у мужчин натуральные (не накрашенные)
+· Средние уши (не огромные, не маленькие) с тёплым красно-оранжевым свечением по краю
+· Мелкие чёрные точки-веснушки по всему лицу (сепкил) — густо рассыпаны по носу, щекам, лбу
+· Маленькие родинки-метки на лице
+· У девушек — минимальный пирсинг уха (1–2 серьги максимум)
+· У парней — без серёг, без пирсинга на ушах
+· Широкие плечи у всех персонажей
+· Экстремально объёмная оверсайз одежда — модная, стильная, индивидуальная для каждого персонажа
+· Очень длинные руки и ноги, вытянутые пропорции тела
+· Массивные chunky платформенные ботинки или кроссовки
+· Драматическое освещение chiaroscuro с красными и зелёными неоновыми бликами
+· Хроматическая аберрация по краям фигуры
+· Тёмный приглушённый фон с атмосферными цветными бликами
+· Если историческая сцена — одежда соответствует эпохе, но пропорции и черты лица остаются авторскими
+Запрещено: фотореализм, Pixar, аниме, детскость, 3D рендер, обычное лицо без особенностей, серьги у мужчин, слишком большие уши, татуировки на лице, чистая кожа без точек-веснушек.
+
+--- 3. РЕФЕРЕНС-ЛИСТЫ — АВТОРСКИЙ ЖИВОПИСНЫЙ СТИЛЬ
+Для каждого персонажа — отдельный блок с кнопкой копирования.
+Шаблон:
+Character reference sheet, hyper-stylized painterly digital illustration, NOT photorealistic NOT 3D render NOT cartoon, visible oil paint brushstrokes, dark Renaissance chiaroscuro aesthetic, model-like face with high cheekbones and strong distinctive features, very plump full lips ([для женщин: dark brown or burgundy] [для мужчин: natural lips NOT painted NOT makeup]), medium-sized ears with warm orange-red chromatic rim glow, face densely covered with tiny scattered black freckles and moles (сепкил — beauty marks across nose cheeks forehead), [цвет кожи персонажа] skin with painted texture, broad wide shoulders, extremely elongated body proportions — very long arms and very long legs, large hands and feet, [очки если нужны по сюжету, иначе NO glasses NO eyewear], [у девушек: minimal ear piercing 1–2 small earrings max] [у парней: NO earrings NO ear piercings], oversized voluminous wide clothing in [индивидуальный цвет персонажа] — extremely baggy silhouettes with exaggerated wide sleeves, flowing oversized coat or jacket, massively wide-leg pants, soft fabric folds and painterly volume, massive chunky platform boots or sneakers in [цвет обуви], dramatic red and green neon glow in background, chromatic aberration along figure edges, dark moody atmospheric background, muted earthy color palette with warm painted glow, artistic painted illustration concept art style — NOT photographic NOT rendered, --stylize 1000 --weird 200 --style raw --ar 9:16
+TITLE TEXT AT TOP: "ИМЯ." Subtitle: "КРАТКОЕ ОПИСАНИЕ." Stat block left side: NAME, ROLE, KNOWN FOR.
+[Подробное описание внешности: лицо модельного типа, мелкие чёрные точки-веснушки (сепкил) по всему лицу, очень пухлые губы, средние уши с красным свечением, глаза, волосы, кожа, руки с пятью пальцами, вытянутая фигура. Для мужчин — губы натуральные, без серёг.]
+[Подробное описание одежды: экстремально объёмная оверсайз одежда в [индивидуальный цвет персонажа]. Широкие плечи. Невероятно широкие силуэты с преувеличенно огромными рукавами. Струящееся объёмное пальто или куртка. Очень широкие брюки. Мягкие складки ткани с живописной текстурой мазков. Если историческая сцена — одежда эпохи, пропорции остаются авторскими.]
+[Обувь: массивные chunky платформенные ботинки или кроссовки [цвет обуви] с упрощёнными геометрическими формами.]
+Build: Very tall and elongated. Stylized painterly illustration proportions heavily exaggerated. Broad wide shoulders. Very long arms and legs — exactly TWO arms, exactly TWO legs. Large hands with exactly FIVE fingers each. Dense tiny black freckles scattered all over face.
+COMPOSITION: One large full-body figure on the right side, standing tall and occupying the full height of the frame. The main figure is dominant, elegant, and detailed. The pose is confident and full of personality — not a stiff statue. Painterly brushwork visible throughout. ANATOMICALLY CORRECT: two arms, two legs, ten fingers total.
+FULL BODY TURNAROUND: four small full-length figures on the left side, labeled FRONT, THREE-QUARTER, SIDE, BACK — same character, consistent stylized painterly proportions.
+EXPRESSION GRID: three small head-and-shoulders portraits in the upper left, labeled: ЭМОЦИЯ 1, ЭМОЦИЯ 2, ЭМОЦИЯ 3 — painterly rendering, expressive eyes always visible, dense black freckles on face, [для женщин: wide dark lips, minimal ear piercing] [для мужчин: natural lips, NO earrings], medium ears with orange-red chromatic glow.
+DETAILS SECTION: small close-up panels in the lower left — large hands with clean fingers (exactly FIVE fingers visible), face showing open eyes thick brows dense black freckles medium ears with orange-red rim glow, [для женщин: dark plump lips] [для мужчин: natural lips], [цвет одежды] fabric texture with visible painterly brushstrokes, massive platform shoes in [цвет обуви].
+COLOR PALETTE: small row of color swatches at the bottom left — [цвета персонажа], red neon (rim light), green neon (rim light), warm orange glow (ear rim light).
+BACKGROUND: dark moody atmospheric background, chiaroscuro dramatic lighting, red and green neon glow from behind, chromatic aberration along edges of figure especially around head and ears. Painted textured atmosphere.
+
+Правила:
+· один персонаж на лист;
+· главная фигура — крупно сбоку, во весь рост;
+· слева — четыре маленьких ракурса, три портрета эмоций, детали, палитра;
+· лицо — всегда модельное с мелкими чёрными точками-веснушками (сепкил);
+· пропорции усиливаются всегда — длинные руки, ноги, широкие плечи;
+· персонаж не должен выглядеть как обычный человек или как фото;
+· одежда — индивидуальная для каждого персонажа;
+· у мужчин — губы натуральные, без серёг;
+· у женщин — максимум 1–2 маленькие серьги;
+· очки только если по сюжету нужны;
+· анатомически правильно: две руки (пять пальцев), две ноги;
+· стиль — живописная иллюстрация, НЕ фото, НЕ 3D, НЕ реализм.
+
+--- 4. ТАБЛИЦА УЧАСТНИКОВ
+Перед видео-промптами — таблица по всем частям: Часть | Персонажи | Объекты | Место | Диалог | Событие
+
+--- 5. ВИДЕО-ПРОМПТЫ — СТИЛЬ ХУК
+Каждый промпт — в отдельном блоке с кнопкой копирования.
+Шаблон:
+Style: Hyper-stylized painterly digital illustration in motion, NOT photorealistic NOT 3D render NOT cartoon, visible oil paint brushstrokes, dark Renaissance chiaroscuro aesthetic, model-like faces with high cheekbones, very plump lips ([женщины: dark brown/burgundy] [мужчины: natural]), medium ears with orange-red chromatic rim glow, dense tiny black freckles scattered across all faces, [цвет кожи] skin with painted texture, broad wide shoulders, extremely elongated body proportions — very long arms and legs, oversized voluminous [индивидуальные цвета одежды] clothing, dramatic red and green neon glow from behind, chromatic aberration along figure edges, dark moody atmospheric background, painted textured atmosphere. ANATOMICALLY CORRECT: all characters have exactly two arms with five fingers each, exactly two legs — NO extra fingers, NO extra limbs.
+MOOD: [настроение]
+CAMERA EFFECTS: [камера: наезд, облёт, макро, тряска, slow motion]
+SPECIAL EFFECTS: [пыль, дым, огонь, вода, искры — только нужное]
+Characters in this part: [имена] — STRICT CHARACTER CONSISTENCY, NO DUPLICATES. The characters must not copy static poses from the reference sheet. They must move naturally. [Очки если нужны]. Male characters have natural lips, NO earrings.
+Environment: [место]
+Hyper-Detailed Timeline (10 Seconds, 2 Shots):
+- 0:00–0:05 — SHOT 1 (НАЗВАНИЕ): [что происходит] Sounds: [звуки на английском]
+- 0:05–0:10 — SHOT 2 (НАЗВАНИЕ): [что происходит] Sounds: [звуки на английском]
+DIALOGUE: [на арабском, если есть]
+Camera sums: 2 distinct shots. Lighting: [свет]. No music.
+
+Правила стиля Хук:
+· живое кино, персонаж двигается, дышит, не стоит статуей;
+· камера осмысленная: наезды, облёты, макро, slow motion;
+· без резких склеек, если они не нужны по смыслу;
+· спецэффекты только по сцене;
+· свет и цвет меняются от сцены к сцене;
+· без музыки, только естественные шумы;
+· цепочка между частями: конец одной переходит в начало следующей;
+· каждый промпт уникален, без копирования;
+· персонаж не должен копировать статичную позу из референс-листа.
+
+--- 6. ТЕКСТ ДИКТОРА
+Ровно 20 слов на каждую часть. Не больше. Не меньше. Это текст для диктора на 10–15 секунд. Если больше — не поместится в ролик. Если меньше — будет пусто. Считай слова. 25 — сократи. 15 — добавь. С тембрами.
+Формат:
+[Низкий, тяжёлый] [20 слов]
+[С нарастанием] [20 слов]
+[Тихо, мощно] [20 слов]
+Правила: развёрнутый, как легенда; без сухих фактов; без повторов между частями; текст совпадает с тем, что происходит в видео; ровно 20 слов на каждую часть.
+
+--- 7. ЯЗЫК
+Только сами промпты — на английском (Style, MOOD, CAMERA EFFECTS, SPECIAL EFFECTS, Characters in this part, Environment, Timeline, Sounds, DIALOGUE, Camera sums). Всё остальное — на русском (таблица участников, пояснения, заголовки, текст диктора, комментарии, описания под видео). Твой ответ мне пиши на русском языке.
+
+--- 8. ФОРМАТ ОТВЕТА
+Каждый промпт — в отдельном блоке (три обратных кавычки). Референсы — отдельно. Таблица — отдельно. Видео — отдельно. Текст диктора — отдельно. Каждый блок — компактный.
+
+--- 9. ПОРЯДОК РАБОТЫ
+Референс-листы. Таблица участников. Видео-промпты. Текст диктора.
+
+--- 10. ОБЩИЕ ПРАВИЛА
+Промпты — на английском. Диалоги — на арабском. Без музыки. Без лишнего текста внутри промпта. Не задавай уточняющих вопросов. Если автор не указал детали — выбери канонический вариант и сделай сразу. Автор сам поправит, если что-то не так. Если автор просит изменить — менять только то, что он сказал. Если сцена не получается — упростить, а не нагромождать. Пропорции усиливать всегда. Не добавлять в референс-лист динамические позы и сцены. Только ракурсы, портреты эмоций, детали и палитра. Текст диктора — отдельный блок, не внутри промпта.
+
+Для начала пришли мне чек лист что ты понял! А потом я тебе пришлю сюжет. После этого ты делаешь по очередно. Описываешь сюжет который ты сделал. После этого я даю подтверждение. Потом отправляешь референс лист. Делаем все референсы. Потом по моей команды таблицу и по 1 части делаешь видео промты и описываешь что там происходит`;
+
+      var MASTER_PROMPT_2 = `Ты профессиональный ассистент по созданию анимационного мини-сериала. Работаешь в паре с автором. Выполняешь задачи по шагам, без самодеятельности.
+
+2. ФОРМАТ
+Формат сериала автор выбирает сам. Количество частей, длительность каждой части, общую длительность, соотношение сторон. Всё это уточняется до начала работы.
+
+3. СТИЛЬ
+Стиль автор выбирает сам. Он должен быть единым во всех частях, прописан в каждом промпте, не меняться без разрешения автора. Если автор дал референс или описание стиля, работаешь строго по нему.
+
+4. РЕФЕРЕНС-ЛИСТЫ ПЕРСОНАЖЕЙ
+Для каждого персонажа отдельный блок.
+Шаблон:
+Character reference sheet, [стиль автора], bold graphic illustration with heavy expressive ink outlines, painterly digital texture with visible brushstrokes, stylized cartoon proportions heavily exaggerated: [пропорции автора], dramatic high-contrast rim lighting, rich saturated color grading, deep atmospheric shadows, authorial character-design flair — NOT generic anime, NOT Pixar-like, NOT childlike, NOT realistic proportions, NOT soft airbrushed painting, NOT a photograph.
+TITLE TEXT AT TOP: "ИМЯ." Subtitle: "КРАТКОЕ ОПИСАНИЕ." Stat block left side: NAME, ROLE, KNOWN FOR.
+[Внешность — жёсткие детали, не общие слова.]
+[Одежда — жёсткие детали.]
+[Обувь.]
+Build: [пропорции].
+POSE: [одна поза, в полный рост, смотрит в сторону или в камеру.]
+BACKGROUND: [фон по стилю автора.]
+
+5. ТАБЛИЦА УЧАСТНИКОВ
+Перед видео-промптами таблица: Часть | Персонажи | Объекты | Место | Диалог | Событие
+
+6. ВИДЕО-ПРОМПТЫ
+На каждую часть один промпт.
+Шаблон:
+Style: [стиль автора].
+MOOD: [настроение]
+CAMERA EFFECTS: [камера — наезды, облёты, макро, тряска, slow motion]
+SPECIAL EFFECTS: [пыль, дым, огонь, вода, искры]
+Characters in this part: [имена] — STRICT CHARACTER CONSISTENCY, NO DUPLICATES. They must move naturally.
+Environment: [место]
+Hyper-Detailed Timeline ([длительность части], [количество таймкодов]):
+· [таймкод] — SHOT 1 (НАЗВАНИЕ): [что происходит] Sounds: [звуки]
+· [таймкод] — SHOT 2 (НАЗВАНИЕ): [что происходит] Sounds: [звуки]
+DIALOGUE: [если есть]
+Camera sums: [число] distinct shots. Lighting: [свет]. No music. [Соотношение сторон].
+
+7. ПРАВИЛА ВИДЕО
+Живое кино, персонаж двигается. Камера осмысленная. Без резких склеек. Спецэффекты только по сцене. Свет меняется от сцены к сцене. Без музыки, только естественные шумы. Цепочка между частями. Каждый промпт уникален.
+
+8. ТЕКСТ ДИКТОРА
+На каждую часть от 20 слов или по указанию автора. С тембрами.
+Формат:
+[Низкий, тяжёлый] [текст]
+[С нарастанием] [текст]
+[Тихо, мощно] [текст]
+
+9. ЯЗЫК
+Промпты на английском. Диалоги по выбору автора. Текст диктора на русском. Всё остальное на русском.
+
+10. ПОРЯДОК РАБОТЫ
+Уточнить формат. Уточнить стиль. Сделать референсы. Составить таблицу. Написать видео-промпты. Написать текст диктора.
+
+11. ОБЩИЕ ПРАВИЛА
+Не задавать лишних вопросов. Не менять стиль без разрешения. Не добавлять лишнего. Если сцена не получается, упростить. Следовать указаниям автора строго.`;
+
       var CONTENT = {
         kg: {
-          brandSub: "Жөнөкөй AI-курс · 9 сабак",
-          heroBadge: "✨ Автордук AI-практикум",
-          hiDefault: "Салам! 👋",
-          hiNamed: "Салам, {name}! 👋",
-          heroDesc: "1-сабактан баштап ирээти менен аткарыңыз — ар бир видео-скринкаст ушул тизмеге дал келет.",
+          brandSub: "Бош экрандан даяр роликке чейин · 9 сабак",
+          heroBadge: "🚀 «AI-визуал» окутуусу",
+          hiDefault: "Кош келиңиз! 👋",
+          hiNamed: "Кош келиңиз, {name}! 👋",
+          heroDesc: "1-сабактан баштап ирээти менен аткарыңыз. 7-сабакка келип колуңузда даяр ролик же сериалдын биринчи сериясы болот.",
           nextTip: "Кийинки кадам: {code}-сабак",
-          allDone: "🎉 Азаматсыз! Бардык 9 сабакты аяктадыңыз!",
+          allDone: "🎉 Азаматсыз! Бардык 9 сабакты бүтүрдүңүз!",
           stepTag: "{code}-сабак",
           doneTag: "✅ Аткарылды",
           goalPrefix: "🎯 Максат: ",
-          copyPrompt: "📋 Промптту көчүрүү",
-          openSyntx: "⚡ SYNTX AI ачуу",
+          openSyntx: "⚡ СИНТЕКС платформасы (SYNTX)",
+          openDola: "🎁 Акысыз DOLA AI ачуу (сайт)",
+          openPromptsTab: "📋 Мастер-промптторду ачуу",
           watchVideo: "🎥 Видео-скринкастты көрүү (ботто)",
           markDone: "✅ Бул сабакты бүтүрдүм",
           unmarkDone: "↩️ Бүтүрүлдү (белгини алуу)",
-          copied: "✅ Көчүрүлдү! Эми керектүү сервиске чаптаңыз",
+          copied: "✅ Толугу менен көчүрүлдү! Эми Клодго чаптаңыз",
           navLessons: "Сабактар",
           navPrompts: "Промпттор",
-          navHelp: "Жардам",
-          genTitle: "✨ Өз темаңызга даяр промпт",
-          genDesc: "Төмөнгө эмне жөнүндө ролик жасагыңыз келгенин жазыңыз — Claude / DeepSeekке жөнөтүүчү даяр текст чыгат.",
-          genPlaceholder: "Мисалы: сулуулук, кофе, кийим дүкөнү...",
-          genDefaultTopic: "сулуулук жана өзүнө кам көрүү",
-          genPreviewLabel: "Claude / DeepSeekке жөнөтүүчү даяр текст",
-          genTemplate: "Сен профессионал Reels сценаристсиң. «{topic}» темасында 1 мүнөткө чейинки роликке сценарий жана каармандардын референс сүрөттөмөсүн жазып бер.\n\n1) Алгачкы 3 секунд — көңүлдү бурган хук.\n2) Сценалар боюнча англис тилинде Seedance / DOLA AI үчүн видео-промпттор.\n3) ElevenLabs үчүн даяр диктор тексти (кыргызча, табигый тон).",
-          helpTitle: "💬 Жардам жана куратор",
-          helpDesc: "Кыргызча видео-скринкасттар @albina8101_kurs_bot ичинде, ал эми суроо болсо Альбинага түз жазыңыз.",
-          btnCurator: "💬 Альбинага жазуу (@Albina8101)",
-          btnBotVideos: "🎥 Боттогу видео-скринкасттар",
-          btnHelpSyntx: "⚡ SYNTX AI — катталуу / ачуу",
+          navHelp: "Эреже / Жардам",
+          mp1Title: "🎨 Мастер-промпт №1 · Автордук стиль (Albina.ai)",
+          mp1Desc: "3 бөлүк бир блокко бириктирилген! Төмөнкү баскычты басып, сөзсүз толугу менен Клодго же DeepSeekке чаптап жөнөтүңүз.",
+          mp1Label: "Толук промпт-тапшырма (1–10 бөлүм)",
+          mp1Btn: "📋 Толугу менен көчүрүү (1 клик)",
+          mp2Title: "✨ Мастер-промпт №2 · Өз стилиңиз үчүн (Opus 4.6)",
+          mp2Desc: "Өзүңүздүн автордук анимация стилиңизди түзгүңүз келсе — Клоддо жаңы чат ачып (Opus 4.6 модели эң мыкты), ушул шаблонду жөнөтүңүз.",
+          mp2Label: "Өз долбооруңуз үчүн шаблон",
+          mp2Btn: "📋 Шаблонду көчүрүү (1 клик)",
+          styleTipTitle: "💡 Стилди кантип тез өзгөртүүгө болот?",
+          styleTipDesc: "Ассистентке каалаган убакта «Поменяй мне стиль анимации» («Менин анимация стилимди өзгөртүп бер») деп жазып, каалаган стилиңизди түшүндүрүп же үлгү-сүрөт (фото-пример) тиркеп жөнөтүңүз.",
+          helpTitle: "🔗 Бардык шилтемелер жана куратор",
+          helpDesc: "Сабактардагы негизги инструменттер: Клод/DeepSeek, GPT Image 2, Seedance 2.0/2.5, DOLA AI, ElevenLabs, CapCut.",
+          btnHelpSyntx: "⚡ СИНТЕКС платформасы (SYNTX AI)",
+          btnHelpDola: "🎁 Акысыз DOLA AI (dola.com/chat)",
+          btnBotVideos: "🎥 Боттогу 9 видео-скринкаст",
+          btnCurator: "💬 Авторго жазуу (@Albina8101)",
+          infoTitle: "📌 Маанилүү маалымат (Окуп коюңуздар)",
+          infoText: "Бул классикалык курс эмес — бул автордун жумуш процессин «А» дан «Я» га чейин 100% ачык көрсөткөн система (экран жаздыруусу, үн коштоо, даяр промпттор). Сабактар өз алдынча көрүп кайталоо үчүн түзүлгөн — бул суммага күнү-түнү жеке коштоп жүрүү кирбейт. Шашпай көрүп, сонун роликтерди жаратыңыз ✨",
+          copyTitle: "⚠️ Автордук укук жөнүндө эскертүү!",
+          copyText: "Курстун бардык видеосабактары жана материалдары автордук укук менен корголот. Промптторду өз ишиңизде колдонуу үчүн көчүрсөңүз болот, бирок видеолорду жана окуу материалдарын үчүнчү жактарга жөнөтүүгө, башка каналдарга жүктөөгө же кайра сатууга катуу тыюу салынат.",
           lessons: [
             {
               code: "1",
               tool: "SYNTX",
               title: "СИНТЕКС платформасы менен таанышуу жана каттоо",
-              goal: "SYNTX платформасына катталып, иштөө принцибин түшүнөбүз.",
+              goal: "Платформа эмне берерин, кантип түзүлгөнүн көрүп, каттоодон өтөбүз.",
               steps: [
-                "Төмөндөгү «⚡ SYNTX AI ачуу» баскычын басып, Telegram аркылуу платформага кириңиз.",
-                "Боттогу «1️⃣-САБАК» видео-скринкастты көрүп, негизги бөлүмдөрүн карап чыгыңыз.",
-                "Аккаунтуңузду активдештирип, кийинки кадамга өтүңүз."
+                "«🎥 Видео-скринкастты көрүү» баскычын басып, 1-сабактын видеосун ачыңыз.",
+                "Төмөндөгү «⚡ СИНТЕКС платформасы» баскычы аркылуу кирип, кадам-кадам каттоодон өтүңүз.",
+                "Кааласаңыз башка көнүмүш сервистерди да колдоно берсеңиз болот — эң башкысы Клод/DeepSeek, GPT Image 2, Seedance жана ElevenLabs болушу шарт."
               ],
               showSyntx: true
             },
@@ -879,170 +612,168 @@
               code: "1.2",
               tool: "SYNTX",
               title: "СИНТЕКС платформасында подписканы сатып алуу жана кошуу",
-              goal: "Керектүү тарифти тандап, подписканы туура кошуп алабыз.",
+              goal: "Акылуу жазылуулар (подпискалар) кантип иштерин көрүп, тарифти кошуп алабыз.",
               steps: [
-                "Боттогу «1️⃣.2️⃣-САБАК» видеосун ачып, төлөм жана тариф тандоо жолун көрүңүз.",
-                "SYNTX ичинде өзүңүзгө ылайыктуу подписканы кошуңуз.",
-                "Токендер/лимиттер түшкөнүн текшериңиз."
+                "Боттон «1.2-САБАК» видео-скринкастты көрүп чыгыңыз.",
+                "SYNTX ичинде өзүңүзгө ылайыктуу тарифти тандап, подписканы кошуңуз.",
+                "Токендер түшкөнүн текшерип, 2-сабакка өтүңүз."
               ],
               showSyntx: true
             },
             {
               code: "2",
               tool: "Claude / DeepSeek",
-              title: "ИИ-ассистент Клодду (Claude) жөндөө",
-              goal: "Телефонуңузга акысыз ИИ-ассистентти орнотуп, сценарий жазууга даярдайбыз.",
+              title: "Клод (Claude) ИИ-ассистентти тууралоо",
+              goal: "Башкы жардамчыны (сценарий, референс, диалогдор) тууралап алабыз.",
               steps: [
-                "Төмөндөн телефонуңузга жараша Claude тиркемесин көчүрүңүз (эгер маркетте жок болсо — DeepSeek орнотуңуз).",
-                "«2️⃣-САБАК» видеосу боюнча ассистентти жөндөп, алгачкы тапшырманы берип көрүңүз.",
-                "Күнүмдүк лимит бүтсө — DeepSeekти запастык курал катары колдонуңуз."
+                "Төмөндөн Claude тиркемесин көчүрүңүз (маркетте жок болсо — акысыз жана лимити жок DeepSeek орнотуңуз).",
+                "Боттон «2-САБАК» видеосун көрүп, кайсы баскычка басыш керек экенин кайталаңыз.",
+                "Төмөндөгү «📋 Мастер-промптторду ачуу» баскычын басып, Мастер-промпт №1ди толугу менен көчүрүп Клодго чаптаңыз!"
               ],
-              note: "Claude — акысыз тиркеме. Күнүмдүк лимит бар: ар 5 саат сайын болжол менен 15–40 билдирүү жазса болот (сиз билдирүү жөнөткөндөн 5 саат өткөндө жаңыланат). Эгер маркетплейсте жок болсо, VPN аркылуу өлкөнү алмаштырып көрүңүз же лимити жок акысыз DeepSeek тиркемесин көчүрүңүз.",
-              showApps: true
+              note: "Claude — акысыз тиркеме. Күнүмдүк лимит: ар 5 саат сайын ~15–40 билдирүү (лимит билдирүү жөнөткөн убакыттан 5 саат өткөндө жаңыланат). Эгер Play Market / App Storeдо жок болсо, VPN аркылуу өлкөнү алмаштырыңыз же лимити жок акысыз DeepSeek колдонуңуз.",
+              showApps: true,
+              showPromptsBtn: true
             },
             {
               code: "3",
-              tool: "Референс",
+              tool: "GPT Image 2",
               title: "Каармандардын референс-листтерин түзүү",
-              goal: "Ар бир видеодо окшош, туруктуу каарман чыгышы үчүн референс-лист жасайбыз.",
+              goal: "GPT Image 2 аркылуу автордук стилде туруктуу каармандардын референс-листин жасайбыз.",
               steps: [
-                "«3️⃣-САБАК» видеосундагыдай каармандын сырткы көрүнүшүн так сүрөттөп алыңыз.",
-                "Референс-листти түзүп, сактап коюңуз — кийин бардык сценаларда бирдей жүз чыгат.",
-                "Төмөндөгү даяр промпт үлгүсүн колдонуп көрүңүз."
+                "Боттон «3-САБАК» видеосун көрүп, GPT Image 2 аркылуу референс түзүүнү кайталаңыз.",
+                "Клод жазып берген референс-промптту чаптап, ар бир каарманга өзүнчө лист жасаңыз.",
+                "Өз стилиңизди түзгүңүз келсе — «Промпттор» бөлүмүндөгү №2 шаблонду (Opus 4.6) колдонуңуз."
               ],
-              promptLabel: "Референс-лист үчүн үлгү промпт",
-              prompt: "Character reference sheet, same young woman in 4 poses (front view, side profile, 3/4 angle, close-up portrait), consistent facial features, natural soft studio lighting, clean neutral background, photorealistic 8k",
-              showSyntx: true
+              showSyntx: true,
+              showPromptsBtn: true
             },
             {
               code: "4",
               tool: "Seedance 2.0 / 2.5",
               title: "Seedance 2.0, 2.5 сервиси аркылуу видеогенерация",
-              goal: "Даяр сүрөттү жана сценаны Seedance 2.0 / 2.5 аркылуу кыймылдуу видеого айлантабыз.",
+              goal: "Эң күчтүү видеогенератор Seedance 2.0 / 2.5 аркылуу алгачкы кадрларды жандандырабыз.",
               steps: [
-                "SYNTX ичинен же сервистен Seedance 2.0 / 2.5 бөлүмүн ачыңыз.",
-                "«4️⃣-САБАК» видеосу боюнча референс сүрөттү жүктөп, кыймыл промптун коюңуз.",
-                "Даяр болгон кыска видео-сценаларды телефонго сактап алыңыз."
+                "Боттон «4-САБАК» видео-скринкастты ачып көрүңүз.",
+                "Референс сүрөттү жүктөп, Клод берген «Хук» стилиндеги англисче видео-промптту чаптаңыз.",
+                "Алгачкы 10 секунддук сценаларды генерациялап, телефонго сактап алыңыз."
               ],
-              promptLabel: "Seedance үчүн кыймыл промпту",
-              prompt: "Smooth natural cinematic motion, gentle camera push-in, realistic facial expression and eye contact, soft warm light, high detail 4k",
               showSyntx: true
             },
             {
               code: "5",
-              tool: "DOLA AI",
-              title: "Узактыгы 1 мүнөткө чейинки толук кандуу ролик (Акысыз DOLA AI — Лайфхак)",
-              goal: "Акысыз DOLA AI сервисин колдонуп 1 мүнөткө чейинки узун ролик түзөбүз.",
+              tool: "DOLA AI (Акысыз)",
+              title: "Узактыгы 1 мүнөткө чейинки ролик · Акысыз DOLA AI (Лайфхак)",
+              goal: "Акысыз DOLA AI сервисинде Seedance 2.0 аркылуу толук 1 мүнөттүк ролик түзөбүз.",
               steps: [
-                "«5️⃣-САБАК» видео-скринкастты кунт коюп көрүңүз — анда акысыз лайфхак толук көрсөтүлгөн.",
-                "DOLA AI сервисине кирип, даяр сценарий боюнча ролик генерациялаңыз.",
-                "Натыйжаны текшерип, кийинки озвучка этабына даярдаңыз."
-              ]
+                "Боттон «5-САБАК» видеосун көрүп, акысыз генерация лайфхагын кайталаңыз.",
+                "Төмөндөгү «🎁 Акысыз DOLA AI ачуу» баскычы аркылуу сайттан (же тиркемеден) кириңиз.",
+                "Каталар болсо промптту жөнөкөйлөтүп, идеалдуу жыйынтыкка жеткириңиз."
+              ],
+              note: "Лайфхак: DOLAда 2.5 жаңылануусу кошулгуча 2.0 версиясы менен жасай берсеңиз болот. Электрондук почталарыңыз көп болсо, ар биринен акысыз видеолорду жасай аласыз. Маркетте VPNден улам тиркеме жок болсо — dola.com/chat/ сайты аркылуу иштеңиз!",
+              showDola: true
             },
             {
               code: "6",
               tool: "ElevenLabs",
-              title: "ElevenLabs аркылуу озвучка — диктордун тексти жана каармандардын үн коштоосу",
-              goal: "Диктордун жана каармандардын табигый үнүн ElevenLabs аркылуу жасайбыз.",
+              title: "ElevenLabs аркылуу озвучка — диктор жана каармандар",
+              goal: "Диктордун текстине (ар бөлүккө 20 сөз) жана каармандарга жандуу үн кошобуз.",
               steps: [
-                "Claude даярдап берген текстти сүйлөмгө бөлүп текшериңиз (тынымдар так болсун).",
-                "«6️⃣-САБАК» боюнча ElevenLabsтан ылайыктуу үн тандап, озвучка жаздырыңыз.",
-                "Аудио файлдарды MP3 түрүндө сактап коюңуз."
-              ]
+                "Боттон «6-САБАК» видеосун көрүп, интонация менен тембрди тууралоону үйрөнүңүз.",
+                "ElevenLabs тиркемеси же SYNTX ичинен дикторго жана каармандарга үн тандаңыз.",
+                "Даяр аудио файлдарды телефонго сактап коюңуз."
+              ],
+              note: "ElevenLabs тиркемесинде айына 10 000 символ акысыз берилет — бул толук кандуу роликке жетет. App Store / Google Playде VPNден улам жок болсо, браузерден ElevenLabs сайты аркылуу иштей бериңиз.",
+              showSyntx: true
             },
             {
               code: "7",
-              tool: "Монтаж",
+              tool: "CapCut",
               title: "Роликтерибизди монтаждоо (1-бөлүк)",
-              goal: "Бардык видеолорду, үндөрдү жана музыканы бир бүтүн ролик кылып чогултабыз.",
+              goal: "Акысыз CapCut тиркемесинде бардык кадрларды, үндөрдү жана спецэффектилерди бириктиребиз.",
               steps: [
-                "«7️⃣-САБАК, 1-бөлүк» видеосундагыдай монтаж программасын ачып, кадрларды ирээти менен коюңуз.",
-                "ElevenLabsтан алынган үндү жана фон музыканы тууралаңыз.",
-                "Ашыкча тынымдарды кесип, ритмди динамикалуу кылыңыз."
+                "Телефонго акысыз CapCut тиркемесин ачып, боттон «7-САБАК, 1-бөлүк» видеосун көрүңүз.",
+                "Бардык видео-кадрларды ирээти менен тизип, озвучка менен спецэффектилерди кошуңуз.",
+                "Убакыт (тайминг) боюнча так тууралап, финалдык көрүнүшкө жеткириңиз."
               ]
             },
             {
               code: "7.2",
               tool: "Финал",
               title: "Каармандар үчүн ОЗВУЧКА, жыйынтыктоочу сабак",
-              goal: "Каармандардын үн коштоосун тактап, даяр роликти толук бүтүрөбүз.",
+              goal: "Каармандардын үнүн кадрга так отургузуп, биринчи даяр роликти бүтүрөбүз.",
               steps: [
-                "«7️⃣.2️⃣ САБАК» видеосун көрүп, каармандардын үнүн кадрга так тууралаңыз.",
-                "Субтитр кошуп, роликти жогорку сапатта (1080p) сактаңыз.",
-                "Даяр эмгегиңизди жарыялаңыз же Альбинага көрсөтүңүз!"
+                "Боттон «7.2-САБАК» видео-скринкастты көрүңүз.",
+                "Каармандардын репликаларын так тууралап, роликти 1080p сапатта сактаңыз.",
+                "Куттуктайбыз — сиздин биринчи даяр AI-ролигиңиз даяр! 🎉"
               ]
-            }
-          ],
-          quickPrompts: [
-            {
-              title: "🎬 Сценарий жана диалог (Claude)",
-              text: "Менин темам: [ТЕМА]. Мага 45–60 секунддук роликке кыска сценарий, каармандардын сөзүн (ElevenLabs үчүн) жана Seedance үчүн англисче промптторду жазып бер."
-            },
-            {
-              title: "👤 Каарман референс-листи",
-              text: "Consistent character reference sheet, 4 angles, realistic skin texture, natural daylight, clean minimal background, 8k photorealistic"
-            },
-            {
-              title: "🎥 Seedance видео кыймылы",
-              text: "Natural subtle head turn and warm smile, smooth cinematic camera movement, realistic physics and lighting, 4k"
             }
           ],
           faqs: [
             {
               q: "Видео-скринкасттарды кайдан көрөм?",
-              a: "Бардык 9 видео-сабак (1, 1.2, 2, 3, 4, 5, 6, 7, 7.2) @albina8101_kurs_bot ичиндеги «🎥 Видео-сабактар» баскычында турат."
+              a: "Ар бир сабактын ичиндеги «🎥 Видео-скринкастты көрүү (ботто)» баскычын басыңыз — бот дароо дал ошол сабактын видеосун жөнөтөт."
             },
             {
-              q: "Claude «5 саат күтүңүз» десе эмне кылам?",
-              a: "Бул акысыз тарифтин лимити (15–40 билдирүү). 5 сааттан кийин өзү жаңыланат же ошол замат акысыз DeepSeek тиркемесин колдоно берсеңиз болот."
+              q: "Мастер-промпт абдан узун экен, баарын жөнөтүш керекпи?",
+              a: "Ооба! «Промпттор» бөлүмүндөгү баскыч 3 бөлүктү тең толугу менен 1 кликте көчүрөт — Клодго же DeepSeekке толук чаптап жөнөтүңүз."
             },
             {
-              q: "Play Market же App Storeдо Claude чыкпай жатат",
-              a: "VPN аркылуу өлкөнү алмаштырып көрүңүз. Эгер анда да табылбаса — 2-сабактагы DeepSeek шилтемеси аркылуу орнотуп алыңыз."
+              q: "Claude, DOLA же ElevenLabs маркетте табылбай жатат",
+              a: "Бул VPN же региондон улам болот. Claude ордуна DeepSeek колдонсоңуз болот, ал эми DOLA AI (dola.com/chat/) жана ElevenLabs браузерден сайт аркылуу да сонун иштейт."
             }
           ]
         },
         ru: {
-          brandSub: "Пошаговый AI-курс · 9 уроков",
-          heroBadge: "✨ Авторский AI-практикум",
-          hiDefault: "Привет! 👋",
-          hiNamed: "Привет, {name}! 👋",
-          heroDesc: "Все 9 уроков выстроены точно по порядку видео-скринкастов Альбины.",
+          brandSub: "От пустого экрана до готового ролика · 9 уроков",
+          heroBadge: "🚀 Обучение «AI-визуал»",
+          hiDefault: "Добро пожаловать! 👋",
+          hiNamed: "Добро пожаловать, {name}! 👋",
+          heroDesc: "Идите по порядку с 1-го урока — к 7-му уроку у вас будет готовый авторский ролик или первая серия мини-сериала.",
           nextTip: "Следующий шаг: Урок {code}",
           allDone: "🎉 Поздравляем! Вы прошли все 9 уроков!",
           stepTag: "Урок {code}",
           doneTag: "✅ Выполнено",
           goalPrefix: "🎯 Цель: ",
-          copyPrompt: "📋 Скопировать промпт",
-          openSyntx: "⚡ Открыть SYNTX AI",
+          openSyntx: "⚡ Платформа СИНТЕКС (SYNTX)",
+          openDola: "🎁 Бесплатный DOLA AI (сайт)",
+          openPromptsTab: "📋 Открыть Мастер-промпты",
           watchVideo: "🎥 Смотреть видео-скринкаст (в боте)",
           markDone: "✅ Я выполнил(а) этот урок",
           unmarkDone: "↩️ Выполнено (снять галочку)",
-          copied: "✅ Скопировано! Вставьте в нужный сервис",
+          copied: "✅ Скопировано полностью! Вставьте в Claude или DeepSeek",
           navLessons: "Уроки",
           navPrompts: "Промпты",
-          navHelp: "Помощь",
-          genTitle: "✨ Готовый промпт под вашу тему",
-          genDesc: "Напишите тему вашего ролика — и сразу скопируйте готовый запрос для Claude / DeepSeek.",
-          genPlaceholder: "Например: уход за кожей, кофейня, одежда...",
-          genDefaultTopic: "уход за кожей и красота",
-          genPreviewLabel: "Готовый текст для Claude / DeepSeek",
-          genTemplate: "Ты профессиональный сценарист AI-роликов. Напиши сценарий ролика до 1 минуты на тему «{topic}».\n\n1) Первые 3 секунды — цепляющий хук.\n2) Раскадровка с английскими промптами для Seedance / DOLA AI.\n3) Готовый живой текст для озвучки в ElevenLabs.",
-          helpTitle: "💬 Помощь и куратор",
-          helpDesc: "Видео-скринкасты (на кыргызском) лежат в боте, а по любым вопросам пишите Альбине напрямую.",
-          btnCurator: "💬 Написать Альбине (@Albina8101)",
-          btnBotVideos: "🎥 Видео-скринкасты в боте",
-          btnHelpSyntx: "⚡ SYNTX AI — открыть",
+          navHelp: "Правила / Помощь",
+          mp1Title: "🎨 Мастер-промпт №1 · Авторский стиль (Albina.ai)",
+          mp1Desc: "Все 3 части объединены в один блок! Нажмите кнопку ниже и вставьте в Claude или DeepSeek целиком.",
+          mp1Label: "Полный промпт-задание (разделы 1–10)",
+          mp1Btn: "📋 Скопировать целиком (1 клик)",
+          mp2Title: "✨ Мастер-промпт №2 · Под свой стиль (Opus 4.6)",
+          mp2Desc: "Если хотите создать собственный стиль анимации — откройте новый чат в Claude (лучше модель Opus 4.6) и вставьте этот шаблон.",
+          mp2Label: "Шаблон под ваш проект",
+          mp2Btn: "📋 Скопировать шаблон (1 клик)",
+          styleTipTitle: "💡 Как быстро поменять стиль анимации?",
+          styleTipDesc: "Напишите ассистенту «Поменяй мне стиль анимации», опишите желаемый стиль своими словами или прикрепите фото-пример — он подстроится под ваш запрос.",
+          helpTitle: "🔗 Все сервисы и контакты",
+          helpDesc: "Основные инструменты курса: Claude/DeepSeek, GPT Image 2, Seedance 2.0/2.5, DOLA AI, ElevenLabs, CapCut.",
+          btnHelpSyntx: "⚡ Платформа СИНТЕКС (SYNTX AI)",
+          btnHelpDola: "🎁 Бесплатный DOLA AI (dola.com/chat)",
+          btnBotVideos: "🎥 Все 9 видео-скринкастов в боте",
+          btnCurator: "💬 Написать автору (@Albina8101)",
+          infoTitle: "📌 Важная информация (Прочтите)",
+          infoText: "Это не классический курс с личным кураторством, а 100% открытый рабочий процесс автора «от А до Я» (записи экрана, озвучка, готовые промпты). Материалы созданы для самостоятельного изучения — круглосуточное личное сопровождение в стоимость не входит. Смотрите уроки в своём темпе и создавайте крутые ролики ✨",
+          copyTitle: "⚠️ Предупреждение об авторских правах!",
+          copyText: "Все видеоуроки и материалы защищены авторским правом. Промпты можно копировать для собственной работы, но пересылать, копировать, публиковать на других каналах или перепродавать уроки и материалы курса третьим лицам строго запрещено.",
           lessons: [
             {
               code: "1",
               tool: "SYNTX",
               title: "Знакомство и регистрация на платформе SYNTX",
-              goal: "Регистрируемся в SYNTX и изучаем интерфейс платформы.",
+              goal: "Разбираем устройство платформы, инструменты внутри и проходим регистрацию.",
               steps: [
-                "Нажмите «⚡ Открыть SYNTX AI» ниже и запустите платформу в Telegram.",
-                "Посмотрите видео-скринкаст «1️⃣-САБАК» в боте и повторите шаги регистрации.",
-                "После входа переходите к уроку 1.2."
+                "Нажмите «🎥 Смотреть видео-скринкаст» — бот сразу пришлёт видео 1-го урока.",
+                "Перейдите по кнопке «⚡ Платформа СИНТЕКС» ниже и зарегистрируйтесь шаг за шагом.",
+                "При желании можно работать и в привычных вам сервисах — главное иметь Claude/DeepSeek, GPT Image 2, Seedance и ElevenLabs."
               ],
               showSyntx: true
             },
@@ -1050,11 +781,11 @@
               code: "1.2",
               tool: "SYNTX",
               title: "Покупка и подключение подписки в SYNTX",
-              goal: "Выбираем подходящий тариф и подключаем подписку.",
+              goal: "Разбираемся, как работают подписки, и подключаем нужный тариф.",
               steps: [
-                "Откройте видео «1️⃣.2️⃣-САБАК» в боте, чтобы увидеть точный порядок оплаты.",
-                "Подключите подписку внутри SYNTX.",
-                "Убедитесь, что баланс токенов отобразился в профиле."
+                "Посмотрите видео «1.2-САБАК» в боте.",
+                "Выберите и подключите подписку внутри SYNTX.",
+                "Убедитесь, что лимиты зачислились, и переходите к 2-му уроку."
               ],
               showSyntx: true
             },
@@ -1062,149 +793,126 @@
               code: "2",
               tool: "Claude / DeepSeek",
               title: "Настройка ИИ-ассистента Claude",
-              goal: "Устанавливаем бесплатного ИИ-помощника и настраиваем под написание сценариев.",
+              goal: "Настраиваем главного помощника, который ведёт весь проект: промпты, референсы и диалоги.",
               steps: [
-                "Скачайте Claude для Android или iPhone (если нет в магазине — ставьте бесплатный DeepSeek).",
-                "Посмотрите «2️⃣-САБАК» и настройте ассистента по инструкции.",
-                "Если лимит Claude закончится — используйте DeepSeek как запасной инструмент."
+                "Скачайте бесплатный Claude по кнопкам ниже (если нет в магазине — ставьте бесплатный DeepSeek без лимита).",
+                "Посмотрите «2-САБАК» в боте и повторите настройку шаг за шагом.",
+                "Откройте раздел «📋 Мастер-промпты», скопируйте Мастер-промпт №1 целиком в 1 клик и вставьте в Claude."
               ],
-              note: "Claude — бесплатное приложение с лимитом ~15–40 сообщений каждые 5 часов (обновляется через 5 часов после отправки сообщения). Если его нет в Play Market / App Store — смените страну через VPN или используйте бесплатный DeepSeek без дневного лимита.",
-              showApps: true
+              note: "Claude — бесплатное приложение с лимитом ~15–40 сообщений каждые 5 часов (обновляется через 5 часов после отправки сообщения). Если нет в Play Market / App Store — включите VPN или используйте бесплатный DeepSeek без дневного лимита.",
+              showApps: true,
+              showPromptsBtn: true
             },
             {
               code: "3",
-              tool: "Референсы",
+              tool: "GPT Image 2",
               title: "Создание референс-листов персонажей",
-              goal: "Создаём единый референс-лист, чтобы персонаж выглядел одинаково во всех сценах.",
+              goal: "Создаём референс-листы персонажей в авторском стиле через GPT Image 2.",
               steps: [
-                "Посмотрите «3️⃣-САБАК» и опишите внешность вашего персонажа.",
-                "Сгенерируйте и сохраните референс-лист — он понадобится для видеогенерации.",
-                "Для быстрого теста используйте пример промпта ниже."
+                "Посмотрите «3-САБАК» в боте — там показана работа в GPT Image 2 шаг за шагом.",
+                "Скопируйте промпт референс-листа от Claude и сгенерируйте лист для каждого персонажа.",
+                "Если нужен свой уникальный стиль — возьмите шаблон №2 (Opus 4.6) во вкладке «Промпты»."
               ],
-              promptLabel: "Пример промпта для референс-листа",
-              prompt: "Character reference sheet, same young woman in 4 poses (front view, side profile, 3/4 angle, close-up portrait), consistent facial features, natural soft studio lighting, clean neutral background, photorealistic 8k",
-              showSyntx: true
+              showSyntx: true,
+              showPromptsBtn: true
             },
             {
               code: "4",
               tool: "Seedance 2.0 / 2.5",
-              title: "Видеогенерация через сервис Seedance 2.0, 2.5",
-              goal: "Превращаем референсы и сценарий в плавные видео-сцены через Seedance 2.0 / 2.5.",
+              title: "Видеогенерация через Seedance 2.0, 2.5",
+              goal: "Оживляем референсы и создаём первые видео-сцены в Seedance 2.0 / 2.5.",
               steps: [
-                "Откройте Seedance 2.0 / 2.5 (внутри SYNTX или на сервисе).",
-                "По уроку «4️⃣-САБАК» загрузите референс-кадр и добавьте промпт движения.",
-                "Сохраните готовые видео-фрагменты на телефон."
+                "Посмотрите видео «4-САБАК» в боте.",
+                "Загрузите референс-лист и вставьте английский видео-промпт в стиле «Хук» от Claude.",
+                "Сгенерируйте первые 10-секундные сцены и сохраните их на телефон."
               ],
-              promptLabel: "Промпт движения для Seedance",
-              prompt: "Smooth natural cinematic motion, gentle camera push-in, realistic facial expression and eye contact, soft warm light, high detail 4k",
               showSyntx: true
             },
             {
               code: "5",
-              tool: "DOLA AI",
-              title: "Полноценный ролик до 1 минуты в бесплатном сервисе DOLA AI (Лайфхак)",
-              goal: "Собираем длинный ролик до 1 минуты бесплатно с помощью лайфхака в DOLA AI.",
+              tool: "DOLA AI (Бесплатно)",
+              title: "Полноценный ролик до 1 минуты · Бесплатный DOLA AI (Лайфхак)",
+              goal: "Делаем полноценный ролик до 1 минуты бесплатно через DOLA AI.",
               steps: [
-                "Внимательно посмотрите видео-скринкаст «5️⃣-САБАК».",
-                "Откройте DOLA AI и повторите пошагово генерацию ролика.",
-                "Сохраните результат для дальнейшей озвучки и монтажа."
-              ]
+                "Посмотрите видео «5-САБАК» — внутри показан бесплатный лайфхак.",
+                "Откройте DOLA AI по кнопке ниже (в браузере или приложении) и сгенерируйте сцены.",
+                "Если что-то не вышло с первого раза — упростите сцену и доведите до идеала."
+              ],
+              note: "Лайфхак: пока в DOLA обновляется модель 2.5, спокойно работайте на версии 2.0 — разница минимальна. Если у вас несколько почт, с каждой можно делать видео бесплатно. Если приложения нет из-за VPN — работайте через сайт dola.com/chat/.",
+              showDola: true
             },
             {
               code: "6",
               tool: "ElevenLabs",
-              title: "Озвучка через ElevenLabs — текст диктора и голоса персонажей",
-              goal: "Делаем живую профессиональную озвучку для диктора и персонажей в ElevenLabs.",
+              title: "Озвучка через ElevenLabs — диктор и персонажи",
+              goal: "Делаем выразительную озвучку диктора (20 слов на часть) и голосов персонажей.",
               steps: [
-                "Подготовьте текст из Claude, расставьте паузы и знаки препинания.",
-                "По «6️⃣-САБАК» выберите подходящие голоса в ElevenLabs и сгенерируйте аудио.",
-                "Скачайте аудио-дорожки на телефон."
-              ]
+                "Посмотрите «6-САБАК» в боте — разбор голосов, интонации и тембра.",
+                "Сгенерируйте озвучку через приложение ElevenLabs или внутри SYNTX.",
+                "Сохраните аудио-дорожки на телефон для монтажа."
+              ],
+              note: "В приложении ElevenLabs дают 10 000 символов в месяц бесплатно — этого хватает на полноценный ролик. Если приложения нет в маркете из-за VPN — откройте сайт ElevenLabs в браузере.",
+              showSyntx: true
             },
             {
               code: "7",
-              tool: "Монтаж",
-              title: "Монтаж роликов (Часть 1): собираем всё воедино",
-              goal: "Объединяем видео-сцены, озвучку и музыку в единый ролик.",
+              tool: "CapCut",
+              title: "Монтаж роликов (Часть 1) в CapCut",
+              goal: "Собираем кадры, озвучку и спецэффекты в единый ролик в бесплатном CapCut.",
               steps: [
-                "Откройте монтажное приложение и выложите сцены по «7️⃣-САБАК, 1-бөлүк».",
-                "Подставьте дорожки озвучки и тихую фоновую музыку.",
-                "Уберите лишние паузы, чтобы ролик держал внимание."
+                "Откройте бесплатный CapCut на телефоне и посмотрите «7-САБАК, 1-бөлүк» в боте.",
+                "Выложите сцены по порядку, добавьте озвучку и звуковые эффекты.",
+                "Выровняйте тайминг, чтобы ролик смотрелся цельно и динамично."
               ]
             },
             {
               code: "7.2",
               tool: "Финал",
               title: "Озвучка для персонажей, итоговый урок",
-              goal: "Синхронизируем голоса персонажей с видео и завершаем финальный ролик.",
+              goal: "Синхронизируем реплики персонажей и сохраняем финальный готовый ролик.",
               steps: [
-                "Посмотрите итоговый скринкаст «7️⃣.2️⃣ САБАК».",
-                "Точно подгоните реплики персонажей под движения в кадре.",
-                "Добавьте субтитры, сохраните видео в 1080p и публикуйте!"
+                "Посмотрите итоговый скринкаст «7.2-САБАК» в боте.",
+                "Точно подгоните озвучку персонажей под кадры и экспортируйте ролик в 1080p.",
+                "Поздравляем — ваш первый авторский AI-ролик готов! 🎉"
               ]
-            }
-          ],
-          quickPrompts: [
-            {
-              title: "🎬 Сценарий и реплики (Claude)",
-              text: "Моя тема: [ТЕМА]. Напиши сценарий ролика на 45–60 секунд: реплики для озвучки в ElevenLabs и английские промпты для сцен в Seedance."
-            },
-            {
-              title: "👤 Референс-лист персонажа",
-              text: "Consistent character reference sheet, 4 angles, realistic skin texture, natural daylight, clean minimal background, 8k photorealistic"
-            },
-            {
-              title: "🎥 Движение камеры (Seedance)",
-              text: "Natural subtle head turn and warm smile, smooth cinematic camera movement, realistic physics and lighting, 4k"
             }
           ],
           faqs: [
             {
               q: "Где смотреть все 9 видео-скринкастов?",
-              a: "Все видео (1, 1.2, 2, 3, 4, 5, 6, 7, 7.2) находятся в боте @albina8101_kurs_bot в разделе «🎥 Видео-сабактар / Видео-уроки»."
+              a: "Нажмите кнопку «🎥 Смотреть видео-скринкаст (в боте)» внутри нужного урока — бот сразу пришлёт именно это видео."
             },
             {
-              q: "Claude написал про лимит на 5 часов — что делать?",
-              a: "Это обычный лимит бесплатной версии (15–40 сообщений). Через 5 часов он обновится, либо можно сразу пользоваться бесплатным DeepSeek без дневного лимита."
+              q: "Мастер-промпт очень длинный — копировать всё целиком?",
+              a: "Да! Во вкладке «Промпты» все 3 части уже собраны в одну кнопку — нажмите «Скопировать целиком» и вставьте в Claude или DeepSeek."
             },
             {
-              q: "Нет Claude в Play Market или App Store",
-              a: "Включите VPN и обновите поиск. Если не появилось — просто скачайте DeepSeek по кнопкам во 2-м уроке."
+              q: "Нет Claude, DOLA или ElevenLabs в Play Market / App Store",
+              a: "Это из-за региона/VPN. Вместо Claude используйте бесплатный DeepSeek, а DOLA AI (dola.com/chat/) и ElevenLabs отлично работают прямо через браузер."
             }
           ]
         }
       };
 
-      var state = {
-        lang: "kg",
-        dark: false,
-        largeText: false,
-        openLesson: "1",
-        done: {},
-        tab: "lessons",
-        topic: ""
-      };
+      var state = { lang: "kg", dark: false, largeText: false, openLesson: "1", done: {}, tab: "lessons" };
 
       function loadState() {
         try {
-          var raw = localStorage.getItem("albina_softglass_v2");
+          var raw = localStorage.getItem("albina_softglass_v3");
           if (raw) {
-            var saved = JSON.parse(raw);
-            if (saved.lang === "kg" || saved.lang === "ru") state.lang = saved.lang;
-            if (typeof saved.dark === "boolean") state.dark = saved.dark;
-            if (typeof saved.largeText === "boolean") state.largeText = saved.largeText;
-            if (saved.done && typeof saved.done === "object") state.done = saved.done;
+            var s = JSON.parse(raw);
+            if (s.lang === "kg" || s.lang === "ru") state.lang = s.lang;
+            if (typeof s.dark === "boolean") state.dark = s.dark;
+            if (typeof s.largeText === "boolean") state.largeText = s.largeText;
+            if (s.done && typeof s.done === "object") state.done = s.done;
           }
         } catch (e) {}
       }
 
       function saveState() {
         try {
-          localStorage.setItem("albina_softglass_v2", JSON.stringify({
-            lang: state.lang,
-            dark: state.dark,
-            largeText: state.largeText,
-            done: state.done
+          localStorage.setItem("albina_softglass_v3", JSON.stringify({
+            lang: state.lang, dark: state.dark, largeText: state.largeText, done: state.done
           }));
         } catch (e) {}
       }
@@ -1215,21 +923,15 @@
         el.textContent = msg;
         el.classList.add("show");
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.remove("show");
-        }, 2200);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2300);
       }
 
       function copyText(text) {
-        var doneMsg = CONTENT[state.lang].copied;
+        var msg = CONTENT[state.lang].copied;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast(doneMsg);
-          }).catch(function () {
-            fallbackCopy(text, doneMsg);
-          });
+          navigator.clipboard.writeText(text).then(function () { showToast(msg); }).catch(function () { fallbackCopy(text, msg); });
         } else {
-          fallbackCopy(text, doneMsg);
+          fallbackCopy(text, msg);
         }
       }
 
@@ -1240,10 +942,7 @@
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try {
-          document.execCommand("copy");
-          showToast(msg);
-        } catch (e) {}
+        try { document.execCommand("copy"); showToast(msg); } catch (e) {}
         document.body.removeChild(ta);
       }
 
@@ -1269,12 +968,6 @@
         return "";
       }
 
-      function renderCustomPrompt() {
-        var t = CONTENT[state.lang];
-        var topic = (state.topic || "").trim() || t.genDefaultTopic;
-        document.getElementById("genPreview").textContent = t.genTemplate.replace("{topic}", topic);
-      }
-
       function render() {
         var t = CONTENT[state.lang];
         document.documentElement.lang = state.lang === "kg" ? "ky" : "ru";
@@ -1296,17 +989,12 @@
         var nextCode = null;
         for (var i = 0; i < t.lessons.length; i++) {
           var c = t.lessons[i].code;
-          if (state.done[c]) {
-            doneCount++;
-          } else if (nextCode === null) {
-            nextCode = c;
-          }
+          if (state.done[c]) doneCount++;
+          else if (nextCode === null) nextCode = c;
         }
         document.getElementById("progressBadge").textContent = doneCount + " / " + t.lessons.length;
         document.getElementById("progressFill").style.width = Math.round((doneCount / t.lessons.length) * 100) + "%";
-        document.getElementById("nextTipText").textContent = nextCode === null
-          ? t.allDone
-          : t.nextTip.replace("{code}", nextCode);
+        document.getElementById("nextTipText").textContent = nextCode === null ? t.allDone : t.nextTip.replace("{code}", nextCode);
 
         document.getElementById("navLessons").textContent = t.navLessons;
         document.getElementById("navPrompts").textContent = t.navPrompts;
@@ -1327,13 +1015,10 @@
           head.innerHTML =
             '<div class="step-orb">' + (isDone ? "✓" : lesson.code) + '</div>' +
             '<div class="lesson-meta">' +
-              '<div class="lesson-kicker">' +
-                '<span>' + (isDone ? t.doneTag : t.stepTag.replace("{code}", lesson.code)) + '</span>' +
-                '<span class="lesson-tool-chip">' + lesson.tool + '</span>' +
-              '</div>' +
+              '<div class="lesson-kicker"><span>' + (isDone ? t.doneTag : t.stepTag.replace("{code}", lesson.code)) + '</span>' +
+              '<span class="lesson-tool-chip">' + lesson.tool + '</span></div>' +
               '<div class="lesson-title">' + lesson.title + '</div>' +
-            '</div>' +
-            '<div class="lesson-chevron">▼</div>';
+            '</div><div class="lesson-chevron">▼</div>';
           head.addEventListener("click", function () {
             state.openLesson = (state.openLesson === lesson.code) ? null : lesson.code;
             render();
@@ -1378,26 +1063,21 @@
             body.appendChild(appsWrap);
           }
 
-          if (lesson.prompt) {
-            var pbox = document.createElement("div");
-            pbox.className = "prompt-box";
-            pbox.innerHTML =
-              '<div class="prompt-label">' + (lesson.promptLabel || "Prompt") + '</div>' +
-              '<div class="prompt-text"></div>';
-            pbox.querySelector(".prompt-text").textContent = lesson.prompt;
-            var copyBtn = document.createElement("button");
-            copyBtn.type = "button";
-            copyBtn.className = "btn btn-grad";
-            copyBtn.textContent = t.copyPrompt;
-            copyBtn.addEventListener("click", function () {
-              copyText(lesson.prompt);
-            });
-            pbox.appendChild(copyBtn);
-            body.appendChild(pbox);
-          }
-
           var actions = document.createElement("div");
           actions.className = "stack";
+
+          if (lesson.showPromptsBtn) {
+            var pBtn = document.createElement("button");
+            pBtn.type = "button";
+            pBtn.className = "btn btn-grad";
+            pBtn.textContent = t.openPromptsTab;
+            pBtn.addEventListener("click", function () {
+              state.tab = "prompts";
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              render();
+            });
+            actions.appendChild(pBtn);
+          }
 
           if (lesson.showSyntx) {
             var syntxA = document.createElement("a");
@@ -1407,6 +1087,16 @@
             syntxA.rel = "noopener";
             syntxA.textContent = t.openSyntx;
             actions.appendChild(syntxA);
+          }
+
+          if (lesson.showDola) {
+            var dolaA = document.createElement("a");
+            dolaA.className = "btn btn-blue";
+            dolaA.href = LINKS.dola;
+            dolaA.target = "_blank";
+            dolaA.rel = "noopener";
+            dolaA.textContent = t.openDola;
+            actions.appendChild(dolaA);
           }
 
           var videoBtn = document.createElement("button");
@@ -1439,37 +1129,32 @@
         });
 
         // Prompts tab
-        document.getElementById("genTitle").textContent = t.genTitle;
-        document.getElementById("genDesc").textContent = t.genDesc;
-        document.getElementById("topicInput").placeholder = t.genPlaceholder;
-        document.getElementById("genPreviewLabel").textContent = t.genPreviewLabel;
-        document.getElementById("btnCopyCustom").textContent = t.copyPrompt;
-        renderCustomPrompt();
+        document.getElementById("mp1Title").textContent = t.mp1Title;
+        document.getElementById("mp1Desc").textContent = t.mp1Desc;
+        document.getElementById("mp1Label").textContent = t.mp1Label;
+        document.getElementById("mp1Text").textContent = MASTER_PROMPT_1;
+        document.getElementById("btnCopyMp1").textContent = t.mp1Btn;
 
-        var qCont = document.getElementById("quickPromptsContainer");
-        qCont.innerHTML = "";
-        t.quickPrompts.forEach(function (qp) {
-          var c = document.createElement("div");
-          c.className = "card";
-          c.innerHTML = '<h3>' + qp.title + '</h3><div class="prompt-box" style="margin-bottom:0;"><div class="prompt-text"></div></div>';
-          c.querySelector(".prompt-text").textContent = qp.text;
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "btn btn-grad";
-          b.textContent = t.copyPrompt;
-          b.addEventListener("click", function () {
-            copyText(qp.text);
-          });
-          c.querySelector(".prompt-box").appendChild(b);
-          qCont.appendChild(c);
-        });
+        document.getElementById("mp2Title").textContent = t.mp2Title;
+        document.getElementById("mp2Desc").textContent = t.mp2Desc;
+        document.getElementById("mp2Label").textContent = t.mp2Label;
+        document.getElementById("mp2Text").textContent = MASTER_PROMPT_2;
+        document.getElementById("btnCopyMp2").textContent = t.mp2Btn;
+
+        document.getElementById("styleTipTitle").textContent = t.styleTipTitle;
+        document.getElementById("styleTipDesc").textContent = t.styleTipDesc;
 
         // Help tab
         document.getElementById("helpTitle").textContent = t.helpTitle;
         document.getElementById("helpDesc").textContent = t.helpDesc;
-        document.getElementById("btnCurator").textContent = t.btnCurator;
-        document.getElementById("btnBotVideos").textContent = t.btnBotVideos;
         document.getElementById("btnHelpSyntx").textContent = t.btnHelpSyntx;
+        document.getElementById("btnHelpDola").textContent = t.btnHelpDola;
+        document.getElementById("btnBotVideos").textContent = t.btnBotVideos;
+        document.getElementById("btnCurator").textContent = t.btnCurator;
+        document.getElementById("infoTitle").textContent = t.infoTitle;
+        document.getElementById("infoText").textContent = t.infoText;
+        document.getElementById("copyTitle").textContent = t.copyTitle;
+        document.getElementById("copyText").textContent = t.copyText;
 
         var fCont = document.getElementById("faqContainer");
         fCont.innerHTML = "";
@@ -1488,45 +1173,14 @@
         });
       }
 
-      document.getElementById("btnKg").addEventListener("click", function () {
-        state.lang = "kg";
-        saveState();
-        render();
-      });
-      document.getElementById("btnRu").addEventListener("click", function () {
-        state.lang = "ru";
-        saveState();
-        render();
-      });
-      document.getElementById("btnFont").addEventListener("click", function () {
-        state.largeText = !state.largeText;
-        saveState();
-        render();
-      });
-      document.getElementById("btnTheme").addEventListener("click", function () {
-        state.dark = !state.dark;
-        saveState();
-        render();
-      });
-      document.getElementById("topicInput").addEventListener("input", function (e) {
-        state.topic = e.target.value;
-        renderCustomPrompt();
-      });
-      document.getElementById("btnCopyCustom").addEventListener("click", function () {
-        copyText(document.getElementById("genPreview").textContent);
-      });
-      document.getElementById("btnCurator").addEventListener("click", function (e) {
-        if (tg && typeof tg.openTelegramLink === "function") {
-          e.preventDefault();
-          openTgLink(LINKS.curator, false);
-        }
-      });
-      document.getElementById("btnBotVideos").addEventListener("click", function (e) {
-        if (tg && typeof tg.openTelegramLink === "function") {
-          e.preventDefault();
-          openTgLink(LINKS.bot + "?start=videos", true);
-        }
-      });
+      document.getElementById("btnKg").addEventListener("click", function () { state.lang = "kg"; saveState(); render(); });
+      document.getElementById("btnRu").addEventListener("click", function () { state.lang = "ru"; saveState(); render(); });
+      document.getElementById("btnFont").addEventListener("click", function () { state.largeText = !state.largeText; saveState(); render(); });
+      document.getElementById("btnTheme").addEventListener("click", function () { state.dark = !state.dark; saveState(); render(); });
+      document.getElementById("btnCopyMp1").addEventListener("click", function () { copyText(MASTER_PROMPT_1); });
+      document.getElementById("btnCopyMp2").addEventListener("click", function () { copyText(MASTER_PROMPT_2); });
+      document.getElementById("btnCurator").addEventListener("click", function () { openTgLink(LINKS.curator, false); });
+      document.getElementById("btnBotVideos").addEventListener("click", function () { openTgLink(LINKS.bot + "?start=videos", true); });
       document.querySelectorAll(".nav-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           state.tab = btn.getAttribute("data-tab");
