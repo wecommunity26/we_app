@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Albina AI — Soft Glass Studio</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #fdf8f6;
+      --mesh-1: rgba(255, 166, 158, 0.34);
+      --mesh-2: rgba(167, 139, 250, 0.28);
+      --mesh-3: rgba(253, 211, 165, 0.35);
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.95);
+      --stroke: rgba(124, 93, 250, 0.12);
+      --text: #1b1726;
+      --muted: #655f75;
+      --accent-grad: linear-gradient(135deg, #ff7a6b 0%, #9b6bff 55%, #6d5dfc 100%);
+      --accent-soft: linear-gradient(135deg, rgba(255, 122, 107, 0.14), rgba(124, 93, 250, 0.14));
+      --primary: #7357f6;
+      --coral: #ff7364;
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --blue: #2563eb;
+      --amber-bg: rgba(255, 244, 224, 0.88);
+      --amber-border: rgba(245, 158, 11, 0.28);
+      --amber-text: #854d0e;
+      --shadow: 0 12px 32px rgba(95, 68, 160, 0.08), 0 2px 8px rgba(27, 23, 38, 0.04);
+      --radius: 22px;
+      --fs: 15.5px;
+    }
+
+    body.dark {
+      --bg: #110f1b;
+      --mesh-1: rgba(255, 115, 100, 0.20);
+      --mesh-2: rgba(124, 93, 250, 0.24);
+      --mesh-3: rgba(56, 189, 248, 0.14);
+      --glass: rgba(28, 25, 44, 0.76);
+      --glass-strong: rgba(34, 30, 54, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --stroke: rgba(255, 255, 255, 0.09);
+      --text: #f7f5fc;
+      --muted: #aba4c2;
+      --primary: #937eff;
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.15);
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.30);
+      --amber-text: #fcd34d;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    body.large-text {
+      --fs: 17.5px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-size: var(--fs);
+      line-height: 1.5;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 8%, var(--mesh-1), transparent 44%),
+        radial-gradient(circle at 92% 14%, var(--mesh-2), transparent 42%),
+        radial-gradient(circle at 50% 88%, var(--mesh-3), transparent 50%);
+      background-attachment: fixed;
+      color: var(--text);
+      padding-bottom: 98px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px rgba(115, 87, 246, 0.28);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      padding: 4px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(115, 87, 246, 0.28);
+    }
+
+    /* Glass Hero */
+    .hero {
+      position: relative;
+      background: var(--glass-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 122, 107, 0.25), rgba(115, 87, 246, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-hi {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin: 0 0 4px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .progress-pill {
+      background: var(--accent-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(115, 87, 246, 0.26);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: rgba(115, 87, 246, 0.11);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-grad);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hero-foot {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Lesson Cards */
+    .lesson-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .lesson-card.open {
+      background: var(--glass-strong);
+      border-color: rgba(115, 87, 246, 0.38);
+    }
+
+    .lesson-card.done {
+      border-color: rgba(22, 163, 74, 0.34);
+    }
+
+    .lesson-head {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .step-orb {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--stroke);
+    }
+
+    .lesson-card.open .step-orb {
+      background: var(--accent-grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(115, 87, 246, 0.24);
+    }
+
+    .lesson-card.done .step-orb {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(22, 163, 74, 0.25);
+    }
+
+    .lesson-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-kicker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .lesson-card.done .lesson-kicker {
+      color: var(--green);
+    }
+
+    .lesson-tool-chip {
+      background: rgba(115, 87, 246, 0.10);
+      color: var(--primary);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .lesson-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      line-height: 1.32;
+    }
+
+    .lesson-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: rgba(115, 87, 246, 0.08);
+      color: var(--muted);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .lesson-card.open .lesson-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .lesson-body {
+      display: none;
+      padding: 4px 15px 16px;
+    }
+
+    .lesson-card.open .lesson-body {
+      display: block;
+    }
+
+    .goal-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .steps-list {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .dot-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent-grad);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .note-box {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-box {
+      background: rgba(115, 87, 246, 0.06);
+      border: 1px solid rgba(115, 87, 246, 0.22);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .prompt-text {
+      font-size: 14px;
+      white-space: pre-wrap;
+      margin: 0 0 11px;
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-grad {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(115, 87, 246, 0.25);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-glass {
+      background: var(--glass-strong);
+      color: var(--text);
+      border: 1px solid var(--stroke);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-outline-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(22, 163, 74, 0.28);
+    }
+
+    /* Cards & Inputs */
+    .card {
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .input-box {
+      width: 100%;
+      border: 1.5px solid var(--stroke);
+      background: var(--glass);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .input-box:focus {
+      border-color: var(--primary);
+    }
+
+    details.faq {
+      background: var(--glass-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    details.faq summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    details.faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq .faq-a {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--stroke);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Floating Glass Bottom Nav */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      padding: 0 14px;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px;
+      gap: 4px;
+      box-shadow: 0 14px 32px rgba(27, 23, 38, 0.14);
+      pointer-events: auto;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn .ico {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(115, 87, 246, 0.25);
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1b1726;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #110f1b;
+      color: #fff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .lock-screen.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div style="font-size:48px;margin-bottom:12px;">🔒</div>
+    <h2 style="margin:0 0 10px;font-size:22px;">Доступ жабык / Доступ закрыт</h2>
+    <p style="margin:0 0 22px;max-width:340px;color:#cbd5e1;font-size:15px;">
+      Курсту ачуу үчүн расмий бот аркылуу төлөм жүргүзүңүз.<br />
+      Для доступа оплатите курс в официальном боте.
+    </p>
+    <a href="https://t.me/albina8101_kurs_bot" class="btn btn-grad" style="max-width:280px;">🤖 @albina8101_kurs_bot</a>
+  </div>
+
+  <div class="wrap">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-orb">AI</div>
+        <div>
+          <div class="brand-title">Albina AI Studio</div>
+          <div class="brand-sub" id="brandSub">Soft Glass AI · 9 сабак</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button type="button" class="pill-btn active" id="btnKg">KG</button>
+        <button type="button" class="pill-btn" id="btnRu">RU</button>
+        <button type="button" class="pill-btn" id="btnFont" title="Шрифт">А+</button>
+        <button type="button" class="pill-btn" id="btnTheme" title="Тема">🌙</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: LESSONS -->
+    <section id="tab-lessons" class="tab-view active">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-badge" id="heroBadge">✨ Автордук AI-практикум</div>
+            <h1 class="hero-hi" id="heroHi">Салам! 👋</h1>
+            <p class="hero-desc" id="heroDesc">Бардык 9 сабак ирээти менен тизилген — ар биринин ичинде даяр кадамдар бар.</p>
+          </div>
+          <div class="progress-pill" id="progressBadge">0 / 9</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="hero-foot">
+          <span id="nextTipText">Кийинки кадам: 1-сабак</span>
+        </div>
+      </div>
+
+      <div id="lessonsContainer"></div>
+    </section>
+
+    <!-- TAB 2: PROMPTS -->
+    <section id="tab-prompts" class="tab-view">
+      <div class="card">
+        <h3 id="genTitle">✨ Өз темаңызга даяр промпт</h3>
+        <p id="genDesc">Төмөнгө эмне жөнүндө ролик жасагыңыз келгенин жазыңыз — Claude үчүн даяр текст дароо түзүлөт.</p>
+        <input type="text" id="topicInput" class="input-box" placeholder="Мисалы: сулуулук, кофе, кийим дүкөнү..." />
+        <div class="prompt-box" style="margin-bottom:0;">
+          <div class="prompt-label" id="genPreviewLabel">Даяр промпт</div>
+          <div class="prompt-text" id="genPreview"></div>
+          <button type="button" class="btn btn-grad" id="btnCopyCustom">📋 Промптту көчүрүү</button>
+        </div>
+      </div>
+
+      <div id="quickPromptsContainer"></div>
+    </section>
+
+    <!-- TAB 3: HELP -->
+    <section id="tab-help" class="tab-view">
+      <div class="card">
+        <h3 id="helpTitle">💬 Жардам жана куратор</h3>
+        <p id="helpDesc">Видео-скринкасттарды боттон көрүңүз, ал эми суроо жаралса Альбинага түз жазыңыз.</p>
+        <div class="stack">
+          <a href="https://t.me/Albina8101" target="_blank" rel="noopener" class="btn btn-grad" id="btnCurator">💬 Альбинага жазуу (@Albina8101)</a>
+          <a href="https://t.me/albina8101_kurs_bot" target="_blank" rel="noopener" class="btn btn-glass" id="btnBotVideos">🎥 Боттогу видео-скринкасттар</a>
+          <a href="https://syntx.ai/welcome/oYmRc3g7" target="_blank" rel="noopener" class="btn btn-blue" id="btnHelpSyntx">⚡ SYNTX AI ачуу</a>
+        </div>
+      </div>
+
+      <div id="faqContainer"></div>
+    </section>
+  </div>
+
+  <!-- Floating Bottom Nav -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="lessons">
+        <span class="ico">📚</span>
+        <span id="navLessons">Сабактар</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="prompts">
+        <span class="ico">✨</span>
+        <span id="navPrompts">Промпттор</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="help">
+        <span class="ico">💬</span>
+        <span id="navHelp">Жардам</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast">✅ Көчүрүлдү!</div>
+
+  <script>
+    (function () {
+      var host = window.location.hostname || "";
+      var params = new URLSearchParams(window.location.search);
+      var isProdHost = host.indexOf("github.io") !== -1 || host.indexOf("sslip.io") !== -1;
+      if (isProdHost && params.get("key") !== "ALBINA8101_PAID_2026") {
+        document.getElementById("lockScreen").classList.add("show");
+        return;
+      }
+
+      var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+        } catch (e) {}
+      }
+
+      var LINKS = {
+        syntx: "https://syntx.ai/welcome/oYmRc3g7",
+        claudeAndroid: "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+        claudeIphone: "https://apps.apple.com/ru/app/claude-ai-%D0%B8%D0%B8-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82/id6758451701",
+        deepseekAndroid: "https://play.google.com/store/apps/details?id=com.deepseek.chat",
+        deepseekIphone: "https://apps.apple.com/ru/app/deepseek-ai-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82/id6737597349",
+        bot: "https://t.me/albina8101_kurs_bot",
+        curator: "https://t.me/Albina8101"
+      };
+
+      var CONTENT = {
+        kg: {
+          brandSub: "Жөнөкөй AI-курс · 9 сабак",
+          heroBadge: "✨ Автордук AI-практикум",
+          hiDefault: "Салам! 👋",
+          hiNamed: "Салам, {name}! 👋",
+          heroDesc: "1-сабактан баштап ирээти менен аткарыңыз — ар бир видео-скринкаст ушул тизмеге дал келет.",
+          nextTip: "Кийинки кадам: {code}-сабак",
+          allDone: "🎉 Азаматсыз! Бардык 9 сабакты аяктадыңыз!",
+          stepTag: "{code}-сабак",
+          doneTag: "✅ Аткарылды",
+          goalPrefix: "🎯 Максат: ",
+          copyPrompt: "📋 Промптту көчүрүү",
+          openSyntx: "⚡ SYNTX AI ачуу",
+          watchVideo: "🎥 Видео-скринкастты көрүү (ботто)",
+          markDone: "✅ Бул сабакты бүтүрдүм",
+          unmarkDone: "↩️ Бүтүрүлдү (белгини алуу)",
+          copied: "✅ Көчүрүлдү! Эми керектүү сервиске чаптаңыз",
+          navLessons: "Сабактар",
+          navPrompts: "Промпттор",
+          navHelp: "Жардам",
+          genTitle: "✨ Өз темаңызга даяр промпт",
+          genDesc: "Төмөнгө эмне жөнүндө ролик жасагыңыз келгенин жазыңыз — Claude / DeepSeekке жөнөтүүчү даяр текст чыгат.",
+          genPlaceholder: "Мисалы: сулуулук, кофе, кийим дүкөнү...",
+          genDefaultTopic: "сулуулук жана өзүнө кам көрүү",
+          genPreviewLabel: "Claude / DeepSeekке жөнөтүүчү даяр текст",
+          genTemplate: "Сен профессионал Reels сценаристсиң. «{topic}» темасында 1 мүнөткө чейинки роликке сценарий жана каармандардын референс сүрөттөмөсүн жазып бер.\n\n1) Алгачкы 3 секунд — көңүлдү бурган хук.\n2) Сценалар боюнча англис тилинде Seedance / DOLA AI үчүн видео-промпттор.\n3) ElevenLabs үчүн даяр диктор тексти (кыргызча, табигый тон).",
+          helpTitle: "💬 Жардам жана куратор",
+          helpDesc: "Кыргызча видео-скринкасттар @albina8101_kurs_bot ичинде, ал эми суроо болсо Альбинага түз жазыңыз.",
+          btnCurator: "💬 Альбинага жазуу (@Albina8101)",
+          btnBotVideos: "🎥 Боттогу видео-скринкасттар",
+          btnHelpSyntx: "⚡ SYNTX AI — катталуу / ачуу",
+          lessons: [
+            {
+              code: "1",
+              tool: "SYNTX",
+              title: "СИНТЕКС платформасы менен таанышуу жана каттоо",
+              goal: "SYNTX платформасына катталып, иштөө принцибин түшүнөбүз.",
+              steps: [
+                "Төмөндөгү «⚡ SYNTX AI ачуу» баскычын басып, Telegram аркылуу платформага кириңиз.",
+                "Боттогу «1️⃣-САБАК» видео-скринкастты көрүп, негизги бөлүмдөрүн карап чыгыңыз.",
+                "Аккаунтуңузду активдештирип, кийинки кадамга өтүңүз."
+              ],
+              showSyntx: true
+            },
+            {
+              code: "1.2",
+              tool: "SYNTX",
+              title: "СИНТЕКС платформасында подписканы сатып алуу жана кошуу",
+              goal: "Керектүү тарифти тандап, подписканы туура кошуп алабыз.",
+              steps: [
+                "Боттогу «1️⃣.2️⃣-САБАК» видеосун ачып, төлөм жана тариф тандоо жолун көрүңүз.",
+                "SYNTX ичинде өзүңүзгө ылайыктуу подписканы кошуңуз.",
+                "Токендер/лимиттер түшкөнүн текшериңиз."
+              ],
+              showSyntx: true
+            },
+            {
+              code: "2",
+              tool: "Claude / DeepSeek",
+              title: "ИИ-ассистент Клодду (Claude) жөндөө",
+              goal: "Телефонуңузга акысыз ИИ-ассистентти орнотуп, сценарий жазууга даярдайбыз.",
+              steps: [
+                "Төмөндөн телефонуңузга жараша Claude тиркемесин көчүрүңүз (эгер маркетте жок болсо — DeepSeek орнотуңуз).",
+                "«2️⃣-САБАК» видеосу боюнча ассистентти жөндөп, алгачкы тапшырманы берип көрүңүз.",
+                "Күнүмдүк лимит бүтсө — DeepSeekти запастык курал катары колдонуңуз."
+              ],
+              note: "Claude — акысыз тиркеме. Күнүмдүк лимит бар: ар 5 саат сайын болжол менен 15–40 билдирүү жазса болот (сиз билдирүү жөнөткөндөн 5 саат өткөндө жаңыланат). Эгер маркетплейсте жок болсо, VPN аркылуу өлкөнү алмаштырып көрүңүз же лимити жок акысыз DeepSeek тиркемесин көчүрүңүз.",
+              showApps: true
+            },
+            {
+              code: "3",
+              tool: "Референс",
+              title: "Каармандардын референс-листтерин түзүү",
+              goal: "Ар бир видеодо окшош, туруктуу каарман чыгышы үчүн референс-лист жасайбыз.",
+              steps: [
+                "«3️⃣-САБАК» видеосундагыдай каармандын сырткы көрүнүшүн так сүрөттөп алыңыз.",
+                "Референс-листти түзүп, сактап коюңуз — кийин бардык сценаларда бирдей жүз чыгат.",
+                "Төмөндөгү даяр промпт үлгүсүн колдонуп көрүңүз."
+              ],
+              promptLabel: "Референс-лист үчүн үлгү промпт",
+              prompt: "Character reference sheet, same young woman in 4 poses (front view, side profile, 3/4 angle, close-up portrait), consistent facial features, natural soft studio lighting, clean neutral background, photorealistic 8k",
+              showSyntx: true
+            },
+            {
+              code: "4",
+              tool: "Seedance 2.0 / 2.5",
+              title: "Seedance 2.0, 2.5 сервиси аркылуу видеогенерация",
+              goal: "Даяр сүрөттү жана сценаны Seedance 2.0 / 2.5 аркылуу кыймылдуу видеого айлантабыз.",
+              steps: [
+                "SYNTX ичинен же сервистен Seedance 2.0 / 2.5 бөлүмүн ачыңыз.",
+                "«4️⃣-САБАК» видеосу боюнча референс сүрөттү жүктөп, кыймыл промптун коюңуз.",
+                "Даяр болгон кыска видео-сценаларды телефонго сактап алыңыз."
+              ],
+              promptLabel: "Seedance үчүн кыймыл промпту",
+              prompt: "Smooth natural cinematic motion, gentle camera push-in, realistic facial expression and eye contact, soft warm light, high detail 4k",
+              showSyntx: true
+            },
+            {
+              code: "5",
+              tool: "DOLA AI",
+              title: "Узактыгы 1 мүнөткө чейинки толук кандуу ролик (Акысыз DOLA AI — Лайфхак)",
+              goal: "Акысыз DOLA AI сервисин колдонуп 1 мүнөткө чейинки узун ролик түзөбүз.",
+              steps: [
+                "«5️⃣-САБАК» видео-скринкастты кунт коюп көрүңүз — анда акысыз лайфхак толук көрсөтүлгөн.",
+                "DOLA AI сервисине кирип, даяр сценарий боюнча ролик генерациялаңыз.",
+                "Натыйжаны текшерип, кийинки озвучка этабына даярдаңыз."
+              ]
+            },
+            {
+              code: "6",
+              tool: "ElevenLabs",
+              title: "ElevenLabs аркылуу озвучка — диктордун тексти жана каармандардын үн коштоосу",
+              goal: "Диктордун жана каармандардын табигый үнүн ElevenLabs аркылуу жасайбыз.",
+              steps: [
+                "Claude даярдап берген текстти сүйлөмгө бөлүп текшериңиз (тынымдар так болсун).",
+                "«6️⃣-САБАК» боюнча ElevenLabsтан ылайыктуу үн тандап, озвучка жаздырыңыз.",
+                "Аудио файлдарды MP3 түрүндө сактап коюңуз."
+              ]
+            },
+            {
+              code: "7",
+              tool: "Монтаж",
+              title: "Роликтерибизди монтаждоо (1-бөлүк)",
+              goal: "Бардык видеолорду, үндөрдү жана музыканы бир бүтүн ролик кылып чогултабыз.",
+              steps: [
+                "«7️⃣-САБАК, 1-бөлүк» видеосундагыдай монтаж программасын ачып, кадрларды ирээти менен коюңуз.",
+                "ElevenLabsтан алынган үндү жана фон музыканы тууралаңыз.",
+                "Ашыкча тынымдарды кесип, ритмди динамикалуу кылыңыз."
+              ]
+            },
+            {
+              code: "7.2",
+              tool: "Финал",
+              title: "Каармандар үчүн ОЗВУЧКА, жыйынтыктоочу сабак",
+              goal: "Каармандардын үн коштоосун тактап, даяр роликти толук бүтүрөбүз.",
+              steps: [
+                "«7️⃣.2️⃣ САБАК» видеосун көрүп, каармандардын үнүн кадрга так тууралаңыз.",
+                "Субтитр кошуп, роликти жогорку сапатта (1080p) сактаңыз.",
+                "Даяр эмгегиңизди жарыялаңыз же Альбинага көрсөтүңүз!"
+              ]
+            }
+          ],
+          quickPrompts: [
+            {
+              title: "🎬 Сценарий жана диалог (Claude)",
+              text: "Менин темам: [ТЕМА]. Мага 45–60 секунддук роликке кыска сценарий, каармандардын сөзүн (ElevenLabs үчүн) жана Seedance үчүн англисче промптторду жазып бер."
+            },
+            {
+              title: "👤 Каарман референс-листи",
+              text: "Consistent character reference sheet, 4 angles, realistic skin texture, natural daylight, clean minimal background, 8k photorealistic"
+            },
+            {
+              title: "🎥 Seedance видео кыймылы",
+              text: "Natural subtle head turn and warm smile, smooth cinematic camera movement, realistic physics and lighting, 4k"
+            }
+          ],
+          faqs: [
+            {
+              q: "Видео-скринкасттарды кайдан көрөм?",
+              a: "Бардык 9 видео-сабак (1, 1.2, 2, 3, 4, 5, 6, 7, 7.2) @albina8101_kurs_bot ичиндеги «🎥 Видео-сабактар» баскычында турат."
+            },
+            {
+              q: "Claude «5 саат күтүңүз» десе эмне кылам?",
+              a: "Бул акысыз тарифтин лимити (15–40 билдирүү). 5 сааттан кийин өзү жаңыланат же ошол замат акысыз DeepSeek тиркемесин колдоно берсеңиз болот."
+            },
+            {
+              q: "Play Market же App Storeдо Claude чыкпай жатат",
+              a: "VPN аркылуу өлкөнү алмаштырып көрүңүз. Эгер анда да табылбаса — 2-сабактагы DeepSeek шилтемеси аркылуу орнотуп алыңыз."
+            }
+          ]
+        },
+        ru: {
+          brandSub: "Пошаговый AI-курс · 9 уроков",
+          heroBadge: "✨ Авторский AI-практикум",
+          hiDefault: "Привет! 👋",
+          hiNamed: "Привет, {name}! 👋",
+          heroDesc: "Все 9 уроков выстроены точно по порядку видео-скринкастов Альбины.",
+          nextTip: "Следующий шаг: Урок {code}",
+          allDone: "🎉 Поздравляем! Вы прошли все 9 уроков!",
+          stepTag: "Урок {code}",
+          doneTag: "✅ Выполнено",
+          goalPrefix: "🎯 Цель: ",
+          copyPrompt: "📋 Скопировать промпт",
+          openSyntx: "⚡ Открыть SYNTX AI",
+          watchVideo: "🎥 Смотреть видео-скринкаст (в боте)",
+          markDone: "✅ Я выполнил(а) этот урок",
+          unmarkDone: "↩️ Выполнено (снять галочку)",
+          copied: "✅ Скопировано! Вставьте в нужный сервис",
+          navLessons: "Уроки",
+          navPrompts: "Промпты",
+          navHelp: "Помощь",
+          genTitle: "✨ Готовый промпт под вашу тему",
+          genDesc: "Напишите тему вашего ролика — и сразу скопируйте готовый запрос для Claude / DeepSeek.",
+          genPlaceholder: "Например: уход за кожей, кофейня, одежда...",
+          genDefaultTopic: "уход за кожей и красота",
+          genPreviewLabel: "Готовый текст для Claude / DeepSeek",
+          genTemplate: "Ты профессиональный сценарист AI-роликов. Напиши сценарий ролика до 1 минуты на тему «{topic}».\n\n1) Первые 3 секунды — цепляющий хук.\n2) Раскадровка с английскими промптами для Seedance / DOLA AI.\n3) Готовый живой текст для озвучки в ElevenLabs.",
+          helpTitle: "💬 Помощь и куратор",
+          helpDesc: "Видео-скринкасты (на кыргызском) лежат в боте, а по любым вопросам пишите Альбине напрямую.",
+          btnCurator: "💬 Написать Альбине (@Albina8101)",
+          btnBotVideos: "🎥 Видео-скринкасты в боте",
+          btnHelpSyntx: "⚡ SYNTX AI — открыть",
+          lessons: [
+            {
+              code: "1",
+              tool: "SYNTX",
+              title: "Знакомство и регистрация на платформе SYNTX",
+              goal: "Регистрируемся в SYNTX и изучаем интерфейс платформы.",
+              steps: [
+                "Нажмите «⚡ Открыть SYNTX AI» ниже и запустите платформу в Telegram.",
+                "Посмотрите видео-скринкаст «1️⃣-САБАК» в боте и повторите шаги регистрации.",
+                "После входа переходите к уроку 1.2."
+              ],
+              showSyntx: true
+            },
+            {
+              code: "1.2",
+              tool: "SYNTX",
+              title: "Покупка и подключение подписки в SYNTX",
+              goal: "Выбираем подходящий тариф и подключаем подписку.",
+              steps: [
+                "Откройте видео «1️⃣.2️⃣-САБАК» в боте, чтобы увидеть точный порядок оплаты.",
+                "Подключите подписку внутри SYNTX.",
+                "Убедитесь, что баланс токенов отобразился в профиле."
+              ],
+              showSyntx: true
+            },
+            {
+              code: "2",
+              tool: "Claude / DeepSeek",
+              title: "Настройка ИИ-ассистента Claude",
+              goal: "Устанавливаем бесплатного ИИ-помощника и настраиваем под написание сценариев.",
+              steps: [
+                "Скачайте Claude для Android или iPhone (если нет в магазине — ставьте бесплатный DeepSeek).",
+                "Посмотрите «2️⃣-САБАК» и настройте ассистента по инструкции.",
+                "Если лимит Claude закончится — используйте DeepSeek как запасной инструмент."
+              ],
+              note: "Claude — бесплатное приложение с лимитом ~15–40 сообщений каждые 5 часов (обновляется через 5 часов после отправки сообщения). Если его нет в Play Market / App Store — смените страну через VPN или используйте бесплатный DeepSeek без дневного лимита.",
+              showApps: true
+            },
+            {
+              code: "3",
+              tool: "Референсы",
+              title: "Создание референс-листов персонажей",
+              goal: "Создаём единый референс-лист, чтобы персонаж выглядел одинаково во всех сценах.",
+              steps: [
+                "Посмотрите «3️⃣-САБАК» и опишите внешность вашего персонажа.",
+                "Сгенерируйте и сохраните референс-лист — он понадобится для видеогенерации.",
+                "Для быстрого теста используйте пример промпта ниже."
+              ],
+              promptLabel: "Пример промпта для референс-листа",
+              prompt: "Character reference sheet, same young woman in 4 poses (front view, side profile, 3/4 angle, close-up portrait), consistent facial features, natural soft studio lighting, clean neutral background, photorealistic 8k",
+              showSyntx: true
+            },
+            {
+              code: "4",
+              tool: "Seedance 2.0 / 2.5",
+              title: "Видеогенерация через сервис Seedance 2.0, 2.5",
+              goal: "Превращаем референсы и сценарий в плавные видео-сцены через Seedance 2.0 / 2.5.",
+              steps: [
+                "Откройте Seedance 2.0 / 2.5 (внутри SYNTX или на сервисе).",
+                "По уроку «4️⃣-САБАК» загрузите референс-кадр и добавьте промпт движения.",
+                "Сохраните готовые видео-фрагменты на телефон."
+              ],
+              promptLabel: "Промпт движения для Seedance",
+              prompt: "Smooth natural cinematic motion, gentle camera push-in, realistic facial expression and eye contact, soft warm light, high detail 4k",
+              showSyntx: true
+            },
+            {
+              code: "5",
+              tool: "DOLA AI",
+              title: "Полноценный ролик до 1 минуты в бесплатном сервисе DOLA AI (Лайфхак)",
+              goal: "Собираем длинный ролик до 1 минуты бесплатно с помощью лайфхака в DOLA AI.",
+              steps: [
+                "Внимательно посмотрите видео-скринкаст «5️⃣-САБАК».",
+                "Откройте DOLA AI и повторите пошагово генерацию ролика.",
+                "Сохраните результат для дальнейшей озвучки и монтажа."
+              ]
+            },
+            {
+              code: "6",
+              tool: "ElevenLabs",
+              title: "Озвучка через ElevenLabs — текст диктора и голоса персонажей",
+              goal: "Делаем живую профессиональную озвучку для диктора и персонажей в ElevenLabs.",
+              steps: [
+                "Подготовьте текст из Claude, расставьте паузы и знаки препинания.",
+                "По «6️⃣-САБАК» выберите подходящие голоса в ElevenLabs и сгенерируйте аудио.",
+                "Скачайте аудио-дорожки на телефон."
+              ]
+            },
+            {
+              code: "7",
+              tool: "Монтаж",
+              title: "Монтаж роликов (Часть 1): собираем всё воедино",
+              goal: "Объединяем видео-сцены, озвучку и музыку в единый ролик.",
+              steps: [
+                "Откройте монтажное приложение и выложите сцены по «7️⃣-САБАК, 1-бөлүк».",
+                "Подставьте дорожки озвучки и тихую фоновую музыку.",
+                "Уберите лишние паузы, чтобы ролик держал внимание."
+              ]
+            },
+            {
+              code: "7.2",
+              tool: "Финал",
+              title: "Озвучка для персонажей, итоговый урок",
+              goal: "Синхронизируем голоса персонажей с видео и завершаем финальный ролик.",
+              steps: [
+                "Посмотрите итоговый скринкаст «7️⃣.2️⃣ САБАК».",
+                "Точно подгоните реплики персонажей под движения в кадре.",
+                "Добавьте субтитры, сохраните видео в 1080p и публикуйте!"
+              ]
+            }
+          ],
+          quickPrompts: [
+            {
+              title: "🎬 Сценарий и реплики (Claude)",
+              text: "Моя тема: [ТЕМА]. Напиши сценарий ролика на 45–60 секунд: реплики для озвучки в ElevenLabs и английские промпты для сцен в Seedance."
+            },
+            {
+              title: "👤 Референс-лист персонажа",
+              text: "Consistent character reference sheet, 4 angles, realistic skin texture, natural daylight, clean minimal background, 8k photorealistic"
+            },
+            {
+              title: "🎥 Движение камеры (Seedance)",
+              text: "Natural subtle head turn and warm smile, smooth cinematic camera movement, realistic physics and lighting, 4k"
+            }
+          ],
+          faqs: [
+            {
+              q: "Где смотреть все 9 видео-скринкастов?",
+              a: "Все видео (1, 1.2, 2, 3, 4, 5, 6, 7, 7.2) находятся в боте @albina8101_kurs_bot в разделе «🎥 Видео-сабактар / Видео-уроки»."
+            },
+            {
+              q: "Claude написал про лимит на 5 часов — что делать?",
+              a: "Это обычный лимит бесплатной версии (15–40 сообщений). Через 5 часов он обновится, либо можно сразу пользоваться бесплатным DeepSeek без дневного лимита."
+            },
+            {
+              q: "Нет Claude в Play Market или App Store",
+              a: "Включите VPN и обновите поиск. Если не появилось — просто скачайте DeepSeek по кнопкам во 2-м уроке."
+            }
+          ]
+        }
+      };
+
+      var state = {
+        lang: "kg",
+        dark: false,
+        largeText: false,
+        openLesson: "1",
+        done: {},
+        tab: "lessons",
+        topic: ""
+      };
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem("albina_softglass_v2");
+          if (raw) {
+            var saved = JSON.parse(raw);
+            if (saved.lang === "kg" || saved.lang === "ru") state.lang = saved.lang;
+            if (typeof saved.dark === "boolean") state.dark = saved.dark;
+            if (typeof saved.largeText === "boolean") state.largeText = saved.largeText;
+            if (saved.done && typeof saved.done === "object") state.done = saved.done;
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem("albina_softglass_v2", JSON.stringify({
+            lang: state.lang,
+            dark: state.dark,
+            largeText: state.largeText,
+            done: state.done
+          }));
+        } catch (e) {}
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2200);
+      }
+
+      function copyText(text) {
+        var doneMsg = CONTENT[state.lang].copied;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(doneMsg);
+          }).catch(function () {
+            fallbackCopy(text, doneMsg);
+          });
+        } else {
+          fallbackCopy(text, doneMsg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(msg);
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function getFirstName() {
+        try {
+          if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
+            return tg.initDataUnsafe.user.first_name;
+          }
+        } catch (e) {}
+        return "";
+      }
+
+      function renderCustomPrompt() {
+        var t = CONTENT[state.lang];
+        var topic = (state.topic || "").trim() || t.genDefaultTopic;
+        document.getElementById("genPreview").textContent = t.genTemplate.replace("{topic}", topic);
+      }
+
+      function render() {
+        var t = CONTENT[state.lang];
+        document.documentElement.lang = state.lang === "kg" ? "ky" : "ru";
+        document.body.classList.toggle("dark", state.dark);
+        document.body.classList.toggle("large-text", state.largeText);
+
+        document.getElementById("btnKg").classList.toggle("active", state.lang === "kg");
+        document.getElementById("btnRu").classList.toggle("active", state.lang === "ru");
+        document.getElementById("btnFont").classList.toggle("active", state.largeText);
+        document.getElementById("btnTheme").textContent = state.dark ? "☀️" : "🌙";
+
+        document.getElementById("brandSub").textContent = t.brandSub;
+        document.getElementById("heroBadge").textContent = t.heroBadge;
+        var fname = getFirstName();
+        document.getElementById("heroHi").textContent = fname ? t.hiNamed.replace("{name}", fname) : t.hiDefault;
+        document.getElementById("heroDesc").textContent = t.heroDesc;
+
+        var doneCount = 0;
+        var nextCode = null;
+        for (var i = 0; i < t.lessons.length; i++) {
+          var c = t.lessons[i].code;
+          if (state.done[c]) {
+            doneCount++;
+          } else if (nextCode === null) {
+            nextCode = c;
+          }
+        }
+        document.getElementById("progressBadge").textContent = doneCount + " / " + t.lessons.length;
+        document.getElementById("progressFill").style.width = Math.round((doneCount / t.lessons.length) * 100) + "%";
+        document.getElementById("nextTipText").textContent = nextCode === null
+          ? t.allDone
+          : t.nextTip.replace("{code}", nextCode);
+
+        document.getElementById("navLessons").textContent = t.navLessons;
+        document.getElementById("navPrompts").textContent = t.navPrompts;
+        document.getElementById("navHelp").textContent = t.navHelp;
+
+        var cont = document.getElementById("lessonsContainer");
+        cont.innerHTML = "";
+        t.lessons.forEach(function (lesson, idx) {
+          var isDone = !!state.done[lesson.code];
+          var isOpen = state.openLesson === lesson.code;
+
+          var card = document.createElement("div");
+          card.className = "lesson-card" + (isDone ? " done" : "") + (isOpen ? " open" : "");
+
+          var head = document.createElement("button");
+          head.type = "button";
+          head.className = "lesson-head";
+          head.innerHTML =
+            '<div class="step-orb">' + (isDone ? "✓" : lesson.code) + '</div>' +
+            '<div class="lesson-meta">' +
+              '<div class="lesson-kicker">' +
+                '<span>' + (isDone ? t.doneTag : t.stepTag.replace("{code}", lesson.code)) + '</span>' +
+                '<span class="lesson-tool-chip">' + lesson.tool + '</span>' +
+              '</div>' +
+              '<div class="lesson-title">' + lesson.title + '</div>' +
+            '</div>' +
+            '<div class="lesson-chevron">▼</div>';
+          head.addEventListener("click", function () {
+            state.openLesson = (state.openLesson === lesson.code) ? null : lesson.code;
+            render();
+          });
+          card.appendChild(head);
+
+          var body = document.createElement("div");
+          body.className = "lesson-body";
+
+          var goal = document.createElement("div");
+          goal.className = "goal-pill";
+          goal.innerHTML = "<b>" + t.goalPrefix + "</b>" + lesson.goal;
+          body.appendChild(goal);
+
+          var ul = document.createElement("ul");
+          ul.className = "steps-list";
+          lesson.steps.forEach(function (st, sidx) {
+            var li = document.createElement("li");
+            li.innerHTML = '<span class="dot-num">' + (sidx + 1) + '</span><span>' + st + '</span>';
+            ul.appendChild(li);
+          });
+          body.appendChild(ul);
+
+          if (lesson.note) {
+            var note = document.createElement("div");
+            note.className = "note-box";
+            note.textContent = lesson.note;
+            body.appendChild(note);
+          }
+
+          if (lesson.showApps) {
+            var appsWrap = document.createElement("div");
+            appsWrap.innerHTML =
+              '<div class="btn-row">' +
+                '<a class="btn btn-grad" target="_blank" rel="noopener" href="' + LINKS.claudeAndroid + '">📱 Claude (Android)</a>' +
+                '<a class="btn btn-grad" target="_blank" rel="noopener" href="' + LINKS.claudeIphone + '">🍎 Claude (iPhone)</a>' +
+              '</div>' +
+              '<div class="btn-row">' +
+                '<a class="btn btn-blue" target="_blank" rel="noopener" href="' + LINKS.deepseekAndroid + '">📱 DeepSeek (Android)</a>' +
+                '<a class="btn btn-blue" target="_blank" rel="noopener" href="' + LINKS.deepseekIphone + '">🍎 DeepSeek (iPhone)</a>' +
+              '</div>';
+            body.appendChild(appsWrap);
+          }
+
+          if (lesson.prompt) {
+            var pbox = document.createElement("div");
+            pbox.className = "prompt-box";
+            pbox.innerHTML =
+              '<div class="prompt-label">' + (lesson.promptLabel || "Prompt") + '</div>' +
+              '<div class="prompt-text"></div>';
+            pbox.querySelector(".prompt-text").textContent = lesson.prompt;
+            var copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "btn btn-grad";
+            copyBtn.textContent = t.copyPrompt;
+            copyBtn.addEventListener("click", function () {
+              copyText(lesson.prompt);
+            });
+            pbox.appendChild(copyBtn);
+            body.appendChild(pbox);
+          }
+
+          var actions = document.createElement("div");
+          actions.className = "stack";
+
+          if (lesson.showSyntx) {
+            var syntxA = document.createElement("a");
+            syntxA.className = "btn btn-grad";
+            syntxA.href = LINKS.syntx;
+            syntxA.target = "_blank";
+            syntxA.rel = "noopener";
+            syntxA.textContent = t.openSyntx;
+            actions.appendChild(syntxA);
+          }
+
+          var videoA = document.createElement("a");
+          videoA.className = "btn btn-glass";
+          videoA.href = LINKS.bot;
+          videoA.target = "_blank";
+          videoA.rel = "noopener";
+          videoA.textContent = t.watchVideo;
+          actions.appendChild(videoA);
+
+          var doneBtn = document.createElement("button");
+          doneBtn.type = "button";
+          doneBtn.className = isDone ? "btn btn-outline-green" : "btn btn-green";
+          doneBtn.textContent = isDone ? t.unmarkDone : t.markDone;
+          doneBtn.addEventListener("click", function () {
+            state.done[lesson.code] = !state.done[lesson.code];
+            if (state.done[lesson.code] && idx + 1 < t.lessons.length) {
+              state.openLesson = t.lessons[idx + 1].code;
+            }
+            saveState();
+            render();
+          });
+          actions.appendChild(doneBtn);
+
+          body.appendChild(actions);
+          card.appendChild(body);
+          cont.appendChild(card);
+        });
+
+        // Prompts tab
+        document.getElementById("genTitle").textContent = t.genTitle;
+        document.getElementById("genDesc").textContent = t.genDesc;
+        document.getElementById("topicInput").placeholder = t.genPlaceholder;
+        document.getElementById("genPreviewLabel").textContent = t.genPreviewLabel;
+        document.getElementById("btnCopyCustom").textContent = t.copyPrompt;
+        renderCustomPrompt();
+
+        var qCont = document.getElementById("quickPromptsContainer");
+        qCont.innerHTML = "";
+        t.quickPrompts.forEach(function (qp) {
+          var c = document.createElement("div");
+          c.className = "card";
+          c.innerHTML = '<h3>' + qp.title + '</h3><div class="prompt-box" style="margin-bottom:0;"><div class="prompt-text"></div></div>';
+          c.querySelector(".prompt-text").textContent = qp.text;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn btn-grad";
+          b.textContent = t.copyPrompt;
+          b.addEventListener("click", function () {
+            copyText(qp.text);
+          });
+          c.querySelector(".prompt-box").appendChild(b);
+          qCont.appendChild(c);
+        });
+
+        // Help tab
+        document.getElementById("helpTitle").textContent = t.helpTitle;
+        document.getElementById("helpDesc").textContent = t.helpDesc;
+        document.getElementById("btnCurator").textContent = t.btnCurator;
+        document.getElementById("btnBotVideos").textContent = t.btnBotVideos;
+        document.getElementById("btnHelpSyntx").textContent = t.btnHelpSyntx;
+
+        var fCont = document.getElementById("faqContainer");
+        fCont.innerHTML = "";
+        t.faqs.forEach(function (item) {
+          var d = document.createElement("details");
+          d.className = "faq";
+          d.innerHTML = '<summary><span>' + item.q + '</span><span>▼</span></summary><div class="faq-a">' + item.a + '</div>';
+          fCont.appendChild(d);
+        });
+
+        document.querySelectorAll(".tab-view").forEach(function (el) {
+          el.classList.toggle("active", el.id === "tab-" + state.tab);
+        });
+        document.querySelectorAll(".nav-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === state.tab);
+        });
+      }
+
+      document.getElementById("btnKg").addEventListener("click", function () {
+        state.lang = "kg";
+        saveState();
+        render();
+      });
+      document.getElementById("btnRu").addEventListener("click", function () {
+        state.lang = "ru";
+        saveState();
+        render();
+      });
+      document.getElementById("btnFont").addEventListener("click", function () {
+        state.largeText = !state.largeText;
+        saveState();
+        render();
+      });
+      document.getElementById("btnTheme").addEventListener("click", function () {
+        state.dark = !state.dark;
+        saveState();
+        render();
+      });
+      document.getElementById("topicInput").addEventListener("input", function (e) {
+        state.topic = e.target.value;
+        renderCustomPrompt();
+      });
+      document.getElementById("btnCopyCustom").addEventListener("click", function () {
+        copyText(document.getElementById("genPreview").textContent);
+      });
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.tab = btn.getAttribute("data-tab");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          render();
+        });
+      });
+
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
